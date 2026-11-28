@@ -1175,26 +1175,309 @@
         }
         footer span { color: #ff6584; }
         @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
-    </style>
+
+/* ===== LOLA ADD-ON: Pink + Silver, preserving the existing layout ===== */
+.lola-theme-switch {
+    flex: 0 0 auto; padding: .48rem .8rem; border: 1px solid rgba(216,225,236,.55);
+    border-radius: 999px; background: linear-gradient(110deg, rgba(244,169,199,.18), rgba(222,231,242,.13));
+    color: #f4e8ef; font: 600 .75rem 'Poppins', sans-serif; cursor: pointer;
+    transition: border-color .2s, transform .2s; white-space: nowrap;
+}
+.lola-theme-switch:hover { transform: translateY(-2px); border-color: #ff9bc4; }
+body.lola-silver-theme { background: #0b0d13; }
+body.lola-silver-theme .glass-nav { background: rgba(13,14,21,.91); border-bottom: 1px solid rgba(218,226,240,.28); }
+body.lola-silver-theme .nav-links { color: #e0e4ed; }
+body.lola-silver-theme .hero-lola {
+    background: linear-gradient(110deg, #ff7db4 12%, #ffc0d8 48%, #e3e9f1 78%, #aebed3);
+    -webkit-background-clip: text; background-clip: text;
+}
+body.lola-silver-theme .dash-card,
+body.lola-silver-theme .love-msg-card,
+body.lola-silver-theme .todo-card,
+body.lola-silver-theme .photo-card,
+body.lola-silver-theme .future-station-card,
+body.lola-silver-theme .bouquet-card,
+body.lola-silver-theme .ticket-card,
+body.lola-silver-theme .leith-speech-bubble {
+    background: linear-gradient(145deg, rgba(31,32,45,.91), rgba(21,22,33,.88));
+    border-color: rgba(215,222,235,.32);
+    box-shadow: 0 13px 40px rgba(0,0,0,.32), inset 0 1px 0 rgba(255,255,255,.055);
+}
+body.lola-silver-theme .countdown-card-item { background: linear-gradient(135deg, rgba(255,122,172,.14), rgba(212,223,238,.13)); border-color: rgba(226,230,239,.4); }
+body.lola-silver-theme .main-btn,
+body.lola-silver-theme .bouquet-gift-btn,
+body.lola-silver-theme .leith-send-btn { background: linear-gradient(120deg, #f46eab, #d8e2ef); color: #26101e; }
+body.lola-silver-theme .tab-btn.active,
+body.lola-silver-theme .leith-sender-btn.active { background: linear-gradient(115deg, #f47eaf, #d3dbe8); color: #21121c; }
+body.lola-silver-theme .countdown-number-huge { background: linear-gradient(135deg, #fff, #f8a8c7, #dfe6f0); -webkit-background-clip: text; }
+body.lola-silver-theme .section-title h2 span,
+body.lola-silver-theme .logo span,
+body.lola-silver-theme .bouquet-section-title h2 span { color: #f6a6c8; }
+body.lola-silver-theme .glow-effect { background: radial-gradient(circle,rgba(255,134,187,.15),rgba(206,217,232,.09) 45%,transparent 73%); }
+/* Matrix canvas is passive and underneath original interactive sections. */
+#lolaHeartMatrix { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 1; pointer-events: none; opacity: .54; }
+body:not(.lola-silver-theme) #lolaHeartMatrix { opacity: .37; }
+.lola-birthday-card { margin-top: 1.2rem; padding: 1.8rem 1.5rem; border: 1px solid rgba(225,229,240,.37); }
+.lola-birthday-card h3 { font-size: clamp(1.4rem,3vw,1.8rem); margin-bottom:.55rem; color:#f8e8ef; }
+.lola-birthday-card p { color:#d5c7d1; font-size:.82rem; line-height:1.65; }
+.lola-birthday-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.55rem; width:100%; margin-top:1rem; }
+.lola-birthday-unit { padding:.75rem .2rem; border:1px solid rgba(226,227,235,.27); border-radius:13px; background:linear-gradient(140deg,rgba(245,127,176,.15),rgba(219,228,242,.10)); }
+.lola-birthday-value { color:#ffe1ed; font:700 clamp(1.55rem,4vw,2rem) 'Cormorant Garamond',serif; }
+.lola-birthday-label { display:block; font:.65rem 'Poppins',sans-serif; color:#d4dce8; margin-top:.15rem; }
+.lola-birthday-options {display:flex; gap:.55rem; align-items:center; justify-content:center; flex-wrap:wrap; margin-top:1rem; }
+.lola-birthday-options input { color-scheme:dark; border-radius:8px; border:1px solid rgba(213,219,232,.4); background:#1c202a; color:#fff; font:inherit; padding:.46rem .55rem; max-width:175px; }
+.lola-birthday-options button { border:1px solid rgba(238,214,229,.48); border-radius:8px; background:linear-gradient(100deg,#e77aa9,#cbd5e1); color:#240e1a; padding:.51rem .85rem; cursor:pointer; font-weight:600; }
+#lolaBirthdayStatus { margin-top:.65rem; min-height: 1.2rem; }
+@media (max-width:640px){.glass-nav{gap:.45rem;flex-wrap:wrap}.nav-links{gap:.5rem;font-size:.68rem}.lola-theme-switch{font-size:.65rem;padding:.42rem .6rem}.lola-birthday-card{padding:1.4rem .9rem}.lola-birthday-grid{gap:.3rem}}
+@media (prefers-reduced-motion:reduce){#lolaHeartMatrix{display:none}}
+
+
+/* LOLA: tabbed pages — every original section and interactive script remains intact. */
+html, body { min-height: 100%; }
+body.lola-page-mode { overflow-x: hidden; }
+body.lola-page-mode .lola-page { display: none !important; }
+body.lola-page-mode .lola-page.lola-current-page { display: block !important; animation: lolaPageIn .37s ease both; }
+body.lola-page-mode #home.lola-current-page { display: flex !important; }
+body.lola-page-mode #home { min-height: calc(100vh - 52px); }
+body.lola-page-mode #home .home-dashboard { max-width: 37rem; display: grid; grid-template-columns: 1fr; gap: 1.1rem; margin-inline: auto; }
+body.lola-page-mode #home .home-dashboard .dash-card { width: 100%; }
+body.lola-page-mode .lola-page:not(#home) { min-height: calc(100vh - 115px); width: 100%; padding-top: clamp(7.5rem, 11vw, 9rem); padding-bottom: 5rem; }
+body.lola-page-mode #bouquet-section.lola-current-page { padding-inline: min(5vw,2rem); }
+body.lola-page-mode #surprisePage { text-align: center; }
+body.lola-page-mode footer { position: relative; z-index: 3; padding: 1.35rem; font-size: .72rem; }
+body.lola-page-mode .glass-nav { gap: 1.1rem; flex-wrap: nowrap; }
+body.lola-page-mode .nav-links { flex: 1; justify-content: center; align-items: center; gap: .22rem; flex-wrap: wrap; }
+body.lola-page-mode .nav-links a { display: inline-flex; align-items: center; min-height: 31px; padding: .35rem .56rem; border-radius: 100px; white-space: nowrap; color: #cdd2de; transition: background .2s, color .2s; }
+body.lola-page-mode .nav-links a.lola-current, body.lola-page-mode .nav-links a:hover { color:#fff; background: linear-gradient(115deg,rgba(255,121,180,.23),rgba(202,212,231,.16)); box-shadow: inset 0 0 0 1px rgba(239,188,215,.28); }
+body.lola-page-mode .lola-fixed-date { margin-top: .9rem; color:#ead8e4; font-size: .81rem; letter-spacing:.04em; }
+body.lola-page-mode .lola-birthday-card { margin-top: 0; }
+body.lola-page-mode .hero { padding-top: 8rem; padding-bottom: 4rem; }
+@keyframes lolaPageIn { from { opacity: 0; transform:translateY(9px) } to {opacity: 1; transform:translateY(0)} }
+@media(max-width:860px) {
+ body.lola-page-mode .glass-nav { flex-wrap:wrap; gap:.45rem; justify-content:center; padding:.65rem .75rem; }
+ body.lola-page-mode .logo { margin-right:auto; font-size:1.5rem; }
+ body.lola-page-mode .nav-links { order:3; flex:1 0 100%; display:flex; justify-content:flex-start; gap:.25rem; flex-wrap:nowrap; overflow-x:auto; scrollbar-width:thin; -webkit-overflow-scrolling:touch; padding:.3rem 0; }
+ body.lola-page-mode .nav-links a { font-size:.75rem; }
+ body.lola-page-mode .lola-page:not(#home) { padding-top: 10.4rem; }
+ body.lola-page-mode #home { padding-top: 11rem; }
+}
+@media(min-width:861px) and (max-width:1150px) { body.lola-page-mode .nav-links a {font-size:.72rem;padding:.32rem .4rem} }
+/* Bouquet 2.0: refined pink roses, metallic wrap, leaves, silver lights — original ring and reveal behavior preserved. */
+#bouquet-section .bouquet-card { max-width: 700px; margin:auto; background:radial-gradient(ellipse at 50% 10%, rgba(249,119,181,.17), transparent 53%),linear-gradient(155deg,rgba(32,28,44,.9),rgba(13,15,25,.98)); border:1px solid rgba(226,221,235,.44); box-shadow: 0 20px 90px rgba(0,0,0,.44),0 0 36px rgba(255,143,195,.1), inset 0 1px 0 rgba(255,255,255,.12); overflow:hidden; }
+#bouquet-section .bouquet-scene { height: 440px; max-width: 500px; margin: 0 auto 1rem; isolation:isolate; }
+#bouquet-section .lola-bouquet-halo { position:absolute; inset:35px 30px 55px; border-radius:50%; background:radial-gradient(ellipse,rgba(252,135,195,.2),rgba(222,230,245,.07) 38%,transparent 68%); filter: blur(13px); pointer-events:none; }
+#bouquet-section .bouquet-flowers-wrapper { width:300px; height:382px; transform: translateY(20px) scale(.9); }
+#bouquet-section .bouquet-flowers-wrapper.bouquet-visible {transform:translateY(0) scale(1);}
+#bouquet-section .bouquet-flower { width:82px; height:82px; filter: drop-shadow(0 7px 8px rgba(10,2,11,.36)); }
+#bouquet-section .bouquet-flower-1 { left:109px; top:6px; }
+#bouquet-section .bouquet-flower-2 { left:43px; top:46px; }
+#bouquet-section .bouquet-flower-3 { right:43px; top:46px; }
+#bouquet-section .bouquet-flower-4 { left:15px; top:111px; }
+#bouquet-section .bouquet-flower-5 { right:15px; top:111px; }
+#bouquet-section .bouquet-petal { width:44px; height:44px; border-radius: 53% 47% 48% 52% / 48% 57% 43% 52%; background:radial-gradient(circle at 27% 21%,#ffeaf1 2%,#ffc4da 24%,#f38db7 59%,#b53f78 100%); box-shadow:inset 2px 2px 8px rgba(255,255,255,.38),inset -3px -4px 9px rgba(114,30,72,.28),0 1px 3px rgba(52,7,32,.13); }
+#bouquet-section .bouquet-p1 { top:0; left:19px; transform:rotate(-21deg); }
+#bouquet-section .bouquet-p2 { top:19px; left:38px; transform:rotate(69deg); }
+#bouquet-section .bouquet-p3 { top:38px; left:19px; transform:rotate(154deg); }
+#bouquet-section .bouquet-p4 { top:19px; left:0; transform:rotate(245deg); }
+#bouquet-section .bouquet-center { top:27px; left:27px; width:28px; height:28px; background:radial-gradient(circle at 36% 40%,#ffe5eb,#ff96c0 43%,#aa2b67 92%); box-shadow:0 0 14px rgba(255,174,207,.6),inset 2px 2px 7px #ffe7ef; border: 2px solid #e984b3; }
+#bouquet-section .bouquet-stems { left:50%; bottom:48px; width:160px; }
+#bouquet-section .bouquet-stem-line { background:linear-gradient(90deg,#2e5637,#82ae7c,#396a45); }
+#bouquet-section .lola-bouquet-wrap { position:absolute; left:50%; bottom:10px; transform:translateX(-50%); width:252px;height:250px; z-index:2; filter:drop-shadow(0 16px 18px rgba(2,1,8,.47)); }
+#bouquet-section .lola-bouquet-wrap::before { content:''; position:absolute; inset:0; background:linear-gradient(116deg,rgba(252,239,247,.93),rgba(211,220,235,.85) 30%,rgba(255,212,233,.9) 66%,rgba(168,173,197,.92)); clip-path:polygon(0% 7%,50% 52%,100% 7%,77% 97%,22% 97%); border-radius:12px; }
+#bouquet-section .lola-bouquet-wrap::after { content:''; position:absolute; left:28%;bottom:12px;width:44%;height:65%; background:linear-gradient(125deg,rgba(250,190,218,.69),rgba(237,236,248,.6)); clip-path:polygon(0% 0%,50% 36%,100% 0%,62% 100%,38% 100%); }
+#bouquet-section .lola-bouquet-wrap span { position:absolute; bottom:37px; left:calc(50% - 42px); width:84px; height:18px; z-index:3; border-radius:12px; background:linear-gradient(90deg,#ad467e,#ffd1e3,#ea7aaf,#9b436e); box-shadow:0 4px 6px rgba(93,17,60,.35); transform:rotate(-3deg); }
+#bouquet-section .lola-bouquet-leaf { position:absolute; width:41px; height:71px; border-radius:0 85% 0 85%; background:linear-gradient(120deg,#7eb789,#326648 70%,#214832); opacity:.93; z-index:3; box-shadow:inset 3px 1px 6px rgba(255,255,255,.16); }
+#bouquet-section .lola-leaf-one { left:60px;top:123px; transform:rotate(-45deg); }
+#bouquet-section .lola-leaf-two { right:60px;top:123px; transform:rotate(51deg) scaleX(-1); }
+#bouquet-section .lola-leaf-three { left:97px;top:155px; transform:rotate(-26deg); }
+#bouquet-section .lola-leaf-four { right:97px;top:155px; transform:rotate(31deg) scaleX(-1); }
+#bouquet-section .bouquet-ribbon { z-index:4; bottom:56px; background:linear-gradient(125deg,#a23871,#ffd4e7,#d85e96); }
+#bouquet-section .bouquet-ring-wrapper { top:66%;width:88px;height:88px;z-index:20; }
+#bouquet-section .bouquet-ring-band { border-width:9px; }
+#bouquet-section .bouquet-ring-diamond {top:-10px;width:18px;height:18px;}
+#bouquet-section .bouquet-ring-band { border-color:#e2e7f3; background:rgba(18,14,29,.07); box-shadow:0 7px 17px rgba(0,0,0,.32),inset 1px 2px 8px rgba(255,255,255,.18); }
+#bouquet-section .lola-bouquet-shimmer { position:absolute; z-index:15; font-size:1.5rem; color:#f2e6ef; text-shadow:0 0 14px #ffd3e7; animation:lolaShine 3.2s ease-in-out infinite; pointer-events:none; }
+#bouquet-section .lola-shimmer-one { top:60px;left:12%; }
+#bouquet-section .lola-shimmer-two { top:110px;right:10%;animation-delay:1.3s; }
+#bouquet-section .lola-shimmer-three { bottom:100px;left:11%;animation-delay:2.1s; }
+#bouquet-section .lola-bouquet-bottom-message { position:absolute; bottom:0; left:0;right:0; font-family:'Cormorant Garamond',serif; color:#d8d7e3; font-size:1.12rem; opacity:.86; }
+#bouquet-section .bouquet-text-display {font-size:clamp(1.3rem,3vw,1.85rem); text-shadow:0 2px 16px rgba(255,164,203,.16);}
+#bouquet-section .bouquet-gift-btn { border:1px solid rgba(249,217,234,.4); box-shadow:0 10px 32px rgba(228,80,151,.18); }
+@keyframes lolaShine {0%,100%{transform:scale(.7);opacity:.28}50%{transform:scale(1.18);opacity:1}}
+@media(max-width:480px) {#bouquet-section .bouquet-card {padding:2rem .65rem} #bouquet-section .bouquet-scene {height:405px} #bouquet-section .bouquet-flowers-wrapper {transform:scale(.82) translateY(32px)}#bouquet-section .bouquet-flowers-wrapper.bouquet-visible {transform:scale(.82) translateY(5px)} #bouquet-section .lola-bouquet-bottom-message{font-size:1rem}}
+@media(prefers-reduced-motion:reduce){body.lola-page-mode .lola-page.lola-current-page{animation:none}#bouquet-section .lola-bouquet-shimmer{animation:none}}
+
+    
+body.lola-silver-theme {background:radial-gradient(ellipse at 12% 10%,#142644 0%,transparent 55%),radial-gradient(ellipse at 90% 70%,#32182f 0%,transparent 55%),#090d17; background-attachment:fixed}
+body.lola-silver-theme .hero-lola,body.lola-silver-theme .countdown-number-huge {background:linear-gradient(115deg,#8ebcff,#ff9dcb,#e6edf7);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+body.lola-silver-theme .main-btn,body.lola-silver-theme .bouquet-gift-btn,body.lola-silver-theme .leith-send-btn,body.lola-silver-theme .tab-btn.active {background:linear-gradient(115deg,#83b5ff,#f79ac7,#dce4ef);color:#10182a}
+body.lola-silver-theme .glass-nav {border-bottom-color:#7598ca; background:rgba(12,19,34,.94)}
+body.lola-silver-theme .dash-card,body.lola-silver-theme .bouquet-card,body.lola-silver-theme .todo-card,body.lola-silver-theme .photo-card,body.lola-silver-theme .love-msg-card,body.lola-silver-theme .ticket-card,body.lola-silver-theme .future-station-card {border-color:rgba(154,190,244,.48);box-shadow:0 12px 36px #0005,0 0 24px #659aff18}
+body.lola-silver-theme .glow-effect {background:radial-gradient(circle,#699cff44,#ff8cc322,transparent 70%)}
+body.lola-silver-theme .future-timeline-line {background:linear-gradient(#80b2ff,#ff9ecb,#dce4ef)}
+.ring-scene {position:relative;height:300px;max-width:420px;margin:auto;background:radial-gradient(ellipse,#83b5ff25,transparent 65%)}
+.ring-box {position:absolute;left:50%;top:66%;transform:translate(-50%,-50%);width:190px;height:100px;border-radius:22px;background:linear-gradient(145deg,#f2c0da,#819bc4,#dbe4f3);box-shadow:0 20px 40px #0008,inset 0 0 0 9px #ffffff40}
+#ringPage .bouquet-ring-wrapper {top:45%;width:110px;height:110px;z-index:5}
+#ringPage .bouquet-ring-band {background:transparent;border-color:#e5ebf5;box-shadow:0 8px 24px #0008,inset 0 0 12px #a9c7ff}
+#ringPage .bouquet-ring-glow {background:radial-gradient(circle,#a6c8ff88,transparent 70%)}
+
+/* ===== LOLA V5: private-style shared gate + sections ===== */
+.lola-v5-card{max-width:850px;margin:0 auto 1.2rem;padding:1.4rem;border-radius:20px;background:linear-gradient(155deg,rgba(38,40,62,.92),rgba(18,22,38,.95));border:1px solid #bbbecd55;box-shadow:0 15px 55px #0004;position:relative;z-index:5;text-align:right;direction:rtl}
+.lola-v5-card h3{font:700 1.65rem 'Cormorant Garamond',serif;color:#fbd0e6;margin-bottom:.45rem}.lola-v5-card p{color:#cad4e7;font-size:.85rem;line-height:1.85}
+.lola-v5-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;max-width:850px;margin:0 auto}.lola-v5-grid .lola-v5-card{margin:0;width:100%}
+.lola-v5-row{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin-top:.8rem}.lola-v5-input,.lola-v5-select{font:inherit;background:#13192a;border:1px solid #79849a99;border-radius:10px;padding:.65rem .8rem;color:#fff;min-height:42px;min-width:0;flex:1}
+.lola-v5-btn{background:linear-gradient(100deg,#ef8ebc,#d6ddea);border:0;border-radius:10px;padding:.67rem .85rem;color:#28192d;cursor:pointer;font-weight:700;min-height:42px}
+.lola-v5-plain-btn{background:#242a3c;border:1px solid #8190a555;border-radius:9px;color:#e8d9e4;cursor:pointer;padding:.42rem .65rem}
+.lola-v5-tag{background:rgba(246,134,184,.15);border:1px solid rgba(236,163,201,.31);border-radius:99px;padding:.3rem .7rem;color:#f9c1da;font-size:.72rem}
+.lola-v5-items{display:grid;gap:.5rem;margin-top:1rem}.lola-v5-item{display:flex;align-items:center;gap:.6rem;justify-content:space-between;padding:.85rem;border:1px solid rgba(210,218,235,.17);border-radius:12px;background:rgba(8,12,24,.34);flex-wrap:wrap}.lola-v5-item main{flex:1;min-width:150px;font-size:.85rem;line-height:1.65}.lola-v5-item small{color:#aab6c9;display:block}
+.lola-v5-movie-done{text-decoration:line-through;opacity:.57}
+.lola-v5-mood-emoji{font-size:2.2rem;margin:.3rem 0}.lola-v5-counter{font:700 clamp(1.7rem,4vw,2.5rem) 'Cormorant Garamond',serif;color:#f7c3da;letter-spacing:.04rem}
+.lola-v5-pulse{animation:lolaHeartBeat 1.3s ease-in-out infinite;display:inline-block;font-size:2.5rem;cursor:pointer;user-select:none;border:0;background:transparent;filter:drop-shadow(0 0 14px #f58cbd77)}
+@keyframes lolaHeartBeat{0%,100%{transform:scale(1)}20%{transform:scale(1.17)}40%{transform:scale(1)}60%{transform:scale(1.09)}}
+.lola-v5-section{padding-top:11rem}.lola-v5-section .section-title{margin-bottom:1.8rem}
+.lola-v5-notice{font-size:.76rem;color:#b8c4db;line-height:1.8;margin-top:.7rem}
+.lola-v5-hidden{display:none!important}
+#lolaV5Toast{position:fixed;bottom:6rem;left:50%;transform:translateX(-50%) translateY(16px);z-index:7000;background:#1d2234;border:1px solid #f3abd1a0;color:#fff;border-radius:12px;padding:.8rem 1.3rem;opacity:0;pointer-events:none;transition:.24s;max-width:90vw;text-align:center;box-shadow:0 14px 48px #0008}
+#lolaV5Toast.visible{opacity:1;transform:translateX(-50%) translateY(0)}
+body.lola-night-soft{filter:brightness(.83)}
+#lolaV5Side{position:fixed;inset:0 auto 0 0;width:min(330px,86vw);z-index:3500;background:#101522;border-right:1px solid #d1b3cb66;padding:1.6rem;overflow-y:auto;transform:translateX(-105%);transition:transform .25s;box-shadow:12px 0 60px #0008}
+#lolaV5Side.open{transform:none}#lolaV5Side button{display:block;width:100%;margin:.45rem 0;padding:.75rem;background:#212a3e;border:1px solid #475577;border-radius:11px;color:#eee;cursor:pointer;text-align:right}
+#lolaV5Side button:hover{background:#3b304d}
+#lolaV5SideClose{font-size:.95rem}
+.lola-v5-nav-actions{display:flex;align-items:center;gap:.4rem}.lola-v5-nav-actions button{color:#f9d7e8;background:#23283d;border:1px solid #c3abbd55;padding:.49rem .7rem;border-radius:12px;cursor:pointer}
+.lola-v5-events{margin-top:1rem}.lola-v5-event-list{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:.7rem}
+.lola-v5-event-list button{border:1px solid #b78ba544;border-radius:10px;background:#271f36;color:#fce1ee;padding:.5rem .7rem;cursor:pointer}
+@media(max-width:750px){.lola-v5-grid{grid-template-columns:1fr}.lola-v5-section{padding:10rem .85rem 3rem!important}.lola-v5-card{padding:1.1rem}.lola-v5-row{gap:.4rem}.lola-v5-row .lola-v5-input{flex-basis:100%}.lola-v5-nav-actions{margin-left:auto}body.lola-page-mode .glass-nav{gap:.25rem}body.lola-page-mode #home{padding-top:12rem}}
+
+
+/* ===== LOLA V6 visual-only upgrade: existing data + handlers untouched ===== */
+body.lola-silver-theme{background: radial-gradient(ellipse 70% 58% at 5% 12%,rgba(35,67,126,.44),transparent 75%),radial-gradient(ellipse 72% 60% at 94% 65%,rgba(111,36,86,.23),transparent 74%),#070a13}
+body.lola-silver-theme::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:linear-gradient(124deg,transparent 28%,rgba(179,206,255,.034) 49%,transparent 70%);background-size:200% 200%;animation:lolaAuroraDrift 22s ease-in-out infinite alternate}
+@keyframes lolaAuroraDrift {to{background-position:100% 30%}}
+body.lola-silver-theme .glass-nav{box-shadow:0 14px 36px #0006,inset 0 -1px #e6b4db18;backdrop-filter:blur(22px)}
+body.lola-silver-theme .dash-card,body.lola-silver-theme .lola-v5-card,body.lola-silver-theme .love-msg-card,body.lola-silver-theme .ticket-card{backdrop-filter:blur(14px);border-color:#bfcfea44;box-shadow:0 20px 54px #0005,inset 0 1px #fff1;transition:box-shadow .3s,border-color .3s,transform .3s}
+@media(hover:hover){body.lola-silver-theme .dash-card:hover,body.lola-silver-theme .lola-v5-card:hover{border-color:#eaaed583;box-shadow:0 24px 72px #0008,0 0 26px #fdaacc17;transform:translateY(-3px)}}
+body.lola-silver-theme .nav-links a.lola-current{background:linear-gradient(100deg,#92c3ff29,#ffa6d526);box-shadow:inset 0 0 0 1px #ddaaca55,0 0 18px #ed9ac324}
+body.lola-silver-theme .main-btn,body.lola-silver-theme .lola-v5-btn{box-shadow:0 9px 22px #f19acc22,inset 0 1px 0 #fff8}
+body.lola-silver-theme .hero-lola{text-shadow:0 0 40px #9dafff24}
+
+/* Beautiful jewelry presentation: a hinged velvet jewelry box + refined diamond ring.
+   We retain #bouquetRingWrapper and its reveal class & the original button handler. */
+#ringPage .ring-card{position:relative;isolation:isolate;overflow:hidden;max-width:690px;margin-inline:auto;background:radial-gradient(ellipse 70% 55% at 50% 45%,#8c5d9436,transparent 75%),linear-gradient(155deg,#161629,#080d1a);border:1px solid #f0cde16d;box-shadow:0 28px 75px #0008,0 0 55px #ec8cbd16,inset 0 1px #fff2;padding:2.5rem 1.25rem}
+#ringPage .ring-scene{height:355px;max-width:480px;margin:auto;overflow:visible;background:radial-gradient(ellipse 62% 40% at 50% 72%,#ffb0d03d,transparent 80%);perspective:950px}
+#ringPage .ring-scene::before{content:"";position:absolute;left:50%;top:52%;width:340px;height:250px;transform:translate(-50%,-50%);border:1px solid #e7b6d02c;border-radius:50%;box-shadow:0 0 50px #e09bcc13,inset 0 0 36px #8d9ab518;pointer-events:none}
+#ringPage .ring-scene::after{content:"✦";position:absolute;left:19%;top:13%;font-size:27px;color:#e4eaff;text-shadow:0 0 12px #f3d0ff;animation:lolaShine 3s ease-in-out infinite}
+#ringPage .ring-box{position:absolute;left:50%;top:66%;width:224px;height:116px;transform:translate(-50%,-50%);border-radius:30px 30px 41px 41px;background:linear-gradient(155deg,#7a304f 0%,#401d3c 36%,#1c142c 90%);border:3px solid #de9fba;box-shadow:0 28px 35px #000a,0 0 34px #f19dc02a,inset 0 6px 12px #f3aec23a,inset 0 -15px 25px #0608128a;z-index:2}
+#ringPage .ring-box::before{content:"";position:absolute;left:-2px;right:-2px;top:-81px;height:106px;border-radius:85px 85px 22px 22px / 60px 60px 22px 22px;background:radial-gradient(ellipse at 50% 95%,#f3c2e53d 0%,#40213d 59%,#190e29 100%);border:3px solid #d9a1bb;box-shadow:inset 0 2px 16px #d7a3d960,0 10px 19px #0007;transform-origin:50% 98%;transform:rotateX(-38deg) translateY(6px);transition:transform .9s cubic-bezier(.19,1,.3,1)}
+#ringPage .ring-box::after{content:"";position:absolute;left:50%;top:2px;transform:translateX(-50%);height:16px;width:89%;background:linear-gradient(90deg,#270f29,#9c5078 50%,#270f29);border-radius:50%;filter:blur(1px);opacity:.84}
+#ringPage .ring-scene:has(.bouquet-ring-revealed) .ring-box::before{transform:rotateX(-70deg) translateY(-9px)}
+#ringPage .bouquet-ring-wrapper{top:42%;left:50%;width:96px;height:104px;z-index:5;filter:drop-shadow(0 13px 13px #080614cc)}
+#ringPage .bouquet-ring-wrapper.bouquet-ring-revealed{transform:translate(-50%,-72%) scale(1.07);animation:lolaRingLevitate 4.5s 1.15s ease-in-out infinite}
+@keyframes lolaRingLevitate{0%,100%{transform:translate(-50%,-72%) scale(1.07)}50%{transform:translate(-50%,-81%) scale(1.07)}}
+#ringPage .bouquet-ring-band{position:absolute;left:14%;top:13%;width:72%;height:77%;border:8px solid transparent;border-radius:49% 49% 47% 47%;background:linear-gradient(#140d20,#120e1d) padding-box,linear-gradient(125deg,#fdfdff 3%,#d1daec 18%,#777d97 33%,#fff 46%,#9da6ba 66%,#ffffff 84%,#717b95 100%) border-box;box-shadow:0 10px 18px #0009,inset 2px 4px 7px #0008,0 0 20px #eae8ff36}
+#ringPage .bouquet-ring-band::before,#ringPage .bouquet-ring-band::after{content:"";position:absolute;top:0;width:9px;height:22px;border-radius:2px;background:linear-gradient(#fff,#bdc7dc,#898ba9);z-index:1}
+#ringPage .bouquet-ring-band::before{left:8px;transform:rotate(-21deg)}
+#ringPage .bouquet-ring-band::after{right:8px;transform:rotate(21deg)}
+#ringPage .bouquet-ring-diamond{top:-21px;left:50%;width:31px;height:31px;background:linear-gradient(140deg,#fff 0%,#dbe8ff 30%,#92b8e9 49%,#fef9ff 68%,#b2cbea);border:2px solid #fff;border-radius:3px 9px 3px 9px;transform:translateX(-50%) rotate(45deg);box-shadow:0 0 15px #fff,0 0 34px #d8c0ff9c,inset 0 0 9px #fff}
+#ringPage .bouquet-ring-diamond::after{content:"";position:absolute;inset:4px;border:1px solid #ffffffda;box-shadow:inset 0 0 10px #fff9}
+#ringPage .bouquet-ring-glow{inset:-25px;background:radial-gradient(circle,#fff5 0%,#ffc2e538 24%,transparent 68%);filter:blur(8px)}
+#ringPage .ring-card>p{position:relative;z-index:3;color:#f5e5f0;line-height:1.65;text-shadow:0 0 14px #f1b7d15e}
+#ringPage .ring-card>.main-btn{position:relative;z-index:3;padding:.83rem 1.5rem;transition:transform .25s,box-shadow .25s}
+#ringPage .ring-card>.main-btn:hover{transform:translateY(-3px);box-shadow:0 11px 33px #e79ec166}
+
+/* Bouquet 3.0 — layered silk paper and lively roses; original reveal callback retained. */
+#bouquet-section .bouquet-card{max-width:740px;isolation:isolate;background:radial-gradient(ellipse 50% 40% at 50% 35%,#f69bbe27,transparent 93%),linear-gradient(140deg,#171a2c,#0d101e 68%,#21152b);border-color:#f2c0d678;box-shadow:0 30px 75px #0009,0 0 34px #f19abb1a,inset 0 1px #ffffff1c}
+#bouquet-section .bouquet-scene{height:480px;max-width:520px;margin:auto}
+#bouquet-section .lola-bouquet-halo{inset:17px 32px 30px;background:radial-gradient(ellipse,#fca5ce45 0%,#9cacff1a 48%,transparent 74%);filter:blur(23px)}
+#bouquet-section .bouquet-flowers-wrapper{height:402px;transform:translateY(20px) scale(.9)}
+#bouquet-section .bouquet-flowers-wrapper.bouquet-visible{transform:translateY(-5px) scale(1)}
+#bouquet-section .bouquet-flower{filter:drop-shadow(0 8px 6px #310c2588);z-index:6}
+#bouquet-section .bouquet-petal{box-shadow:inset 5px 7px 10px #ffffff6c,inset -5px -8px 13px #a02a6280,0 1px 5px #791c4c66;background:radial-gradient(circle at 28% 25%,#fff2f6 2%,#ffb8d1 35%,#ef6fa5 70%,#ad2b6e 100%);border-radius:85% 35% 85% 45%}
+#bouquet-section .bouquet-center{background:radial-gradient(circle at 38% 30%,#ffe3ed,#e76a99 45%,#a33468 90%);border-color:#f6a3c4}
+#bouquet-section .lola-bouquet-wrap{width:258px;height:256px;bottom:9px;z-index:4}
+#bouquet-section .lola-bouquet-wrap::before{background:linear-gradient(105deg,#f9dee8 0%,#faf3fa 21%,#b9c4da 39%,#ffe7f0 63%,#b6bed4 80%,#fce7ef);clip-path:polygon(0 3%,50% 45%,100% 3%,78% 100%,22% 100%);box-shadow:inset 0 0 15px #fff9}
+#bouquet-section .lola-bouquet-wrap::after{background:linear-gradient(128deg,#ecb3d1bb,#fff9,#edb4db88);clip-path:polygon(0 0,50% 36%,100% 0,63% 100%,37% 100%)}
+#bouquet-section .lola-bouquet-wrap span{bottom:40px;box-shadow:0 2px 13px #b94879b6;background:linear-gradient(90deg,#a64a80,#ffdfeb,#ec8fba,#8c376f)}
+#bouquet-section .bouquet-flower-1{top:-6px}
+#bouquet-section .bouquet-flower-2{top:32px;left:33px}
+#bouquet-section .bouquet-flower-3{top:32px;right:33px}
+#bouquet-section .bouquet-flower-4{top:99px;left:4px}
+#bouquet-section .bouquet-flower-5{top:99px;right:4px}
+#bouquet-section .bouquet-ribbon{bottom:63px}
+#bouquet-section .lola-bouquet-leaf{z-index:3}
+#bouquet-section .lola-bouquet-bottom-message{z-index:17;bottom:3px}
+#bouquet-section .bouquet-floating-petals{height:270px}
+#bouquet-section .bouquet-gift-btn{box-shadow:0 10px 27px #ef9bc244;transition:transform .25s,box-shadow .25s}
+#bouquet-section .bouquet-gift-btn:not(:disabled):hover{transform:translateY(-3px);box-shadow:0 13px 37px #f6a9c86b}
+#bouquet-section .lola-v6-twinkle{position:absolute;pointer-events:none;font-size:18px;color:#fff3fa;text-shadow:0 0 13px #fff,0 0 21px #ff9dca;z-index:16;animation:lolaShine 3.5s ease-in-out infinite}
+#bouquet-section .lola-v6-twinkle.a{left:12%;top:29%;animation-delay:.3s}
+#bouquet-section .lola-v6-twinkle.b{right:15%;top:14%;animation-delay:1.6s}
+#bouquet-section .lola-v6-twinkle.c{left:19%;bottom:24%;animation-delay:2.5s}
+@media(max-width:480px){#ringPage .ring-card{padding:1.6rem .5rem}#ringPage .ring-scene{height:310px;transform:scale(.89);transform-origin:center}#bouquet-section .bouquet-scene{height:440px}#bouquet-section .bouquet-flowers-wrapper{transform:translateY(25px) scale(.78)}#bouquet-section .bouquet-flowers-wrapper.bouquet-visible{transform:translateY(5px) scale(.82)}}
+@media(prefers-reduced-motion:reduce){body.lola-silver-theme::before,#ringPage .bouquet-ring-wrapper.bouquet-ring-revealed,#bouquet-section .lola-v6-twinkle{animation:none}}
+
+</style>
+
+<style id="lola-solid-fix">
+/* Opaque surfaces, readable controls; no changes to storage or event handlers. */
+body,body.lola-silver-theme{background:radial-gradient(ellipse at 10% 0%,#203b65,transparent 55%),radial-gradient(ellipse at 100% 80%,#49223e,transparent 55%),#0c1220!important;color:#f5f6fb!important}
+body.lola-night-soft{filter:none!important}
+#lolaHeartMatrix{opacity:.16!important;z-index:0!important}.hearts-container{opacity:.3!important;z-index:0!important}
+body .glass-nav,body.lola-silver-theme .glass-nav{background:#111c30!important;backdrop-filter:none!important;border-bottom:1px solid #788fb3!important}
+body .dash-card,body .lola-v5-card,body .love-msg-card,body .todo-card,body .photo-card,body .ticket-card,body .future-station-card,body .bouquet-card,body .modal-content,body .leith-chat-panel{background:linear-gradient(145deg,#26354e,#192338)!important;backdrop-filter:none!important;border:1px solid #788aa8!important;box-shadow:0 12px 32px #0007!important;color:#f5f6fb!important}
+body .countdown-card-item,body .lola-birthday-unit,body .lola-v5-item,body .todo-item{background:#111c30!important;border:1px solid #607696!important;color:#f5f6fb!important}
+body input,body select,body textarea{background:#101a2b!important;color:#fff!important;border:1px solid #8295b5!important;color-scheme:dark}body input::placeholder,body textarea::placeholder{color:#bdc8da!important;opacity:1}
+body .lola-v5-card p,body .lola-v5-notice,body .lola-v5-item small{color:#dce5f4!important}
+body .main-btn,body .bouquet-gift-btn,body .lola-v5-btn{background:linear-gradient(110deg,#92bfff,#f5a9d1,#e4eaf4)!important;color:#172034!important;border:1px solid #e4eaf4!important}
+body .nav-links a.lola-current{background:#39547c!important;color:#fff!important}
+#bouquet-section .lola-bouquet-wrap::before{background:linear-gradient(116deg,#fff0f7,#d3dceb 30%,#ffd4e9 66%,#a8adc5)!important}#bouquet-section .lola-bouquet-wrap::after{background:linear-gradient(125deg,#fabeDA,#edecf8)!important}#bouquet-section .lola-bouquet-leaf{opacity:1!important}
+#ringPage .ring-box::after{opacity:1!important}
+body.lola-page-mode .lola-page.lola-current-page{animation:none!important;opacity:1!important}
+</style>
 </head>
-<body>
+<body class="lola-page-mode">
+
+
 
 <div class="hearts-container" id="heartsContainer"></div>
+<canvas id="lolaHeartMatrix" aria-hidden="true"></canvas>
 
 <nav class="glass-nav">
-    <div class="logo" onclick="window.scrollTo({top:0, behavior:'smooth'})">
+    <div class="logo" onclick="lolaNavigate('home')">
         For You <span>♥</span>
     </div>
-    <div class="nav-links">
-        <a href="#home">Home</a>
-        <a href="#memories">Memories</a>
-        <a href="#futureSection">💍 Future</a>
-        <a href="#bouquet-section">💐 Bouquet</a>
-        <a href="#ticketsSection">Tickets</a>
-    </div>
+    <div class="nav-links" id="lolaPageTabs" role="navigation" aria-label="أقسام الموقع">
+            <a href="#home" data-lola-page="home" class="lola-current" aria-current="page">⌂ Home</a>
+            <a href="#loveMessagesPage" data-lola-page="loveMessagesPage" class="" >💌 Love Messages</a>
+            <a href="#todoPage" data-lola-page="todoPage" class="" >✓ Our Plans</a>
+            <a href="#memories" data-lola-page="memories" class="" >▧ Memories</a>
+            <a href="#futureSection" data-lola-page="futureSection" class="" >💍 Our Future</a>
+            <a href="#bouquet-section" data-lola-page="bouquet-section" class="" >💐 Bouquet</a>
+            <a href="#ringPage" data-lola-page="ringPage">💍 Ring</a>
+            <a href="#ticketsSection" data-lola-page="ticketsSection" class="" >🎟️ Tickets</a>
+            <a href="#surprisePage" data-lola-page="surprisePage" class="" >♥ Surprise</a>
+            <a href="#moviePage" data-lola-page="moviePage">🎬 Movies</a>
+            <a href="#moodPage" data-lola-page="moodPage">💙 Mood</a>
+            <a href="#eventsPage" data-lola-page="eventsPage">🗓️ Events</a>
+            <a href="#leithPage" data-lola-page="leithPage">🦁 Leith</a>
+        </div>
+        <div class="lola-v5-nav-actions"><button type="button" onclick="lolaV5OpenSide()" aria-label="القائمة الجانبية">☰</button><button id="lolaThemeToggle" class="lola-theme-switch" type="button" aria-label="تغيير ألوان الموقع" aria-pressed="true" onclick="lolaToggleTheme()">🎨</button></div>
 </nav>
+<aside id="lolaV5Side" dir="rtl" aria-label="إعدادات الموقع">
+ <h2 style="font:700 1.9rem 'Cormorant Garamond',serif;color:#f3bdd9">❤️ Our Little World</h2>
+ <p class="lola-v5-notice">مستخدم واحد مش حسابات منفصلة</p>
+ <button id="lolaV5SideClose" onclick="lolaV5CloseSide()">✕ إغلاق</button>
+ <button onclick="lolaV5Go('home')">🏠 الرئيسية</button>
+ <button onclick="lolaV5Go('moviePage')">🎬 قائمة الأفلام</button>
+ <button onclick="lolaV5Go('moodPage')">💙🩷 الحالة المزاجية</button>
+ <button onclick="lolaV5Go('eventsPage')">🗓️ المناسبات والجيش</button>
+ <button onclick="lolaV5Go('leithPage')">🦁 Leith المساعد</button>
+ <button onclick="lolaV5ToggleNight()">🌗 تخفيف الإضاءة</button>
+ <button onclick="lolaV5ToggleSounds()" id="lolaV5SoundToggle">🔈 تفعيل صوت القلوب</button>
+ <p class="lola-v5-notice">الصور والذكريات القديمة محفوظة. مش بنعمل حسابات أو تسجيل دخول منفصل.</p>
+</aside>
 
-<section id="home" class="hero">
+<section id="home" class="lola-page lola-current-page hero">
     <div class="glow-effect" style="top: -20px; left: -20px;"></div>
     
     <div class="hero-intro">
@@ -1225,10 +1508,28 @@
                 </div>
             </div>
         </div>
+        <!-- Birthday countdown is an addition: the original Together Since card above is untouched. -->
+        <div class="dash-card lola-birthday-card" id="lolaBirthdayCard">
+            <div aria-hidden="true" style="font-size:2.1rem; margin-bottom:.2rem;">🎂 ✨</div>
+            <h3 class="font-serif">Lola's Birthday ❤️</h3>
+            <p id="lolaBirthdaySubtitle">The sweetest day is getting closer…</p>
+            <div class="lola-birthday-grid" role="timer" aria-label="العد التنازلي لعيد ميلاد لولا">
+                <div class="lola-birthday-unit"><div class="lola-birthday-value" id="lolaBdayDays">--</div><span class="lola-birthday-label">Days</span></div>
+                <div class="lola-birthday-unit"><div class="lola-birthday-value" id="lolaBdayHours">--</div><span class="lola-birthday-label">Hours</span></div>
+                <div class="lola-birthday-unit"><div class="lola-birthday-value" id="lolaBdayMins">--</div><span class="lola-birthday-label">Mins</span></div>
+                <div class="lola-birthday-unit"><div class="lola-birthday-value" id="lolaBdaySecs">--</div><span class="lola-birthday-label">Secs</span></div>
+            </div>
+            <div class="lola-birthday-options"><input id="lolaBirthdayDate" type="date" aria-label="تاريخ عيد ميلاد لولا"><button onclick="lolaSaveBirthday()" type="button">حفظ التاريخ</button></div>
+            <p id="lolaBirthdayStatus" aria-live="polite">اختار تاريخ عيد الميلاد ❤️</p>
+        </div>
+    </div>
+    <div class="lola-v5-grid" style="width:min(93%,850px);margin:1.3rem auto 0">
+     <div class="lola-v5-card" style="text-align:center"><h3>🪖 لحد ما نرجع</h3><div id="lolaV5ArmyTimer" class="lola-v5-counter">--</div><p>مارس 2028 ❤️ · التاريخ قابل للتعديل</p></div>
+     <div class="lola-v5-card" style="text-align:center"><h3>💙 Heartbeat 🩷</h3><button type="button" class="lola-v5-pulse" onclick="lolaV5Heart()" aria-label="ابعت قلب">💞</button><p id="lolaV5HeartsCount">القلوب اللي بعتها: 0</p></div>
     </div>
 </section>
 
-<section class="love-messages-container">
+<section id="loveMessagesPage" class="love-messages-container lola-page">
     <div class="section-title" style="margin-bottom: 2rem;">
         <p>100 Reasons I Love You ❤️</p>
         <h2>Love <span>Message</span></h2>
@@ -1241,7 +1542,7 @@
     </div>
 </section>
 
-<section class="todo-container">
+<section id="todoPage" class="todo-container lola-page">
     <div class="section-title" style="margin-bottom: 2rem;">
         <p>Our Special Plans</p>
         <h2>Our <span>Todo List</span></h2>
@@ -1256,7 +1557,7 @@
     </div>
 </section>
 
-<section id="memories" class="gallery-container">
+<section id="memories" class="lola-page gallery-container">
     <div class="section-title">
         <p>Moments I want to keep forever</p>
         <h2>Our <span>Memories</span></h2>
@@ -1272,7 +1573,7 @@
     </div>
 </section>
 
-<section id="futureSection" class="future-section">
+<section id="futureSection" class="lola-page future-section">
     <div class="section-title">
         <p>Where our path leads together</p>
         <h2>💍 <span>Future With You</span></h2>
@@ -1294,15 +1595,25 @@
     </div>
 </div>
 
-<section id="bouquet-section" class="bouquet-main-container">
+<section id="bouquet-section" class="lola-page bouquet-main-container">
     <div class="bouquet-section-title">
         <p>A gift made just for you</p>
-        <h2>💐 <span>A Bouquet for You</span> 💍</h2>
+        <h2>💐 <span>A Bouquet for You</span></h2>
     </div>
 
     <div class="bouquet-card">
         <div class="bouquet-scene" id="bouquetSceneContainer">
+            <div class="lola-bouquet-halo" aria-hidden="true"></div>
+            <i class="lola-v6-twinkle a" aria-hidden="true">✦</i><i class="lola-v6-twinkle b" aria-hidden="true">✧</i><i class="lola-v6-twinkle c" aria-hidden="true">✦</i>
+            <div class="lola-bouquet-shimmer lola-shimmer-one" aria-hidden="true">✧</div>
+            <div class="lola-bouquet-shimmer lola-shimmer-two" aria-hidden="true">✦</div>
+            <div class="lola-bouquet-shimmer lola-shimmer-three" aria-hidden="true">✧</div>
             <div class="bouquet-flowers-wrapper" id="bouquetFlowersWrapper">
+                <div class="lola-bouquet-wrap" aria-hidden="true"><span></span></div>
+                <div class="lola-bouquet-leaf lola-leaf-one" aria-hidden="true"></div>
+                <div class="lola-bouquet-leaf lola-leaf-two" aria-hidden="true"></div>
+                <div class="lola-bouquet-leaf lola-leaf-three" aria-hidden="true"></div>
+                <div class="lola-bouquet-leaf lola-leaf-four" aria-hidden="true"></div>
                 <div class="bouquet-stems">
                     <div class="bouquet-stem-line bouquet-stem-1"></div>
                     <div class="bouquet-stem-line bouquet-stem-2"></div>
@@ -1349,15 +1660,9 @@
                 </div>
             </div>
 
-            <div class="bouquet-ring-wrapper" id="bouquetRingWrapper">
-                <div class="bouquet-ring-glow"></div>
-                <div class="bouquet-ring-band">
-                    <div class="bouquet-ring-diamond">
-                        <div class="bouquet-diamond-sparkle"></div>
-                    </div>
-                </div>
-            </div>
 
+
+            <div class="lola-bouquet-bottom-message">A little garden, made just for you ♡</div>
             <div class="bouquet-floating-petals" id="bouquetFloatingPetals">
                 <div class="bouquet-fpetal bouquet-fp-1">🌸</div>
                 <div class="bouquet-fpetal bouquet-fp-2">🌸</div>
@@ -1366,7 +1671,7 @@
         </div>
 
         <div class="bouquet-text-display" id="bouquetTextDisplay">
-            <p class="bouquet-primary-text">ورد ليكي يا لولا... 🌸<br>وخاتم لوحده مش كفاية يوصف اللي نفسي فيه... 💍❤️</p>
+            <p class="bouquet-primary-text">ورد ليكي يا لولا... 🌸<br>كل وردة بتقولك بحبك ❤️</p>
         </div>
 
         <div class="bouquet-action-wrap">
@@ -1376,6 +1681,17 @@
         </div>
     </div>
 </section>
+<section id="ringPage" class="lola-page section" style="text-align:center;max-width:52rem">
+<div class="section-title"><p>A promise for our future</p><h2>💍 <span>A Ring for You</span></h2></div>
+<div class="bouquet-card ring-card"><div class="ring-scene"><div class="ring-box"></div>            <div class="bouquet-ring-wrapper" id="bouquetRingWrapper">
+                <div class="bouquet-ring-glow"></div>
+                <div class="bouquet-ring-band">
+                    <div class="bouquet-ring-diamond">
+                        <div class="bouquet-diamond-sparkle"></div>
+                    </div>
+                </div>
+            </div></div><p id="ringMessage" class="font-serif" style="font-size:1.6rem;margin:1rem">هدية صغيرة لوعد كبير ❤️</p><button class="main-btn" type="button" onclick="document.getElementById('bouquetRingWrapper').classList.add('bouquet-ring-revealed');document.getElementById('ringMessage').textContent='نفسي ييجي اليوم اللي ألبسك فيه الخاتم بإيدي يا لولا ❤️';this.textContent='Forever Together ♥'">افتحي الخاتم 💍</button></div></section>
+
 
 <div class="lightbox-modal" id="lightboxModal">
     <div class="lightbox-container">
@@ -1393,7 +1709,7 @@
     </div>
 </div>
 
-<section id="ticketsSection" class="tickets-container">
+<section id="ticketsSection" class="lola-page tickets-container">
     <div class="section-title">
         <p>Tickets to the moments we'll never forget ❤️</p>
         <h2>🎟️ <span>Memory Tickets</span></h2>
@@ -1451,7 +1767,7 @@
     </div>
 </div>
 
-<section class="section" style="text-align: center; padding-bottom: 8.0rem;">
+<section id="surprisePage" class="section lola-page" style="text-align: center; padding-bottom: 8.0rem;">
     <p class="small-title">One last thing...</p>
     <h2 style="font-size: 2.5rem; margin-bottom: 2.0rem; font-family: 'Cormorant Garamond', serif;">
         There's something I want to tell you
@@ -1461,6 +1777,35 @@
     </button>
 </section>
 
+
+<section id="moviePage" class="lola-page lola-v5-section">
+ <div class="section-title"><p>Movies we want to watch together 🍿</p><h2>🎬 <span>Movie Night</span></h2></div>
+ <div class="lola-v5-card">
+  <h3>قائمة أفلامنا ❤️</h3><p>اكتب اسم أي فيلم عايزين تتفرجوا عليه. لما تتفرجوا عليه، علّم عليه كمُشاهَد.</p>
+  <form id="lolaV5MovieForm" class="lola-v5-row"><input id="lolaV5MovieInput" class="lola-v5-input" maxlength="120" placeholder="اسم الفيلم..." required><button type="submit" class="lola-v5-btn">+ إضافة فيلم</button></form>
+  <div class="lola-v5-row"><button class="lola-v5-plain-btn" onclick="lolaV5SetMovieFilter('all')">الكل</button><button class="lola-v5-plain-btn" onclick="lolaV5SetMovieFilter('todo')">لسه هنتفرج</button><button class="lola-v5-plain-btn" onclick="lolaV5SetMovieFilter('done')">اتفرجنا عليها</button><span class="lola-v5-tag" id="lolaV5MovieStats">0 Movies</span></div>
+  <div class="lola-v5-items" id="lolaV5Movies"></div>
+ </div>
+</section>
+<section id="moodPage" class="lola-page lola-v5-section">
+ <div class="section-title"><p>Two hearts, one little world</p><h2>💙 <span>Our Feelings</span> 🩷</h2></div>
+ <div class="lola-v5-grid">
+  <div class="lola-v5-card"><h3>💙 يوسف</h3><div class="lola-v5-mood-emoji" id="lolaV5MoodYEmoji">🤍</div><label for="lolaV5MoodY">الحالة المزاجية</label><select id="lolaV5MoodY" class="lola-v5-select" onchange="lolaV5SaveMood('y')"></select><input id="lolaV5NoteY" class="lola-v5-input" maxlength="220" placeholder="رسالة قصيرة..." style="width:100%;margin-top:.7rem"><button type="button" class="lola-v5-btn" style="margin-top:.7rem" onclick="lolaV5SaveMood('y')">حفظ</button></div>
+  <div class="lola-v5-card"><h3>🩷 لولا</h3><div class="lola-v5-mood-emoji" id="lolaV5MoodLEmoji">🤍</div><label for="lolaV5MoodL">الحالة المزاجية</label><select id="lolaV5MoodL" class="lola-v5-select" onchange="lolaV5SaveMood('l')"></select><input id="lolaV5NoteL" class="lola-v5-input" maxlength="220" placeholder="رسالة قصيرة..." style="width:100%;margin-top:.7rem"><button type="button" class="lola-v5-btn" style="margin-top:.7rem" onclick="lolaV5SaveMood('l')">حفظ</button></div>
+ </div>
+ <div class="lola-v5-card" style="margin-top:1rem"><p>💙 و 🩷 هنا مجرد خانتين للحالة، <b>مش حسابات منفصلة</b>. ومفيش سطر "آخر تحديث".</p></div>
+</section>
+<section id="eventsPage" class="lola-page lola-v5-section">
+ <div class="section-title"><p>Little dates that mean everything</p><h2>🗓️ <span>Special Events</span></h2></div>
+ <div class="lola-v5-card"><h3>🪖 عداد انتهاء الجيش</h3><p id="lolaV5ArmyDateLabel">مارس 2028</p><div class="lola-v5-counter" id="lolaV5ArmyDetailed">--</div><div class="lola-v5-row"><input type="date" id="lolaV5ArmyDate" class="lola-v5-input"><button type="button" class="lola-v5-btn" onclick="lolaV5SaveArmy()">حفظ التاريخ</button></div><p class="lola-v5-notice">المعروف حاليًا شهر 3 / 2028 بس، عشان كده تاريخ العد المبدئي هو نهاية الشهر 31 مارس 2028. غيّره من هنا لما تعرف اليوم الدقيق.</p></div>
+ <div class="lola-v5-card"><h3>🎉 مناسباتنا وتذكيراتنا</h3><form id="lolaV5EventForm" class="lola-v5-row"><input id="lolaV5EventTitle" class="lola-v5-input" maxlength="100" placeholder="اسم المناسبة / التذكير" required><input id="lolaV5EventDate" class="lola-v5-input" type="date" required><button class="lola-v5-btn" type="submit">+ إضافة</button></form><div id="lolaV5EventItems" class="lola-v5-items"></div></div>
+</section>
+<section id="leithPage" class="lola-page lola-v5-section">
+ <div class="section-title"><p>Your gentle little reminder buddy</p><h2>🦁 <span>Leith 2.0</span></h2></div>
+ <div class="lola-v5-card"><h3>صباح الخير يا قلوب ❤️</h3><p>التذكيرات، المهام، المناسبات، واقتراحات الخروجات والأفلام في مكان واحد.</p><div class="lola-v5-items" id="lolaV5AssistantFeed"></div><div class="lola-v5-row"><button class="lola-v5-btn" type="button" onclick="lolaV5Suggestion('date')">💑 اقتراح خروجة</button><button class="lola-v5-btn" type="button" onclick="lolaV5Suggestion('movie')">🍿 فيلم الليلة</button><button class="lola-v5-btn" type="button" onclick="lolaV5Suggestion('love')">💌 رسالة حب</button></div><div class="lola-v5-card" id="lolaV5SuggestionBox" style="margin-top:1rem">اختار نوع الاقتراح ❤️</div><p class="lola-v5-notice">Leith هنا مساعد محلي بالقواعد والاقتراحات، من غير اشتراكات AI. بيعرض التذكيرات عند فتح الموقع، مش إشعارات مضمونة والموقع مقفول.</p></div>
+</section>
+
+<div id="lolaV5Toast" role="status" aria-live="polite"></div>
 <div class="modal" id="surpriseModal">
     <div class="modal-content">
         <button class="close-modal" onclick="closeSurprise()">×</button>
@@ -1499,10 +1844,7 @@
             <button class="leith-action-btn" onclick="triggerLeithSurprise()">🎁 Surprise</button>
         </div>
 
-        <div class="leith-sender-toggle">
-            <button type="button" class="leith-sender-btn active" id="senderBtnJojo" onclick="setLeithSender('jojo')">❤️ جوجو</button>
-            <button type="button" class="leith-sender-btn" id="senderBtnLola" onclick="setLeithSender('lola')">🤍 لولا</button>
-        </div>
+
 
         <div class="leith-input-row">
             <input type="text" id="leithUserInput" class="leith-user-input" placeholder="اكتبي رسالة..." onkeypress="handleLeithKeypress(event)">
@@ -1569,7 +1911,8 @@
                     appState = Object.assign({}, appState, parsed);
                 }
             } else {
-                saveAppState();
+                // No local state: remote pull will populate first; do not upsert defaults.
+                localStorage.setItem(APP_STORAGE_KEY, JSON.stringify(appState));
             }
         } catch(e) {
             console.error("Error loading app state:", e);
@@ -1845,7 +2188,7 @@
         window.addEventListener('DOMContentLoaded', () => {
             const flowersWrapper = document.getElementById('bouquetFlowersWrapper');
             const flowerItems = document.querySelectorAll('.bouquet-flower');
-            const ringWrapper = document.getElementById('bouquetRingWrapper');
+            const ringWrapper = null;
             const textDisplay = document.getElementById('bouquetTextDisplay');
             const giftBtn = document.getElementById('bouquetGiftBtn');
             const sceneContainer = document.getElementById('bouquetSceneContainer');
@@ -2321,7 +2664,9 @@
         const dot = document.getElementById('leithUnreadDot');
         if (textEl) textEl.textContent = msg;
         if (dot) dot.classList.add('active');
-        setLeithSender(sender);
+        // Displaying an incoming message should not write back to the database.
+        const shown = document.getElementById('leithSenderDisplay');
+        if(shown) shown.textContent=sender==='lola'?'🤍 لولا':'❤️ جوجو';
     }
 
     function triggerLeithSurprise() {
@@ -2373,6 +2718,218 @@
         }, 1000);
     }
 
+
+
+/* ===== LOLA ADD-ON: switch theme, heart matrix, birthday countdown ===== */
+const LOLA_THEME_KEY = 'lola_look_theme_v1';
+const LOLA_BIRTHDAY_KEY = 'lola_birthday_month_day_v1';
+let lolaBirthdayTimer = null;
+function lolaApplyTheme(choice) {
+    const silver = choice !== 'original';
+    document.body.classList.toggle('lola-silver-theme', silver);
+    const btn = document.getElementById('lolaThemeToggle');
+    if (btn) {
+        btn.textContent = silver ? '🎨 Blue × Pink × Silver' : '🎨 Original Look';
+        btn.setAttribute('aria-pressed', String(silver));
+        btn.title = silver ? 'اضغط للرجوع للألوان الأصلية' : 'اضغط للبينك والسيلفر';
+    }
+}
+function lolaToggleTheme() {
+    const next = document.body.classList.contains('lola-silver-theme') ? 'original' : 'silver';
+    try { localStorage.setItem(LOLA_THEME_KEY, next); } catch (e) {}
+    lolaApplyTheme(next);
+}
+function lolaStartHeartMatrix() {
+    const canvas = document.getElementById('lolaHeartMatrix');
+    if (!canvas || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    let w, h, drops = [], timer=0;
+    const unit = 37;
+    function resize() {
+        const ratio = Math.min(window.devicePixelRatio||1, 2);
+        w = window.innerWidth; h = window.innerHeight;
+        canvas.width = Math.ceil(w * ratio); canvas.height = Math.ceil(h * ratio);
+        ctx.setTransform(ratio,0,0,ratio,0,0);
+        drops = Array.from({length:Math.ceil(w / unit)},()=> Math.random() * -(h/unit));
+        ctx.clearRect(0,0,w,h);
+    }
+    resize(); window.addEventListener('resize', resize, {passive:true});
+    let frame=0;
+    function step(time) {
+        requestAnimationFrame(step);
+        if (document.hidden || time-timer<42) return;
+        timer=time;
+        ctx.fillStyle='rgba(10,11,18,.12)';ctx.fillRect(0,0,w,h);
+        ctx.textAlign='center';ctx.font='18px sans-serif';
+        for (let i=0;i<drops.length;i++) {
+            const x=i*unit+unit/2, y=drops[i]*unit;
+            ctx.fillStyle = (i%3===0)?'rgba(229,235,245,.62)':(i%3===1)?'rgba(105,165,255,.72)':'rgba(248,122,171,.68)';
+            ctx.fillText((i+frame)%3===0?'♥':((i+frame)%3===1?'♡':'❤'), x, y);
+            if (y > h + 60 && Math.random()>.975) drops[i]= -Math.random()*12;
+            else drops[i] += .16 + (i%3)*.038;
+        }
+        frame++;
+    }
+    requestAnimationFrame(step);
+}
+function lolaCairoDateParts(date) {
+    const parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Cairo',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(date);
+    return Object.fromEntries(parts.filter(p=>p.type!=='literal').map(p=>[p.type, Number(p.value)]));
+}
+/* Convert a Cairo wall-clock midnight to a UTC instant, respecting Egypt's DST. */
+function lolaCairoMidnight(year,month,day) {
+    const wall=Date.UTC(year,month-1,day,0,0,0);
+    let guess=wall-(2*60*60*1000);
+    for(let i=0;i<4;i++) {
+        const actual=lolaCairoDateParts(new Date(guess));
+        const seen=Date.UTC(actual.year,actual.month-1,actual.day,actual.hour,actual.minute,actual.second);
+        const delta=seen-wall;
+        guess-=delta;
+        if(delta===0)break;
+    }
+    return guess;
+}
+function lolaReadBirthday() {
+    try { const saved=JSON.parse(localStorage.getItem(LOLA_BIRTHDAY_KEY)||'null');
+        if(saved && Number.isInteger(saved.month) && Number.isInteger(saved.day) && saved.month>=1 && saved.month<=12 && saved.day>=1 && saved.day<=31) return saved;
+    } catch(e) {}
+    return null;
+}
+function lolaSaveBirthday() {
+    const el=document.getElementById('lolaBirthdayDate'), status=document.getElementById('lolaBirthdayStatus');
+    if(!el || !el.value) { if(status)status.textContent='اختار تاريخ عيد الميلاد الأول ❤️';return; }
+    const [yr,m,d]=el.value.split('-').map(Number);
+    if(!yr || !m || !d || new Date(Date.UTC(yr,m-1,d)).getUTCMonth()!==m-1 || new Date(Date.UTC(yr,m-1,d)).getUTCDate()!==d) {
+        if(status)status.textContent='التاريخ مش صحيح، جرّب تاني';return;
+    }
+    try {localStorage.setItem(LOLA_BIRTHDAY_KEY,JSON.stringify({month:m,day:d}));}catch(e) {}
+    if(status)status.textContent='اتحفظ التاريخ على الجهاز ده ❤️';
+    lolaUpdateBirthday();
+}
+function lolaUpdateBirthday() {
+    const date=lolaReadBirthday();
+    const subtitle=document.getElementById('lolaBirthdaySubtitle');
+    const status=document.getElementById('lolaBirthdayStatus');
+    if(!date) {
+       ['lolaBdayDays','lolaBdayHours','lolaBdayMins','lolaBdaySecs'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent='--';});
+       if(status)status.textContent='اختار تاريخ عيد الميلاد من فوق ❤️';
+       return;
+    }
+    const parts=lolaCairoDateParts(new Date());
+    const today=parts.month===date.month && parts.day===date.day;
+    let targetYear=parts.year;
+    if(!today && (parts.month>date.month || (parts.month===date.month && parts.day>date.day)))targetYear++;
+    let target=0;
+    for(let i=0;i<8;i++,targetYear++) {
+        if(new Date(Date.UTC(targetYear,date.month-1,date.day)).getUTCMonth()!==date.month-1)continue;
+        const instant=lolaCairoMidnight(targetYear,date.month,date.day);
+        if(today || instant>Date.now()) {target=instant;break;}
+    }
+    const ms=today?0:Math.max(0,target-Date.now());
+    const days=Math.floor(ms/86400000),hours=Math.floor(ms%86400000/3600000),mins=Math.floor(ms%3600000/60000),secs=Math.floor(ms%60000/1000);
+    [['lolaBdayDays',days],['lolaBdayHours',hours],['lolaBdayMins',mins],['lolaBdaySecs',secs]].forEach(([id,n])=>{
+        const el=document.getElementById(id);if(el)el.textContent=String(n).padStart(2,'0');
+    });
+    if(subtitle)subtitle.textContent=today?'🎉 Happy Birthday, Lola! أجمل يوم في السنة ❤️':'A little closer to your special day… 🎂';
+    if(status) status.textContent=today?'كل سنة وإنتِ حبيبتي يا لولا! ❤️':'📅 '+String(date.day).padStart(2,'0')+'/'+String(date.month).padStart(2,'0')+' — توقيت القاهرة 🇪🇬';
+}
+function lolaInitAddons() {
+    let theme='silver';try{theme=localStorage.getItem(LOLA_THEME_KEY)||'silver';}catch(e){}
+    lolaApplyTheme(theme);
+    lolaUpdateBirthday();
+    if(!lolaBirthdayTimer)lolaBirthdayTimer=setInterval(lolaUpdateBirthday,1000);
+    lolaStartHeartMatrix();
+}
+window.addEventListener('DOMContentLoaded',lolaInitAddons);
+
+
+/* LOLA: one section at a time (no site-wide scrolling). Does not modify any stored app data. */
+(function(){
+    const pages=['home','loveMessagesPage','todoPage','memories','futureSection','bouquet-section','ringPage','ticketsSection','surprisePage','moviePage','moodPage','eventsPage','leithPage'];
+    function pageFromHash(){const id=decodeURIComponent(window.location.hash.slice(1));return pages.includes(id)?id:'home';}
+    function showPage(id){
+        if(!pages.includes(id))id='home';
+        document.body.classList.add('lola-page-mode');
+        pages.forEach(pageId=>{
+            const section=document.getElementById(pageId);
+            if(section) {
+                const active=pageId===id;
+                section.classList.toggle('lola-current-page',active);
+                section.setAttribute('aria-hidden',String(!active));
+            }
+        });
+        document.querySelectorAll('[data-lola-page]').forEach(a=>{
+            const on=a.getAttribute('data-lola-page')===id;
+            a.classList.toggle('lola-current',on);
+            if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+        });
+        window.scrollTo({top:0,behavior:'instant'});
+    }
+    window.lolaNavigate=function(id){
+        if(!pages.includes(id))id='home';
+        if(window.location.hash==='#'+id)showPage(id);else window.location.hash=id;
+    };
+    document.addEventListener('DOMContentLoaded',()=>{
+        document.querySelectorAll('[data-lola-page]').forEach(a=>a.addEventListener('click',(event)=>{event.preventDefault();window.lolaNavigate(a.getAttribute('data-lola-page'));}));
+        window.addEventListener('hashchange',()=>showPage(pageFromHash()));
+        showPage(pageFromHash());
+    });
+})();
+
+
+/* ===== LOLA V5 single shared site ===== */
+const LOLA_V5_STORAGE='lola_v5_shared_extras_2026';
+let lolaV5State={movies:[],events:[],moods:{y:{mood:'love',note:''},l:{mood:'love',note:''}},hearts:0,armyDate:'2028-03-31',sounds:false,night:false};
+let lolaV5MovieFilter='all',lolaV5Channel;
+const lolaV5Moods=[['happy','😊 مبسوط'],['sad','😔 زعلان'],['angry','😡 متعصب'],['miss','🥺 مشتاق'],['tired','😴 تعبان'],['bored','😑 زهقان'],['love','😍 بحبك'],['neutral','🤍 عادي']];
+const lolaV5Emoji={happy:'😊',sad:'😔',angry:'😡',miss:'🥺',tired:'😴',bored:'😑',love:'😍',neutral:'🤍'};
+function lolaV5Read(){try{const o=JSON.parse(localStorage.getItem(LOLA_V5_STORAGE)||'null');if(o&&typeof o==='object'){lolaV5State={...lolaV5State,...o,moods:{...lolaV5State.moods,...o.moods}}}}catch(e){}}
+function lolaV5Store(){try{localStorage.setItem(LOLA_V5_STORAGE,JSON.stringify(lolaV5State));lolaV5Channel?.postMessage({type:'refresh'});}catch(e){console.warn('[V5] saved locally only',e)}lolaV5Render();}
+function lolaV5Escape(t){return String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function lolaV5Toast(message){const el=document.getElementById('lolaV5Toast');if(!el)return;el.textContent=message;el.classList.add('visible');clearTimeout(el._close);el._close=setTimeout(()=>el.classList.remove('visible'),2800);}
+function lolaV5OpenSide(){document.getElementById('lolaV5Side').classList.add('open')}
+function lolaV5CloseSide(){document.getElementById('lolaV5Side').classList.remove('open')}
+function lolaV5Go(page){lolaV5CloseSide();window.lolaNavigate?.(page)}
+function lolaV5SetMovieFilter(x){lolaV5MovieFilter=x;lolaV5RenderMovies();}
+function lolaV5AddMovie(e){e.preventDefault();const inp=document.getElementById('lolaV5MovieInput'),title=inp.value.trim();if(!title)return;
+ if(lolaV5State.movies.some(x=>x.title.toLocaleLowerCase()===title.toLocaleLowerCase()))return lolaV5Toast('الفيلم ده موجود بالفعل 🍿');
+ lolaV5State.movies.push({id:crypto.randomUUID?.()||Date.now()+'',title,done:false});inp.value='';lolaV5Store();lolaV5Toast('اتضاف لقائمة الأفلام 🎬');}
+function lolaV5MarkMovie(id){const x=lolaV5State.movies.find(x=>x.id===id);if(x){x.done=!x.done;lolaV5Store()}}
+function lolaV5DeleteMovie(id){if(!confirm('تحذف الفيلم من القائمة؟'))return;lolaV5State.movies=lolaV5State.movies.filter(x=>x.id!==id);lolaV5Store()}
+function lolaV5RenderMovies(){const wrap=document.getElementById('lolaV5Movies');if(!wrap)return;const filtered=lolaV5State.movies.filter(x=>lolaV5MovieFilter==='all'||(lolaV5MovieFilter==='done'?x.done:!x.done));wrap.replaceChildren();
+ if(!filtered.length){wrap.textContent='القائمة فاضية حاليًا 🍿';}
+ filtered.forEach(x=>{const el=document.createElement('div');el.className='lola-v5-item';const box=document.createElement('input');box.type='checkbox';box.checked=!!x.done;box.setAttribute('aria-label','اتفرجنا على '+x.title);box.onchange=()=>lolaV5MarkMovie(x.id);const main=document.createElement('main');main.className=x.done?'lola-v5-movie-done':'';main.textContent=x.title;const del=document.createElement('button');del.className='lola-v5-plain-btn';del.textContent='حذف';del.onclick=()=>lolaV5DeleteMovie(x.id);el.append(box,main,del);wrap.append(el)});
+ document.getElementById('lolaV5MovieStats').textContent=lolaV5State.movies.filter(x=>x.done).length+' / '+lolaV5State.movies.length+' اتفرجنا';}
+function lolaV5SaveMood(who){const key=who==='y'?'Y':'L';const select=document.getElementById('lolaV5Mood'+key);const note=document.getElementById('lolaV5Note'+key);lolaV5State.moods[who]={mood:select.value,note:note.value.slice(0,220)};lolaV5Store();lolaV5Toast('اتحفظت الحالة ❤️')}
+function lolaV5RenderMoods(){for(const who of ['y','l']){const key=who==='y'?'Y':'L',obj=lolaV5State.moods[who]||{mood:'neutral',note:''};const sel=document.getElementById('lolaV5Mood'+key);if(!sel)continue;if(!sel.options.length)lolaV5Moods.forEach(([v,label])=>sel.add(new Option(label,v)));if(document.activeElement!==sel)sel.value=obj.mood||'neutral';const emoji=document.getElementById('lolaV5Mood'+key+'Emoji');emoji.textContent=lolaV5Emoji[obj.mood]||'🤍';const input=document.getElementById('lolaV5Note'+key);if(document.activeElement!==input)input.value=obj.note||'';}}
+function lolaV5DateValid(v){if(!/^\d{4}-\d{2}-\d{2}$/.test(v))return false;const x=new Date(v+'T12:00:00Z');return !Number.isNaN(x.valueOf()) && x.toISOString().slice(0,10)===v;}
+function lolaV5DatePretty(d){try{return new Intl.DateTimeFormat('ar-EG',{day:'numeric',month:'long',year:'numeric',timeZone:'Africa/Cairo'}).format(new Date(d+'T12:00:00Z'))}catch(e){return d}}
+function lolaV5SaveArmy(){const d=document.getElementById('lolaV5ArmyDate').value;if(!lolaV5DateValid(d))return lolaV5Toast('اختار تاريخ صحيح');lolaV5State.armyDate=d;lolaV5Store();lolaV5Toast('اتحفظ تاريخ الجيش 🪖')}
+function lolaV5ArmyLeft(){const d=lolaV5State.armyDate||'2028-03-31';const left=Math.max(0,Math.ceil((new Date(d+'T00:00:00+02:00').getTime()-Date.now())/86400000));return left;}
+function lolaV5RenderArmy(){const d=lolaV5State.armyDate||'2028-03-31',n=lolaV5ArmyLeft();for(const id of ['lolaV5ArmyTimer','lolaV5ArmyDetailed']){const e=document.getElementById(id);if(e)e.textContent=n?'فاضل '+n+' يوم 🪖':'🎉 خلصت الفترة ❤️'}const inp=document.getElementById('lolaV5ArmyDate');if(inp&&document.activeElement!==inp)inp.value=d;const l=document.getElementById('lolaV5ArmyDateLabel');if(l)l.textContent='الموعد: '+lolaV5DatePretty(d)}
+function lolaV5Heart(){lolaV5State.hearts=(Number(lolaV5State.hearts)||0)+1;lolaV5Store();lolaV5Toast('القلب وصل 💞');lolaV5Beep();}
+function lolaV5AddEvent(e){e.preventDefault();const title=document.getElementById('lolaV5EventTitle').value.trim(),date=document.getElementById('lolaV5EventDate').value;if(!title||!lolaV5DateValid(date))return;lolaV5State.events.push({id:crypto.randomUUID?.()||Date.now()+'',title,date});document.getElementById('lolaV5EventForm').reset();lolaV5Store();lolaV5Toast('اتضافت المناسبة 🗓️')}
+function lolaV5RemoveEvent(id){lolaV5State.events=lolaV5State.events.filter(x=>x.id!==id);lolaV5Store()}
+function lolaV5DaysUntil(d){return Math.ceil((new Date(d+'T12:00:00Z').getTime()-Date.now())/86400000)}
+function lolaV5RenderEvents(){const el=document.getElementById('lolaV5EventItems');if(!el)return;el.replaceChildren();const items=[...lolaV5State.events].sort((a,b)=>a.date.localeCompare(b.date));if(!items.length)el.textContent='لسه مفيش مناسبات مضافة ❤️';items.forEach(x=>{const row=document.createElement('div');row.className='lola-v5-item';const main=document.createElement('main');const st=document.createElement('strong');st.textContent=x.title;const small=document.createElement('small');const days=lolaV5DaysUntil(x.date);small.textContent=lolaV5DatePretty(x.date)+' · '+(days>=0?'فاضل '+days+' يوم':'فات من '+Math.abs(days)+' يوم');main.append(st,small);const del=document.createElement('button');del.className='lola-v5-plain-btn';del.textContent='حذف';del.onclick=()=>lolaV5RemoveEvent(x.id);row.append(main,del);el.append(row)})}
+function lolaV5Suggestion(type){const options={date:['خروجة بسيطة: قهوة ومشية هادية مع بعض ☕❤️','نختار مكان جديد وناخد أول صورة فيه 📷','Picnic صغير مع ساندوتشات وموسيقى 🎶'],movie:['اختاروا فيلم من قائمة Movie Night واعمِلوا فشار 🍿','ليلة أفلام كلاسيكية مع مشروب سخن 🎬','فيلم كوميدي وضحك من القلب 🤣'],love:['كل يوم باختارك من جديد ❤️','وجودك بيخلّي حتى أصعب يوم أسهل 💗','بحبك قد كل حاجة حلوة لسه جاية 💙🩷']};const a=options[type]||options.date;document.getElementById('lolaV5SuggestionBox').textContent=a[Math.floor(Math.random()*a.length)];lolaV5Beep()}
+function lolaV5RenderFeed(){const e=document.getElementById('lolaV5AssistantFeed');if(!e)return;e.replaceChildren();const tasks=(typeof appState!=='undefined'&&Array.isArray(appState.todos)?appState.todos:[]).filter(x=>!x.completed).slice(0,4);const events=lolaV5State.events.filter(x=>lolaV5DaysUntil(x.date)>=0).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,4);const lines=[`🪖 الجيش: فاضل ${lolaV5ArmyLeft()} يوم على التاريخ المختار`,`💌 القلوب: ${Number(lolaV5State.hearts)||0} قلب`,`🎬 أفلام لسه هنتفرج عليها: ${lolaV5State.movies.filter(x=>!x.done).length}`,...tasks.map(x=>'✅ مهمة: '+x.text),...events.map(x=>'🎉 '+x.title+' — '+lolaV5DatePretty(x.date))];lines.forEach(t=>{const row=document.createElement('div');row.className='lola-v5-item';row.textContent=t;e.append(row)})}
+function lolaV5Render(){lolaV5RenderMovies();lolaV5RenderMoods();lolaV5RenderArmy();lolaV5RenderEvents();lolaV5RenderFeed();const h=document.getElementById('lolaV5HeartsCount');if(h)h.textContent='القلوب اللي بعتها: '+(Number(lolaV5State.hearts)||0)}
+function lolaV5ToggleNight(){lolaV5State.night=!lolaV5State.night;document.body.classList.toggle('lola-night-soft',lolaV5State.night);lolaV5Store()}
+function lolaV5ToggleSounds(){lolaV5State.sounds=!lolaV5State.sounds;document.getElementById('lolaV5SoundToggle').textContent=lolaV5State.sounds?'🔊 إيقاف صوت القلوب':'🔈 تفعيل صوت القلوب';lolaV5Store();lolaV5Beep()}
+function lolaV5Beep(){if(!lolaV5State.sounds)return;try{const C=window.AudioContext||window.webkitAudioContext;const ctx=new C();const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.setValueAtTime(550,ctx.currentTime);o.frequency.exponentialRampToValueAtTime(880,ctx.currentTime+.13);g.gain.setValueAtTime(.025,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.2);o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+.2);o.onended=()=>ctx.close()}catch(e){}}
+window.addEventListener('DOMContentLoaded',()=>{
+ lolaV5Read();
+ document.getElementById('lolaV5MovieForm').addEventListener('submit',lolaV5AddMovie);
+ document.getElementById('lolaV5EventForm').addEventListener('submit',lolaV5AddEvent);
+ document.body.classList.toggle('lola-night-soft',!!lolaV5State.night);
+ document.getElementById('lolaV5SoundToggle').textContent=lolaV5State.sounds?'🔊 إيقاف صوت القلوب':'🔈 تفعيل صوت القلوب';
+ lolaV5Render();setInterval(()=>{lolaV5RenderArmy();lolaV5RenderFeed();},60000);
+ window.addEventListener('storage',e=>{if(e.key===LOLA_V5_STORAGE){lolaV5Read();lolaV5Render()}});
+ if('BroadcastChannel'in window){lolaV5Channel=new BroadcastChannel('lola-v5-extras');lolaV5Channel.onmessage=()=>{lolaV5Read();lolaV5Render()}}
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')lolaV5CloseSide()});
+});
 
 </script>
 </body>

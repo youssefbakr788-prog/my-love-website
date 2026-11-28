@@ -1,0 +1,2919 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You ❤️ | Forever With You</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #0c0d12;
+            color: #f3f4f6;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, .font-serif {
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .floating-heart {
+            position: absolute;
+            color: rgba(255, 101, 132, 0.25);
+            animation: floatUp 8s linear infinite;
+            bottom: -50px;
+            font-size: 1.5rem;
+            user-select: none;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg) scale(0.8); opacity: 0; }
+            20% { opacity: 0.85; }
+            80% { opacity: 0.85; }
+            100% { transform: translateY(-105vh) rotate(360deg) scale(1.3); opacity: 0; }
+        }
+
+        .glass-nav {
+            background: rgba(12, 13, 18, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 50;
+            padding: 1rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.6rem;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo span {
+            color: #ff6584;
+            animation: pulse 2s infinite;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.2rem;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #d1d5db;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: inherit;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #ff6584;
+        }
+
+        .glow-effect {
+            position: absolute;
+            width: 450px;
+            height: 450px;
+            background: radial-gradient(circle, rgba(255,101,132,0.18) 0%, rgba(217,70,239,0.06) 50%, transparent 70%);
+            border-radius: 50%;
+            z-index: 0;
+            filter: blur(70px);
+            pointer-events: none;
+        }
+
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 7.5rem 1rem 4rem 1rem;
+            z-index: 10;
+        }
+
+        .hero-intro {
+            margin-bottom: 1.5rem;
+        }
+
+        .small-title {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            color: #ff6584;
+            background: rgba(255, 101, 132, 0.1);
+            padding: 0.5rem 1.2rem;
+            border-radius: 9999px;
+            border: 1px solid rgba(255, 101, 132, 0.25);
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            font-size: 2.75rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero-lola {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #ff6584 0%, #fb7185 50%, #d946ef 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+            filter: drop-shadow(0 4px 15px rgba(255,101,132,0.3));
+        }
+
+        .home-dashboard {
+            width: 100%;
+            max-width: 36rem;
+            display: flex;
+            justify-content: center;
+            margin-top: 1rem;
+        }
+
+        .dash-card {
+            background: rgba(20, 21, 30, 0.7);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 1.5rem;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+            width: 100%;
+        }
+
+        .countdown-grid-creative {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.75rem;
+            justify-content: center;
+            margin-top: 1.5rem;
+            width: 100%;
+        }
+
+        .countdown-card-item {
+            background: linear-gradient(135deg, rgba(255, 101, 132, 0.1) 0%, rgba(217, 70, 239, 0.05) 100%);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 101, 132, 0.3);
+            border-radius: 1rem;
+            padding: 1rem 0.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .countdown-number-huge {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #fff 0%, #ff6584 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.1;
+            margin-bottom: 0.25rem;
+        }
+
+        .countdown-label-text {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: #ffb3c1;
+            font-weight: 600;
+        }
+
+        .section {
+            position: relative;
+            padding: 6rem 1.5rem;
+            max-width: 64rem;
+            margin: 0 auto;
+            z-index: 10;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3.5rem;
+        }
+
+        .section-title p {
+            font-size: 0.75rem;
+            letter-spacing: 0.2em;
+            color: #ff6584;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+
+        .section-title h2 span { color: #ff6584; }
+
+        .main-btn {
+            background: linear-gradient(135deg, #ff6584 0%, #d946ef 100%);
+            border: none;
+            color: white;
+            padding: 0.8rem 1.75rem;
+            border-radius: 0.75rem;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            box-shadow: 0 4px 15px rgba(255, 101, 132, 0.3);
+            transition: all 0.2s;
+        }
+
+        .main-btn:hover { 
+            opacity: 0.95; 
+            transform: translateY(-2px); 
+            box-shadow: 0 6px 20px rgba(255, 101, 132, 0.45);
+        }
+
+        .love-messages-container {
+            max-width: 44rem;
+            margin: 0 auto;
+            padding: 4rem 1.5rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .love-msg-card {
+            background: rgba(20, 21, 30, 0.75);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 101, 132, 0.35);
+            border-radius: 1.5rem;
+            padding: 2.5rem;
+            text-align: center;
+            box-shadow: 0 0 35px rgba(255, 101, 132, 0.15);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .love-msg-display {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.75rem;
+            font-weight: 600;
+            color: #fff;
+            min-height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            line-height: 1.5;
+            margin-bottom: 1.5rem;
+            transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+        }
+
+        .love-msg-display.fade-out {
+            opacity: 0;
+            transform: translateY(-12px);
+        }
+
+        .todo-container {
+            max-width: 44rem;
+            margin: 0 auto;
+            padding: 2rem 1.5rem 6rem 1.5rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .todo-card {
+            background: rgba(20, 21, 30, 0.75);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 1.5rem;
+            padding: 2rem;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+        .todo-input-group {
+            display: flex;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .todo-input {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 0.75rem;
+            padding: 0.75rem 1rem;
+            color: #fff;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.95rem;
+            outline: none;
+        }
+
+        .todo-list-items {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            max-height: 350px;
+            overflow-y: auto;
+        }
+
+        .todo-item {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 0.85rem;
+            padding: 0.85rem 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .todo-item.completed span {
+            text-decoration: line-through;
+            color: #6b7280;
+        }
+
+        .todo-delete-btn {
+            background: none;
+            border: none;
+            color: #9ca3af;
+            cursor: pointer;
+            font-size: 1.1rem;
+        }
+
+        .gallery-container {
+            max-width: 72rem;
+            margin: 0 auto;
+            padding: 6rem 1.5rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .gallery-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            margin-bottom: 2.5rem;
+        }
+
+        .tab-btn {
+            background: rgba(20, 21, 30, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #d1d5db;
+            padding: 0.5rem 1.25rem;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .tab-btn.active, .tab-btn:hover {
+            background: #ff6584;
+            border-color: #ff6584;
+            color: white;
+        }
+
+        .photo-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (min-width: 640px) { .photo-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (min-width: 1024px) { .photo-grid { grid-template-columns: repeat(3, 1fr); } }
+
+        .photo-card {
+            background: rgba(20, 21, 30, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 1.25rem;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+            position: relative;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .photo-card:hover { transform: translateY(-5px); border-color: rgba(255, 101, 132, 0.4); }
+
+        .photo-img-wrapper {
+            width: 100%;
+            height: 240px;
+            overflow: hidden;
+            background: #181922;
+            position: relative;
+        }
+
+        .photo-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .photo-card:hover .photo-img-wrapper img { transform: scale(1.05); }
+
+        .photo-info {
+            padding: 1.25rem;
+        }
+
+        .photo-info h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .photo-info p {
+            font-size: 0.85rem;
+            color: #9ca3af;
+        }
+
+        .lightbox-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(12, 13, 18, 0.94);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+
+        .lightbox-modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .lightbox-container {
+            position: relative;
+            max-width: 90vw;
+            max-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .lightbox-image-wrapper {
+            position: relative;
+            max-width: 85vw;
+            max-height: 70vh;
+            overflow: hidden;
+            border-radius: 1rem;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.8);
+            background: #14151e;
+        }
+
+        .lightbox-image-wrapper img {
+            max-width: 100%;
+            max-height: 70vh;
+            object-fit: contain;
+            display: block;
+        }
+
+        .lightbox-caption {
+            margin-top: 1rem;
+            max-width: 600px;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: -50px;
+            right: 0;
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: #fff;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .lightbox-nav-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(20, 21, 30, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: #fff;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            font-size: 1.25rem;
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        .lightbox-prev { left: -20px; }
+        .lightbox-next { right: -20px; }
+
+        .future-section {
+            position: relative;
+            max-width: 50rem;
+            margin: 0 auto;
+            padding: 6rem 1.5rem;
+            z-index: 10;
+        }
+        .future-timeline-container {
+            position: relative;
+            padding: 2rem 0;
+        }
+        .future-timeline-line {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(180deg, #ff6584 0%, #d946ef 50%, rgba(255,101,132,0.2) 100%);
+            transform: translateX(-50%);
+            z-index: 1;
+        }
+        @media(max-width: 640px) {
+            .future-timeline-line { left: 24px; transform: none; }
+        }
+        .future-station {
+            position: relative;
+            margin-bottom: 2.5rem;
+            display: flex;
+            justify-content: flex-start;
+            width: 100%;
+            z-index: 2;
+        }
+        .future-station:nth-child(even) {
+            justify-content: flex-end;
+        }
+        @media(max-width: 640px) {
+            .future-station, .future-station:nth-child(even) {
+                justify-content: flex-start;
+                padding-left: 54px;
+            }
+        }
+        .future-station-card {
+            background: rgba(20, 21, 30, 0.85);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 101, 132, 0.3);
+            border-radius: 1.25rem;
+            padding: 1.25rem 1.5rem;
+            width: calc(50% - 2.5rem);
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4), 0 0 15px rgba(255, 101, 132, 0.1);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+        @media(max-width: 640px) {
+            .future-station-card { width: 100%; }
+        }
+        .future-station-card:hover {
+            transform: translateY(-4px);
+            border-color: #ff6584;
+        }
+        .future-station-dot {
+            position: absolute;
+            left: 50%;
+            top: 1.5rem;
+            width: 20px;
+            height: 20px;
+            background: #ff6584;
+            border: 3px solid #0c0d12;
+            border-radius: 50%;
+            transform: translateX(-50%);
+            z-index: 3;
+            box-shadow: 0 0 12px #ff6584;
+        }
+        @media(max-width: 640px) {
+            .future-station-dot { left: 24px; transform: none; }
+        }
+        .future-station-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.35rem;
+        }
+        .future-station-preview {
+            font-size: 0.85rem;
+            color: #9ca3af;
+        }
+        .future-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.82);
+            backdrop-filter: blur(12px);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+        .future-modal.future-active { opacity: 1; pointer-events: auto; }
+        .future-modal-content {
+            background: rgba(20, 21, 30, 0.96);
+            border: 1px solid rgba(255, 101, 132, 0.35);
+            border-radius: 1.5rem;
+            padding: 2.5rem;
+            max-width: 420px;
+            width: 100%;
+            text-align: center;
+            position: relative;
+        }
+        .future-modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: rgba(255,255,255,0.08);
+            border: none;
+            color: #fff;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            font-size: 1.25rem;
+            cursor: pointer;
+        }
+
+        #bouquet-section {
+            position: relative;
+            max-width: 52rem;
+            margin: 0 auto;
+            padding: 6rem 1.5rem;
+            z-index: 10;
+        }
+        .bouquet-section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        .bouquet-section-title p {
+            font-size: 0.75rem;
+            letter-spacing: 0.2em;
+            color: #ff6584;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+        }
+        .bouquet-section-title h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+        .bouquet-section-title h2 span { color: #ff6584; }
+
+        .bouquet-card {
+            background: rgba(20, 21, 30, 0.8);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 101, 132, 0.35);
+            border-radius: 2rem;
+            padding: 3rem 2rem;
+            text-align: center;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.6), 0 0 35px rgba(255, 101, 132, 0.15);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .bouquet-scene {
+            position: relative;
+            width: 100%;
+            height: 360px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 2rem;
+        }
+
+        .bouquet-flowers-wrapper {
+            position: relative;
+            width: 240px;
+            height: 320px;
+            opacity: 0;
+            transform: translateY(20px) scale(0.9);
+            transition: opacity 1s ease, transform 1s ease;
+        }
+        .bouquet-flowers-wrapper.bouquet-visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        .bouquet-stems {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 140px;
+            height: 180px;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+        .bouquet-flowers-wrapper.bouquet-visible .bouquet-stems {
+            opacity: 1;
+        }
+        .bouquet-stem-line {
+            position: absolute;
+            bottom: 0;
+            background: linear-gradient(180deg, #4a7c59, #2d4a35);
+            border-radius: 4px;
+            transform-origin: bottom center;
+        }
+        .bouquet-stem-1 { bottom: 0; left: 68px; width: 4px; height: 170px; transform: rotate(0deg); }
+        .bouquet-stem-2 { bottom: 0; left: 68px; width: 4px; height: 160px; transform: rotate(-10deg); }
+        .bouquet-stem-3 { bottom: 0; left: 68px; width: 4px; height: 160px; transform: rotate(10deg); }
+        .bouquet-stem-4 { bottom: 0; left: 68px; width: 4px; height: 150px; transform: rotate(-20deg); }
+        .bouquet-stem-5 { bottom: 0; left: 68px; width: 4px; height: 150px; transform: rotate(20deg); }
+
+        .bouquet-ribbon {
+            position: absolute;
+            bottom: 60px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 44px;
+            height: 20px;
+            background: linear-gradient(135deg, #ffb3d1 0%, #ff6584 100%);
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.4);
+            z-index: 3;
+        }
+        .bouquet-ribbon::before, .bouquet-ribbon::after {
+            content: '';
+            position: absolute;
+            top: 14px;
+            width: 14px;
+            height: 24px;
+            background: #ff6584;
+            border-radius: 4px;
+        }
+        .bouquet-ribbon::before { left: 4px; transform: rotate(-25deg); }
+        .bouquet-ribbon::after { right: 4px; transform: rotate(25deg); }
+
+        .bouquet-flower {
+            position: absolute;
+            width: 65px;
+            height: 65px;
+            opacity: 0;
+            transform: scale(0);
+            transition: opacity 0.8s cubic-bezier(0.34, 1.56, 0.64, 1), transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+            z-index: 4;
+        }
+        .bouquet-flower.bouquet-bloomed {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .bouquet-flower-1 { top: 10px; left: 88px; }
+        .bouquet-flower-2 { top: 35px; left: 35px; }
+        .bouquet-flower-3 { top: 35px; right: 35px; }
+        .bouquet-flower-4 { top: 75px; left: 5px; }
+        .bouquet-flower-5 { top: 75px; right: 5px; }
+
+        .bouquet-petal {
+            position: absolute;
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, #ff8da1 0%, #ff5277 100%);
+            border-radius: 50% 50% 20% 50%;
+            box-shadow: inset 0 2px 6px rgba(255,255,255,0.3);
+        }
+        .bouquet-p1 { top: 0; left: 16px; transform: rotate(0deg); }
+        .bouquet-p2 { top: 16px; left: 32px; transform: rotate(90deg); }
+        .bouquet-p3 { top: 32px; left: 16px; transform: rotate(180deg); }
+        .bouquet-p4 { top: 16px; left: 0; transform: rotate(270deg); }
+        
+        .bouquet-center {
+            position: absolute;
+            top: 22px;
+            left: 22px;
+            width: 21px;
+            height: 21px;
+            background: radial-gradient(circle, #ffe600 0%, #ffb703 100%);
+            border-radius: 50%;
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.8);
+            z-index: 5;
+        }
+
+        .bouquet-ring-wrapper {
+            position: absolute;
+            top: 45%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.2);
+            opacity: 0;
+            transition: transform 1.2s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 1s ease;
+            z-index: 10;
+            width: 120px;
+            height: 120px;
+        }
+        @media (max-width: 640px) {
+            .bouquet-ring-wrapper { width: 100px; height: 100px; }
+        }
+        .bouquet-ring-wrapper.bouquet-ring-revealed {
+            transform: translate(-50%, -50%) scale(1);
+            opacity: 1;
+        }
+
+        .bouquet-ring-glow {
+            position: absolute;
+            inset: -20px;
+            background: radial-gradient(circle, rgba(255,215,0,0.5) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: bouquetGlowPulse 2.5s infinite ease-in-out;
+        }
+        @keyframes bouquetGlowPulse {
+            0%, 100% { transform: scale(1); opacity: 0.7; }
+            50% { transform: scale(1.2); opacity: 1; }
+        }
+
+        .bouquet-ring-band {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 12px solid #e2e8f0;
+            background: linear-gradient(135deg, #f1f5f9 0%, #cbd5e1 50%, #94a3b8 100%);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.6), inset 0 3px 6px rgba(255,255,255,0.7);
+            position: relative;
+        }
+
+        .bouquet-ring-diamond {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%) rotate(45deg);
+            width: 22px;
+            height: 22px;
+            background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 100%);
+            box-shadow: 0 0 15px #ffffff, 0 0 30px rgba(255,105,180,0.8);
+            z-index: 12;
+        }
+        @media (max-width: 640px) {
+            .bouquet-ring-diamond { width: 18px; height: 18px; top: -10px; }
+        }
+
+        .bouquet-diamond-sparkle {
+            position: absolute;
+            inset: -6px;
+            background: radial-gradient(circle, #fff 30%, transparent 70%);
+            animation: bouquetSparkleAnim 1.5s infinite alternate;
+        }
+        @keyframes bouquetSparkleAnim {
+            0% { transform: scale(0.8); opacity: 0.5; }
+            100% { transform: scale(1.3); opacity: 1; }
+        }
+
+        .bouquet-floating-petals {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 180px;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 6;
+        }
+        .bouquet-fpetal {
+            position: absolute;
+            font-size: 1.2rem;
+            animation: bouquetDrift 6s infinite linear;
+            opacity: 0;
+        }
+        .bouquet-fp-1 { top: 20%; left: 20%; animation-delay: 0s; }
+        .bouquet-fp-2 { top: 40%; right: 20%; animation-delay: 2.2s; }
+        .bouquet-fp-3 { top: 10%; right: 35%; animation-delay: 4.5s; }
+
+        @keyframes bouquetDrift {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            20% { opacity: 0.8; }
+            80% { opacity: 0.8; }
+            100% { transform: translateY(-50px) rotate(360deg); opacity: 0; }
+        }
+
+        .bouquet-text-display {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #fff;
+            line-height: 1.5;
+            margin-bottom: 1.75rem;
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transform: translateY(15px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        .bouquet-text-display.bouquet-text-active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .bouquet-gift-btn {
+            background: linear-gradient(135deg, #ff6584 0%, #d946ef 100%);
+            border: none;
+            color: white;
+            padding: 0.9rem 2.25rem;
+            border-radius: 1rem;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            box-shadow: 0 6px 25px rgba(255, 101, 132, 0.4);
+            transition: all 0.3s ease;
+        }
+        .bouquet-gift-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(255, 101, 132, 0.6);
+        }
+
+        .tickets-container {
+            max-width: 64rem;
+            margin: 0 auto;
+            padding: 4rem 1.5rem;
+            position: relative;
+            z-index: 10;
+        }
+        .tickets-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+        @media (min-width: 768px) { .tickets-grid { grid-template-columns: repeat(2, 1fr); } }
+        .ticket-card {
+            background: rgba(20, 21, 30, 0.8);
+            backdrop-filter: blur(14px);
+            border: 1px dashed rgba(255, 101, 132, 0.4);
+            border-radius: 1.5rem;
+            padding: 1.75rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.0rem;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            transition: transform 0.3s, border-color 0.3s;
+        }
+        .ticket-card:hover { transform: translateY(-3px); border-color: #ff6584; }
+        .ticket-header { display: flex; justify-content: space-between; align-items: center; }
+        .ticket-type-badge {
+            background: rgba(255, 101, 132, 0.12);
+            color: #ff6584;
+            font-size: 0.75rem;
+            padding: 0.3rem 0.8rem;
+            border-radius: 9999px;
+            font-weight: 600;
+            border: 1px solid rgba(255, 101, 132, 0.25);
+        }
+        .ticket-title { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 700; color: #fff; }
+        .ticket-meta { display: flex; gap: 1.5rem; font-size: 0.85rem; color: #9ca3af; }
+        .ticket-note { font-size: 0.9rem; color: #d1d5db; }
+        .btn-sm-action {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #d1d5db;
+            padding: 0.35rem 0.8rem;
+            border-radius: 0.5rem;
+            font-size: 0.75rem;
+            cursor: pointer;
+        }
+        .btn-sm-action:hover { background: #ff6584; color: #fff; }
+
+        #leithAssistant {
+            position: fixed;
+            bottom: 2.0rem;
+            right: 2.0rem;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 0.75rem;
+        }
+        .leith-chat-head {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff6584 0%, #d946ef 100%);
+            border: 3px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 8px 30px rgba(255, 101, 132, 0.6);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+            position: relative;
+        }
+        .leith-unread-dot {
+            position: absolute;
+            top: 2px;
+            right: 2px;
+            width: 16px;
+            height: 16px;
+            background: #34d399;
+            border: 2px solid #14151e;
+            border-radius: 50%;
+            display: none;
+        }
+        .leith-unread-dot.active { display: block; }
+        .leith-speech-bubble {
+            background: rgba(20, 21, 30, 0.95);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 101, 132, 0.4);
+            border-radius: 1.25rem;
+            padding: 1.0rem 1.25rem;
+            max-width: min(320px, calc(100vw - 2.0rem));
+            box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+            display: none;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+        .leith-speech-bubble.active { display: flex; }
+        .leith-bubble-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.8rem;
+            color: #ff6584;
+            font-weight: 600;
+        }
+        .leith-bubble-close { background: none; border: none; color: #9ca3af; cursor: pointer; font-size: 1.1rem; }
+        .leith-bubble-text { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 600; color: #fff; }
+        .leith-summary-box {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 0.75rem;
+            padding: 0.5rem 0.75rem;
+            font-size: 0.8rem;
+            color: #d1d5db;
+        }
+        .leith-actions-row { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+        .leith-action-btn {
+            background: rgba(255, 101, 132, 0.12);
+            border: 1px solid rgba(255, 101, 132, 0.3);
+            color: #ffb3c1;
+            padding: 0.3rem 0.6rem;
+            border-radius: 0.5rem;
+            font-size: 0.75rem;
+            cursor: pointer;
+        }
+        .leith-sender-toggle { display: flex; gap: 0.5rem; background: rgba(0,0,0,0.3); padding: 0.25rem; border-radius: 0.5rem; }
+        .leith-sender-btn { flex: 1; background: none; border: none; color: #9ca3af; font-size: 0.75rem; font-weight: 600; padding: 0.3rem; border-radius: 0.4rem; cursor: pointer; }
+        .leith-sender-btn.active { background: #ff6584; color: #fff; }
+        .leith-input-row { display: flex; gap: 0.5rem; }
+        .leith-user-input {
+            flex: 1;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 0.6rem;
+            padding: 0.4rem 0.75rem;
+            color: #fff;
+            font-size: 0.85rem;
+            outline: none;
+        }
+        .leith-send-btn {
+            background: linear-gradient(135deg, #ff6584 0%, #d946ef 100%);
+            border: none;
+            color: white;
+            padding: 0.4rem 0.8rem;
+            border-radius: 0.6rem;
+            font-size: 0.85rem;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.82);
+            backdrop-filter: blur(12px);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.0rem;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+        .modal.active { opacity: 1; pointer-events: auto; }
+        .modal-content {
+            background: rgba(20, 21, 30, 0.96);
+            border: 1px solid rgba(255, 101, 132, 0.35);
+            border-radius: 1.5rem;
+            padding: 2.5rem;
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+            position: relative;
+        }
+        .close-modal {
+            position: absolute;
+            top: 1.0rem;
+            right: 1.0rem;
+            background: none;
+            border: none;
+            color: #9ca3af;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Leith mood ring accents (referenced by JS via leithMoodDefinitions.ringClass) */
+        .leith-chat-head.mood-angry { box-shadow: 0 8px 30px rgba(248,113,113,0.6), 0 0 0 3px rgba(248,113,113,0.5); }
+        .leith-chat-head.mood-sad { box-shadow: 0 8px 30px rgba(96,165,250,0.5), 0 0 0 3px rgba(96,165,250,0.4); }
+        .leith-chat-head.mood-love { box-shadow: 0 8px 30px rgba(255,101,132,0.7), 0 0 0 3px rgba(255,101,132,0.6); }
+        .leith-chat-head.mood-bored { box-shadow: 0 8px 30px rgba(156,163,175,0.5), 0 0 0 3px rgba(156,163,175,0.4); }
+        .leith-chat-head.mood-stressed { box-shadow: 0 8px 30px rgba(251,191,36,0.5), 0 0 0 3px rgba(251,191,36,0.4); }
+        .leith-chat-head.mood-tired { box-shadow: 0 8px 30px rgba(129,140,248,0.5), 0 0 0 3px rgba(129,140,248,0.4); }
+        .leith-chat-head.mood-happy { box-shadow: 0 8px 30px rgba(52,211,153,0.5), 0 0 0 3px rgba(52,211,153,0.4); }
+        .leith-chat-head.mood-neutral { box-shadow: 0 8px 30px rgba(255, 101, 132, 0.6); }
+
+        footer {
+            padding: 3.0rem 1.5rem;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            color: #6b7280;
+            font-size: 0.875rem;
+        }
+        footer span { color: #ff6584; }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+
+/* ===== LOLA ADD-ON: Pink + Silver, preserving the existing layout ===== */
+.lola-theme-switch {
+    flex: 0 0 auto; padding: .48rem .8rem; border: 1px solid rgba(216,225,236,.55);
+    border-radius: 999px; background: linear-gradient(110deg, rgba(244,169,199,.18), rgba(222,231,242,.13));
+    color: #f4e8ef; font: 600 .75rem 'Poppins', sans-serif; cursor: pointer;
+    transition: border-color .2s, transform .2s; white-space: nowrap;
+}
+.lola-theme-switch:hover { transform: translateY(-2px); border-color: #ff9bc4; }
+body.lola-silver-theme { background: #0b0d13; }
+body.lola-silver-theme .glass-nav { background: rgba(13,14,21,.91); border-bottom: 1px solid rgba(218,226,240,.28); }
+body.lola-silver-theme .nav-links { color: #e0e4ed; }
+body.lola-silver-theme .hero-lola {
+    background: linear-gradient(110deg, #ff7db4 12%, #ffc0d8 48%, #e3e9f1 78%, #aebed3);
+    -webkit-background-clip: text; background-clip: text;
+}
+body.lola-silver-theme .dash-card,
+body.lola-silver-theme .love-msg-card,
+body.lola-silver-theme .todo-card,
+body.lola-silver-theme .photo-card,
+body.lola-silver-theme .future-station-card,
+body.lola-silver-theme .bouquet-card,
+body.lola-silver-theme .ticket-card,
+body.lola-silver-theme .leith-speech-bubble {
+    background: linear-gradient(145deg, rgba(31,32,45,.91), rgba(21,22,33,.88));
+    border-color: rgba(215,222,235,.32);
+    box-shadow: 0 13px 40px rgba(0,0,0,.32), inset 0 1px 0 rgba(255,255,255,.055);
+}
+body.lola-silver-theme .countdown-card-item { background: linear-gradient(135deg, rgba(255,122,172,.14), rgba(212,223,238,.13)); border-color: rgba(226,230,239,.4); }
+body.lola-silver-theme .main-btn,
+body.lola-silver-theme .bouquet-gift-btn,
+body.lola-silver-theme .leith-send-btn { background: linear-gradient(120deg, #f46eab, #d8e2ef); color: #26101e; }
+body.lola-silver-theme .tab-btn.active,
+body.lola-silver-theme .leith-sender-btn.active { background: linear-gradient(115deg, #f47eaf, #d3dbe8); color: #21121c; }
+body.lola-silver-theme .countdown-number-huge { background: linear-gradient(135deg, #fff, #f8a8c7, #dfe6f0); -webkit-background-clip: text; }
+body.lola-silver-theme .section-title h2 span,
+body.lola-silver-theme .logo span,
+body.lola-silver-theme .bouquet-section-title h2 span { color: #f6a6c8; }
+body.lola-silver-theme .glow-effect { background: radial-gradient(circle,rgba(255,134,187,.15),rgba(206,217,232,.09) 45%,transparent 73%); }
+/* Matrix canvas is passive and underneath original interactive sections. */
+#lolaHeartMatrix { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 1; pointer-events: none; opacity: .54; }
+body:not(.lola-silver-theme) #lolaHeartMatrix { opacity: .37; }
+.lola-birthday-card { margin-top: 1.2rem; padding: 1.8rem 1.5rem; border: 1px solid rgba(225,229,240,.37); }
+.lola-birthday-card h3 { font-size: clamp(1.4rem,3vw,1.8rem); margin-bottom:.55rem; color:#f8e8ef; }
+.lola-birthday-card p { color:#d5c7d1; font-size:.82rem; line-height:1.65; }
+.lola-birthday-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.55rem; width:100%; margin-top:1rem; }
+.lola-birthday-unit { padding:.75rem .2rem; border:1px solid rgba(226,227,235,.27); border-radius:13px; background:linear-gradient(140deg,rgba(245,127,176,.15),rgba(219,228,242,.10)); }
+.lola-birthday-value { color:#ffe1ed; font:700 clamp(1.55rem,4vw,2rem) 'Cormorant Garamond',serif; }
+.lola-birthday-label { display:block; font:.65rem 'Poppins',sans-serif; color:#d4dce8; margin-top:.15rem; }
+.lola-birthday-options {display:flex; gap:.55rem; align-items:center; justify-content:center; flex-wrap:wrap; margin-top:1rem; }
+.lola-birthday-options input { color-scheme:dark; border-radius:8px; border:1px solid rgba(213,219,232,.4); background:#1c202a; color:#fff; font:inherit; padding:.46rem .55rem; max-width:175px; }
+.lola-birthday-options button { border:1px solid rgba(238,214,229,.48); border-radius:8px; background:linear-gradient(100deg,#e77aa9,#cbd5e1); color:#240e1a; padding:.51rem .85rem; cursor:pointer; font-weight:600; }
+#lolaBirthdayStatus { margin-top:.65rem; min-height: 1.2rem; }
+@media (max-width:640px){.glass-nav{gap:.45rem;flex-wrap:wrap}.nav-links{gap:.5rem;font-size:.68rem}.lola-theme-switch{font-size:.65rem;padding:.42rem .6rem}.lola-birthday-card{padding:1.4rem .9rem}.lola-birthday-grid{gap:.3rem}}
+@media (prefers-reduced-motion:reduce){#lolaHeartMatrix{display:none}}
+
+
+/* LOLA: tabbed pages — every original section and interactive script remains intact. */
+html, body { min-height: 100%; }
+body.lola-page-mode { overflow-x: hidden; }
+body.lola-page-mode .lola-page { display: none !important; }
+body.lola-page-mode .lola-page.lola-current-page { display: block !important; animation: lolaPageIn .37s ease both; }
+body.lola-page-mode #home.lola-current-page { display: flex !important; }
+body.lola-page-mode #home { min-height: calc(100vh - 52px); }
+body.lola-page-mode #home .home-dashboard { max-width: 37rem; display: grid; grid-template-columns: 1fr; gap: 1.1rem; margin-inline: auto; }
+body.lola-page-mode #home .home-dashboard .dash-card { width: 100%; }
+body.lola-page-mode .lola-page:not(#home) { min-height: calc(100vh - 115px); width: 100%; padding-top: clamp(7.5rem, 11vw, 9rem); padding-bottom: 5rem; }
+body.lola-page-mode #bouquet-section.lola-current-page { padding-inline: min(5vw,2rem); }
+body.lola-page-mode #surprisePage { text-align: center; }
+body.lola-page-mode footer { position: relative; z-index: 3; padding: 1.35rem; font-size: .72rem; }
+body.lola-page-mode .glass-nav { gap: 1.1rem; flex-wrap: nowrap; }
+body.lola-page-mode .nav-links { flex: 1; justify-content: center; align-items: center; gap: .22rem; flex-wrap: wrap; }
+body.lola-page-mode .nav-links a { display: inline-flex; align-items: center; min-height: 31px; padding: .35rem .56rem; border-radius: 100px; white-space: nowrap; color: #cdd2de; transition: background .2s, color .2s; }
+body.lola-page-mode .nav-links a.lola-current, body.lola-page-mode .nav-links a:hover { color:#fff; background: linear-gradient(115deg,rgba(255,121,180,.23),rgba(202,212,231,.16)); box-shadow: inset 0 0 0 1px rgba(239,188,215,.28); }
+body.lola-page-mode .lola-fixed-date { margin-top: .9rem; color:#ead8e4; font-size: .81rem; letter-spacing:.04em; }
+body.lola-page-mode .lola-birthday-card { margin-top: 0; }
+body.lola-page-mode .hero { padding-top: 8rem; padding-bottom: 4rem; }
+@keyframes lolaPageIn { from { opacity: 0; transform:translateY(9px) } to {opacity: 1; transform:translateY(0)} }
+@media(max-width:860px) {
+ body.lola-page-mode .glass-nav { flex-wrap:wrap; gap:.45rem; justify-content:center; padding:.65rem .75rem; }
+ body.lola-page-mode .logo { margin-right:auto; font-size:1.5rem; }
+ body.lola-page-mode .nav-links { order:3; flex:1 0 100%; display:flex; justify-content:flex-start; gap:.25rem; flex-wrap:nowrap; overflow-x:auto; scrollbar-width:thin; -webkit-overflow-scrolling:touch; padding:.3rem 0; }
+ body.lola-page-mode .nav-links a { font-size:.75rem; }
+ body.lola-page-mode .lola-page:not(#home) { padding-top: 10.4rem; }
+ body.lola-page-mode #home { padding-top: 11rem; }
+}
+@media(min-width:861px) and (max-width:1150px) { body.lola-page-mode .nav-links a {font-size:.72rem;padding:.32rem .4rem} }
+/* Bouquet 2.0: refined pink roses, metallic wrap, leaves, silver lights — original ring and reveal behavior preserved. */
+#bouquet-section .bouquet-card { max-width: 700px; margin:auto; background:radial-gradient(ellipse at 50% 10%, rgba(249,119,181,.17), transparent 53%),linear-gradient(155deg,rgba(32,28,44,.9),rgba(13,15,25,.98)); border:1px solid rgba(226,221,235,.44); box-shadow: 0 20px 90px rgba(0,0,0,.44),0 0 36px rgba(255,143,195,.1), inset 0 1px 0 rgba(255,255,255,.12); overflow:hidden; }
+#bouquet-section .bouquet-scene { height: 440px; max-width: 500px; margin: 0 auto 1rem; isolation:isolate; }
+#bouquet-section .lola-bouquet-halo { position:absolute; inset:35px 30px 55px; border-radius:50%; background:radial-gradient(ellipse,rgba(252,135,195,.2),rgba(222,230,245,.07) 38%,transparent 68%); filter: blur(13px); pointer-events:none; }
+#bouquet-section .bouquet-flowers-wrapper { width:300px; height:382px; transform: translateY(20px) scale(.9); }
+#bouquet-section .bouquet-flowers-wrapper.bouquet-visible {transform:translateY(0) scale(1);}
+#bouquet-section .bouquet-flower { width:82px; height:82px; filter: drop-shadow(0 7px 8px rgba(10,2,11,.36)); }
+#bouquet-section .bouquet-flower-1 { left:109px; top:6px; }
+#bouquet-section .bouquet-flower-2 { left:43px; top:46px; }
+#bouquet-section .bouquet-flower-3 { right:43px; top:46px; }
+#bouquet-section .bouquet-flower-4 { left:15px; top:111px; }
+#bouquet-section .bouquet-flower-5 { right:15px; top:111px; }
+#bouquet-section .bouquet-petal { width:44px; height:44px; border-radius: 53% 47% 48% 52% / 48% 57% 43% 52%; background:radial-gradient(circle at 27% 21%,#ffeaf1 2%,#ffc4da 24%,#f38db7 59%,#b53f78 100%); box-shadow:inset 2px 2px 8px rgba(255,255,255,.38),inset -3px -4px 9px rgba(114,30,72,.28),0 1px 3px rgba(52,7,32,.13); }
+#bouquet-section .bouquet-p1 { top:0; left:19px; transform:rotate(-21deg); }
+#bouquet-section .bouquet-p2 { top:19px; left:38px; transform:rotate(69deg); }
+#bouquet-section .bouquet-p3 { top:38px; left:19px; transform:rotate(154deg); }
+#bouquet-section .bouquet-p4 { top:19px; left:0; transform:rotate(245deg); }
+#bouquet-section .bouquet-center { top:27px; left:27px; width:28px; height:28px; background:radial-gradient(circle at 36% 40%,#ffe5eb,#ff96c0 43%,#aa2b67 92%); box-shadow:0 0 14px rgba(255,174,207,.6),inset 2px 2px 7px #ffe7ef; border: 2px solid #e984b3; }
+#bouquet-section .bouquet-stems { left:50%; bottom:48px; width:160px; }
+#bouquet-section .bouquet-stem-line { background:linear-gradient(90deg,#2e5637,#82ae7c,#396a45); }
+#bouquet-section .lola-bouquet-wrap { position:absolute; left:50%; bottom:10px; transform:translateX(-50%); width:252px;height:250px; z-index:2; filter:drop-shadow(0 16px 18px rgba(2,1,8,.47)); }
+#bouquet-section .lola-bouquet-wrap::before { content:''; position:absolute; inset:0; background:linear-gradient(116deg,rgba(252,239,247,.93),rgba(211,220,235,.85) 30%,rgba(255,212,233,.9) 66%,rgba(168,173,197,.92)); clip-path:polygon(0% 7%,50% 52%,100% 7%,77% 97%,22% 97%); border-radius:12px; }
+#bouquet-section .lola-bouquet-wrap::after { content:''; position:absolute; left:28%;bottom:12px;width:44%;height:65%; background:linear-gradient(125deg,rgba(250,190,218,.69),rgba(237,236,248,.6)); clip-path:polygon(0% 0%,50% 36%,100% 0%,62% 100%,38% 100%); }
+#bouquet-section .lola-bouquet-wrap span { position:absolute; bottom:37px; left:calc(50% - 42px); width:84px; height:18px; z-index:3; border-radius:12px; background:linear-gradient(90deg,#ad467e,#ffd1e3,#ea7aaf,#9b436e); box-shadow:0 4px 6px rgba(93,17,60,.35); transform:rotate(-3deg); }
+#bouquet-section .lola-bouquet-leaf { position:absolute; width:41px; height:71px; border-radius:0 85% 0 85%; background:linear-gradient(120deg,#7eb789,#326648 70%,#214832); opacity:.93; z-index:3; box-shadow:inset 3px 1px 6px rgba(255,255,255,.16); }
+#bouquet-section .lola-leaf-one { left:60px;top:123px; transform:rotate(-45deg); }
+#bouquet-section .lola-leaf-two { right:60px;top:123px; transform:rotate(51deg) scaleX(-1); }
+#bouquet-section .lola-leaf-three { left:97px;top:155px; transform:rotate(-26deg); }
+#bouquet-section .lola-leaf-four { right:97px;top:155px; transform:rotate(31deg) scaleX(-1); }
+#bouquet-section .bouquet-ribbon { z-index:4; bottom:56px; background:linear-gradient(125deg,#a23871,#ffd4e7,#d85e96); }
+#bouquet-section .bouquet-ring-wrapper { top:66%;width:88px;height:88px;z-index:20; }
+#bouquet-section .bouquet-ring-band { border-width:9px; }
+#bouquet-section .bouquet-ring-diamond {top:-10px;width:18px;height:18px;}
+#bouquet-section .bouquet-ring-band { border-color:#e2e7f3; background:rgba(18,14,29,.07); box-shadow:0 7px 17px rgba(0,0,0,.32),inset 1px 2px 8px rgba(255,255,255,.18); }
+#bouquet-section .lola-bouquet-shimmer { position:absolute; z-index:15; font-size:1.5rem; color:#f2e6ef; text-shadow:0 0 14px #ffd3e7; animation:lolaShine 3.2s ease-in-out infinite; pointer-events:none; }
+#bouquet-section .lola-shimmer-one { top:60px;left:12%; }
+#bouquet-section .lola-shimmer-two { top:110px;right:10%;animation-delay:1.3s; }
+#bouquet-section .lola-shimmer-three { bottom:100px;left:11%;animation-delay:2.1s; }
+#bouquet-section .lola-bouquet-bottom-message { position:absolute; bottom:0; left:0;right:0; font-family:'Cormorant Garamond',serif; color:#d8d7e3; font-size:1.12rem; opacity:.86; }
+#bouquet-section .bouquet-text-display {font-size:clamp(1.3rem,3vw,1.85rem); text-shadow:0 2px 16px rgba(255,164,203,.16);}
+#bouquet-section .bouquet-gift-btn { border:1px solid rgba(249,217,234,.4); box-shadow:0 10px 32px rgba(228,80,151,.18); }
+@keyframes lolaShine {0%,100%{transform:scale(.7);opacity:.28}50%{transform:scale(1.18);opacity:1}}
+@media(max-width:480px) {#bouquet-section .bouquet-card {padding:2rem .65rem} #bouquet-section .bouquet-scene {height:405px} #bouquet-section .bouquet-flowers-wrapper {transform:scale(.82) translateY(32px)}#bouquet-section .bouquet-flowers-wrapper.bouquet-visible {transform:scale(.82) translateY(5px)} #bouquet-section .lola-bouquet-bottom-message{font-size:1rem}}
+@media(prefers-reduced-motion:reduce){body.lola-page-mode .lola-page.lola-current-page{animation:none}#bouquet-section .lola-bouquet-shimmer{animation:none}}
+
+    
+body.lola-silver-theme {background:radial-gradient(ellipse at 12% 10%,#142644 0%,transparent 55%),radial-gradient(ellipse at 90% 70%,#32182f 0%,transparent 55%),#090d17; background-attachment:fixed}
+body.lola-silver-theme .hero-lola,body.lola-silver-theme .countdown-number-huge {background:linear-gradient(115deg,#8ebcff,#ff9dcb,#e6edf7);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+body.lola-silver-theme .main-btn,body.lola-silver-theme .bouquet-gift-btn,body.lola-silver-theme .leith-send-btn,body.lola-silver-theme .tab-btn.active {background:linear-gradient(115deg,#83b5ff,#f79ac7,#dce4ef);color:#10182a}
+body.lola-silver-theme .glass-nav {border-bottom-color:#7598ca; background:rgba(12,19,34,.94)}
+body.lola-silver-theme .dash-card,body.lola-silver-theme .bouquet-card,body.lola-silver-theme .todo-card,body.lola-silver-theme .photo-card,body.lola-silver-theme .love-msg-card,body.lola-silver-theme .ticket-card,body.lola-silver-theme .future-station-card {border-color:rgba(154,190,244,.48);box-shadow:0 12px 36px #0005,0 0 24px #659aff18}
+body.lola-silver-theme .glow-effect {background:radial-gradient(circle,#699cff44,#ff8cc322,transparent 70%)}
+body.lola-silver-theme .future-timeline-line {background:linear-gradient(#80b2ff,#ff9ecb,#dce4ef)}
+.ring-scene {position:relative;height:300px;max-width:420px;margin:auto;background:radial-gradient(ellipse,#83b5ff25,transparent 65%)}
+.ring-box {position:absolute;left:50%;top:66%;transform:translate(-50%,-50%);width:190px;height:100px;border-radius:22px;background:linear-gradient(145deg,#f2c0da,#819bc4,#dbe4f3);box-shadow:0 20px 40px #0008,inset 0 0 0 9px #ffffff40}
+#ringPage .bouquet-ring-wrapper {top:45%;width:110px;height:110px;z-index:5}
+#ringPage .bouquet-ring-band {background:transparent;border-color:#e5ebf5;box-shadow:0 8px 24px #0008,inset 0 0 12px #a9c7ff}
+#ringPage .bouquet-ring-glow {background:radial-gradient(circle,#a6c8ff88,transparent 70%)}
+
+/* ===== LOLA V5: private-style shared gate + sections ===== */
+.lola-v5-card{max-width:850px;margin:0 auto 1.2rem;padding:1.4rem;border-radius:20px;background:linear-gradient(155deg,rgba(38,40,62,.92),rgba(18,22,38,.95));border:1px solid #bbbecd55;box-shadow:0 15px 55px #0004;position:relative;z-index:5;text-align:right;direction:rtl}
+.lola-v5-card h3{font:700 1.65rem 'Cormorant Garamond',serif;color:#fbd0e6;margin-bottom:.45rem}.lola-v5-card p{color:#cad4e7;font-size:.85rem;line-height:1.85}
+.lola-v5-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;max-width:850px;margin:0 auto}.lola-v5-grid .lola-v5-card{margin:0;width:100%}
+.lola-v5-row{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin-top:.8rem}.lola-v5-input,.lola-v5-select{font:inherit;background:#13192a;border:1px solid #79849a99;border-radius:10px;padding:.65rem .8rem;color:#fff;min-height:42px;min-width:0;flex:1}
+.lola-v5-btn{background:linear-gradient(100deg,#ef8ebc,#d6ddea);border:0;border-radius:10px;padding:.67rem .85rem;color:#28192d;cursor:pointer;font-weight:700;min-height:42px}
+.lola-v5-plain-btn{background:#242a3c;border:1px solid #8190a555;border-radius:9px;color:#e8d9e4;cursor:pointer;padding:.42rem .65rem}
+.lola-v5-tag{background:rgba(246,134,184,.15);border:1px solid rgba(236,163,201,.31);border-radius:99px;padding:.3rem .7rem;color:#f9c1da;font-size:.72rem}
+.lola-v5-items{display:grid;gap:.5rem;margin-top:1rem}.lola-v5-item{display:flex;align-items:center;gap:.6rem;justify-content:space-between;padding:.85rem;border:1px solid rgba(210,218,235,.17);border-radius:12px;background:rgba(8,12,24,.34);flex-wrap:wrap}.lola-v5-item main{flex:1;min-width:150px;font-size:.85rem;line-height:1.65}.lola-v5-item small{color:#aab6c9;display:block}
+.lola-v5-movie-done{text-decoration:line-through;opacity:.57}
+.lola-v5-mood-emoji{font-size:2.2rem;margin:.3rem 0}.lola-v5-counter{font:700 clamp(1.7rem,4vw,2.5rem) 'Cormorant Garamond',serif;color:#f7c3da;letter-spacing:.04rem}
+.lola-v5-pulse{animation:lolaHeartBeat 1.3s ease-in-out infinite;display:inline-block;font-size:2.5rem;cursor:pointer;user-select:none;border:0;background:transparent;filter:drop-shadow(0 0 14px #f58cbd77)}
+@keyframes lolaHeartBeat{0%,100%{transform:scale(1)}20%{transform:scale(1.17)}40%{transform:scale(1)}60%{transform:scale(1.09)}}
+.lola-v5-section{padding-top:11rem}.lola-v5-section .section-title{margin-bottom:1.8rem}
+.lola-v5-notice{font-size:.76rem;color:#b8c4db;line-height:1.8;margin-top:.7rem}
+.lola-v5-hidden{display:none!important}
+#lolaV5Toast{position:fixed;bottom:6rem;left:50%;transform:translateX(-50%) translateY(16px);z-index:7000;background:#1d2234;border:1px solid #f3abd1a0;color:#fff;border-radius:12px;padding:.8rem 1.3rem;opacity:0;pointer-events:none;transition:.24s;max-width:90vw;text-align:center;box-shadow:0 14px 48px #0008}
+#lolaV5Toast.visible{opacity:1;transform:translateX(-50%) translateY(0)}
+body.lola-night-soft{filter:brightness(.83)}
+#lolaV5Side{position:fixed;inset:0 auto 0 0;width:min(330px,86vw);z-index:3500;background:#101522;border-right:1px solid #d1b3cb66;padding:1.6rem;overflow-y:auto;transform:translateX(-105%);transition:transform .25s;box-shadow:12px 0 60px #0008}
+#lolaV5Side.open{transform:none}#lolaV5Side button{display:block;width:100%;margin:.45rem 0;padding:.75rem;background:#212a3e;border:1px solid #475577;border-radius:11px;color:#eee;cursor:pointer;text-align:right}
+#lolaV5Side button:hover{background:#3b304d}
+#lolaV5SideClose{font-size:.95rem}
+.lola-v5-nav-actions{display:flex;align-items:center;gap:.4rem}.lola-v5-nav-actions button{color:#f9d7e8;background:#23283d;border:1px solid #c3abbd55;padding:.49rem .7rem;border-radius:12px;cursor:pointer}
+.lola-v5-events{margin-top:1rem}.lola-v5-event-list{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:.7rem}
+.lola-v5-event-list button{border:1px solid #b78ba544;border-radius:10px;background:#271f36;color:#fce1ee;padding:.5rem .7rem;cursor:pointer}
+@media(max-width:750px){.lola-v5-grid{grid-template-columns:1fr}.lola-v5-section{padding:10rem .85rem 3rem!important}.lola-v5-card{padding:1.1rem}.lola-v5-row{gap:.4rem}.lola-v5-row .lola-v5-input{flex-basis:100%}.lola-v5-nav-actions{margin-left:auto}body.lola-page-mode .glass-nav{gap:.25rem}body.lola-page-mode #home{padding-top:12rem}}
+
+
+/* ===== LOLA V6 visual-only upgrade: existing data + handlers untouched ===== */
+body.lola-silver-theme{background: radial-gradient(ellipse 70% 58% at 5% 12%,rgba(35,67,126,.44),transparent 75%),radial-gradient(ellipse 72% 60% at 94% 65%,rgba(111,36,86,.23),transparent 74%),#070a13}
+body.lola-silver-theme::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:linear-gradient(124deg,transparent 28%,rgba(179,206,255,.034) 49%,transparent 70%);background-size:200% 200%;animation:lolaAuroraDrift 22s ease-in-out infinite alternate}
+@keyframes lolaAuroraDrift {to{background-position:100% 30%}}
+body.lola-silver-theme .glass-nav{box-shadow:0 14px 36px #0006,inset 0 -1px #e6b4db18;backdrop-filter:blur(22px)}
+body.lola-silver-theme .dash-card,body.lola-silver-theme .lola-v5-card,body.lola-silver-theme .love-msg-card,body.lola-silver-theme .ticket-card{backdrop-filter:blur(14px);border-color:#bfcfea44;box-shadow:0 20px 54px #0005,inset 0 1px #fff1;transition:box-shadow .3s,border-color .3s,transform .3s}
+@media(hover:hover){body.lola-silver-theme .dash-card:hover,body.lola-silver-theme .lola-v5-card:hover{border-color:#eaaed583;box-shadow:0 24px 72px #0008,0 0 26px #fdaacc17;transform:translateY(-3px)}}
+body.lola-silver-theme .nav-links a.lola-current{background:linear-gradient(100deg,#92c3ff29,#ffa6d526);box-shadow:inset 0 0 0 1px #ddaaca55,0 0 18px #ed9ac324}
+body.lola-silver-theme .main-btn,body.lola-silver-theme .lola-v5-btn{box-shadow:0 9px 22px #f19acc22,inset 0 1px 0 #fff8}
+body.lola-silver-theme .hero-lola{text-shadow:0 0 40px #9dafff24}
+
+/* Beautiful jewelry presentation: a hinged velvet jewelry box + refined diamond ring.
+   We retain #bouquetRingWrapper and its reveal class & the original button handler. */
+#ringPage .ring-card{position:relative;isolation:isolate;overflow:hidden;max-width:690px;margin-inline:auto;background:radial-gradient(ellipse 70% 55% at 50% 45%,#8c5d9436,transparent 75%),linear-gradient(155deg,#161629,#080d1a);border:1px solid #f0cde16d;box-shadow:0 28px 75px #0008,0 0 55px #ec8cbd16,inset 0 1px #fff2;padding:2.5rem 1.25rem}
+#ringPage .ring-scene{height:355px;max-width:480px;margin:auto;overflow:visible;background:radial-gradient(ellipse 62% 40% at 50% 72%,#ffb0d03d,transparent 80%);perspective:950px}
+#ringPage .ring-scene::before{content:"";position:absolute;left:50%;top:52%;width:340px;height:250px;transform:translate(-50%,-50%);border:1px solid #e7b6d02c;border-radius:50%;box-shadow:0 0 50px #e09bcc13,inset 0 0 36px #8d9ab518;pointer-events:none}
+#ringPage .ring-scene::after{content:"✦";position:absolute;left:19%;top:13%;font-size:27px;color:#e4eaff;text-shadow:0 0 12px #f3d0ff;animation:lolaShine 3s ease-in-out infinite}
+#ringPage .ring-box{position:absolute;left:50%;top:66%;width:224px;height:116px;transform:translate(-50%,-50%);border-radius:30px 30px 41px 41px;background:linear-gradient(155deg,#7a304f 0%,#401d3c 36%,#1c142c 90%);border:3px solid #de9fba;box-shadow:0 28px 35px #000a,0 0 34px #f19dc02a,inset 0 6px 12px #f3aec23a,inset 0 -15px 25px #0608128a;z-index:2}
+#ringPage .ring-box::before{content:"";position:absolute;left:-2px;right:-2px;top:-81px;height:106px;border-radius:85px 85px 22px 22px / 60px 60px 22px 22px;background:radial-gradient(ellipse at 50% 95%,#f3c2e53d 0%,#40213d 59%,#190e29 100%);border:3px solid #d9a1bb;box-shadow:inset 0 2px 16px #d7a3d960,0 10px 19px #0007;transform-origin:50% 98%;transform:rotateX(-38deg) translateY(6px);transition:transform .9s cubic-bezier(.19,1,.3,1)}
+#ringPage .ring-box::after{content:"";position:absolute;left:50%;top:2px;transform:translateX(-50%);height:16px;width:89%;background:linear-gradient(90deg,#270f29,#9c5078 50%,#270f29);border-radius:50%;filter:blur(1px);opacity:.84}
+#ringPage .ring-scene:has(.bouquet-ring-revealed) .ring-box::before{transform:rotateX(-70deg) translateY(-9px)}
+#ringPage .bouquet-ring-wrapper{top:42%;left:50%;width:96px;height:104px;z-index:5;filter:drop-shadow(0 13px 13px #080614cc)}
+#ringPage .bouquet-ring-wrapper.bouquet-ring-revealed{transform:translate(-50%,-72%) scale(1.07);animation:lolaRingLevitate 4.5s 1.15s ease-in-out infinite}
+@keyframes lolaRingLevitate{0%,100%{transform:translate(-50%,-72%) scale(1.07)}50%{transform:translate(-50%,-81%) scale(1.07)}}
+#ringPage .bouquet-ring-band{position:absolute;left:14%;top:13%;width:72%;height:77%;border:8px solid transparent;border-radius:49% 49% 47% 47%;background:linear-gradient(#140d20,#120e1d) padding-box,linear-gradient(125deg,#fdfdff 3%,#d1daec 18%,#777d97 33%,#fff 46%,#9da6ba 66%,#ffffff 84%,#717b95 100%) border-box;box-shadow:0 10px 18px #0009,inset 2px 4px 7px #0008,0 0 20px #eae8ff36}
+#ringPage .bouquet-ring-band::before,#ringPage .bouquet-ring-band::after{content:"";position:absolute;top:0;width:9px;height:22px;border-radius:2px;background:linear-gradient(#fff,#bdc7dc,#898ba9);z-index:1}
+#ringPage .bouquet-ring-band::before{left:8px;transform:rotate(-21deg)}
+#ringPage .bouquet-ring-band::after{right:8px;transform:rotate(21deg)}
+#ringPage .bouquet-ring-diamond{top:-21px;left:50%;width:31px;height:31px;background:linear-gradient(140deg,#fff 0%,#dbe8ff 30%,#92b8e9 49%,#fef9ff 68%,#b2cbea);border:2px solid #fff;border-radius:3px 9px 3px 9px;transform:translateX(-50%) rotate(45deg);box-shadow:0 0 15px #fff,0 0 34px #d8c0ff9c,inset 0 0 9px #fff}
+#ringPage .bouquet-ring-diamond::after{content:"";position:absolute;inset:4px;border:1px solid #ffffffda;box-shadow:inset 0 0 10px #fff9}
+#ringPage .bouquet-ring-glow{inset:-25px;background:radial-gradient(circle,#fff5 0%,#ffc2e538 24%,transparent 68%);filter:blur(8px)}
+#ringPage .ring-card>p{position:relative;z-index:3;color:#f5e5f0;line-height:1.65;text-shadow:0 0 14px #f1b7d15e}
+#ringPage .ring-card>.main-btn{position:relative;z-index:3;padding:.83rem 1.5rem;transition:transform .25s,box-shadow .25s}
+#ringPage .ring-card>.main-btn:hover{transform:translateY(-3px);box-shadow:0 11px 33px #e79ec166}
+
+/* Bouquet 3.0 — layered silk paper and lively roses; original reveal callback retained. */
+#bouquet-section .bouquet-card{max-width:740px;isolation:isolate;background:radial-gradient(ellipse 50% 40% at 50% 35%,#f69bbe27,transparent 93%),linear-gradient(140deg,#171a2c,#0d101e 68%,#21152b);border-color:#f2c0d678;box-shadow:0 30px 75px #0009,0 0 34px #f19abb1a,inset 0 1px #ffffff1c}
+#bouquet-section .bouquet-scene{height:480px;max-width:520px;margin:auto}
+#bouquet-section .lola-bouquet-halo{inset:17px 32px 30px;background:radial-gradient(ellipse,#fca5ce45 0%,#9cacff1a 48%,transparent 74%);filter:blur(23px)}
+#bouquet-section .bouquet-flowers-wrapper{height:402px;transform:translateY(20px) scale(.9)}
+#bouquet-section .bouquet-flowers-wrapper.bouquet-visible{transform:translateY(-5px) scale(1)}
+#bouquet-section .bouquet-flower{filter:drop-shadow(0 8px 6px #310c2588);z-index:6}
+#bouquet-section .bouquet-petal{box-shadow:inset 5px 7px 10px #ffffff6c,inset -5px -8px 13px #a02a6280,0 1px 5px #791c4c66;background:radial-gradient(circle at 28% 25%,#fff2f6 2%,#ffb8d1 35%,#ef6fa5 70%,#ad2b6e 100%);border-radius:85% 35% 85% 45%}
+#bouquet-section .bouquet-center{background:radial-gradient(circle at 38% 30%,#ffe3ed,#e76a99 45%,#a33468 90%);border-color:#f6a3c4}
+#bouquet-section .lola-bouquet-wrap{width:258px;height:256px;bottom:9px;z-index:4}
+#bouquet-section .lola-bouquet-wrap::before{background:linear-gradient(105deg,#f9dee8 0%,#faf3fa 21%,#b9c4da 39%,#ffe7f0 63%,#b6bed4 80%,#fce7ef);clip-path:polygon(0 3%,50% 45%,100% 3%,78% 100%,22% 100%);box-shadow:inset 0 0 15px #fff9}
+#bouquet-section .lola-bouquet-wrap::after{background:linear-gradient(128deg,#ecb3d1bb,#fff9,#edb4db88);clip-path:polygon(0 0,50% 36%,100% 0,63% 100%,37% 100%)}
+#bouquet-section .lola-bouquet-wrap span{bottom:40px;box-shadow:0 2px 13px #b94879b6;background:linear-gradient(90deg,#a64a80,#ffdfeb,#ec8fba,#8c376f)}
+#bouquet-section .bouquet-flower-1{top:-6px}
+#bouquet-section .bouquet-flower-2{top:32px;left:33px}
+#bouquet-section .bouquet-flower-3{top:32px;right:33px}
+#bouquet-section .bouquet-flower-4{top:99px;left:4px}
+#bouquet-section .bouquet-flower-5{top:99px;right:4px}
+#bouquet-section .bouquet-ribbon{bottom:63px}
+#bouquet-section .lola-bouquet-leaf{z-index:3}
+#bouquet-section .lola-bouquet-bottom-message{z-index:17;bottom:3px}
+#bouquet-section .bouquet-floating-petals{height:270px}
+#bouquet-section .bouquet-gift-btn{box-shadow:0 10px 27px #ef9bc244;transition:transform .25s,box-shadow .25s}
+#bouquet-section .bouquet-gift-btn:not(:disabled):hover{transform:translateY(-3px);box-shadow:0 13px 37px #f6a9c86b}
+#bouquet-section .lola-v6-twinkle{position:absolute;pointer-events:none;font-size:18px;color:#fff3fa;text-shadow:0 0 13px #fff,0 0 21px #ff9dca;z-index:16;animation:lolaShine 3.5s ease-in-out infinite}
+#bouquet-section .lola-v6-twinkle.a{left:12%;top:29%;animation-delay:.3s}
+#bouquet-section .lola-v6-twinkle.b{right:15%;top:14%;animation-delay:1.6s}
+#bouquet-section .lola-v6-twinkle.c{left:19%;bottom:24%;animation-delay:2.5s}
+@media(max-width:480px){#ringPage .ring-card{padding:1.6rem .5rem}#ringPage .ring-scene{height:310px;transform:scale(.89);transform-origin:center}#bouquet-section .bouquet-scene{height:440px}#bouquet-section .bouquet-flowers-wrapper{transform:translateY(25px) scale(.78)}#bouquet-section .bouquet-flowers-wrapper.bouquet-visible{transform:translateY(5px) scale(.82)}}
+@media(prefers-reduced-motion:reduce){body.lola-silver-theme::before,#ringPage .bouquet-ring-wrapper.bouquet-ring-revealed,#bouquet-section .lola-v6-twinkle{animation:none}}
+
+</style>
+</head>
+<body class="lola-page-mode">
+
+
+
+<div class="hearts-container" id="heartsContainer"></div>
+<canvas id="lolaHeartMatrix" aria-hidden="true"></canvas>
+
+<nav class="glass-nav">
+    <div class="logo" onclick="lolaNavigate('home')">
+        For You <span>♥</span>
+    </div>
+    <div class="nav-links" id="lolaPageTabs" role="navigation" aria-label="أقسام الموقع">
+            <a href="#home" data-lola-page="home" class="lola-current" aria-current="page">⌂ Home</a>
+            <a href="#loveMessagesPage" data-lola-page="loveMessagesPage" class="" >💌 Love Messages</a>
+            <a href="#todoPage" data-lola-page="todoPage" class="" >✓ Our Plans</a>
+            <a href="#memories" data-lola-page="memories" class="" >▧ Memories</a>
+            <a href="#futureSection" data-lola-page="futureSection" class="" >💍 Our Future</a>
+            <a href="#bouquet-section" data-lola-page="bouquet-section" class="" >💐 Bouquet</a>
+            <a href="#ringPage" data-lola-page="ringPage">💍 Ring</a>
+            <a href="#ticketsSection" data-lola-page="ticketsSection" class="" >🎟️ Tickets</a>
+            <a href="#surprisePage" data-lola-page="surprisePage" class="" >♥ Surprise</a>
+            <a href="#moviePage" data-lola-page="moviePage">🎬 Movies</a>
+            <a href="#moodPage" data-lola-page="moodPage">💙 Mood</a>
+            <a href="#eventsPage" data-lola-page="eventsPage">🗓️ Events</a>
+            <a href="#leithPage" data-lola-page="leithPage">🦁 Leith</a>
+        </div>
+        <div class="lola-v5-nav-actions"><button type="button" onclick="lolaV5OpenSide()" aria-label="القائمة الجانبية">☰</button><button id="lolaThemeToggle" class="lola-theme-switch" type="button" aria-label="تغيير ألوان الموقع" aria-pressed="true" onclick="lolaToggleTheme()">🎨</button></div>
+</nav>
+<aside id="lolaV5Side" dir="rtl" aria-label="إعدادات الموقع">
+ <h2 style="font:700 1.9rem 'Cormorant Garamond',serif;color:#f3bdd9">❤️ Our Little World</h2>
+ <p class="lola-v5-notice">مستخدم واحد مش حسابات منفصلة</p>
+ <button id="lolaV5SideClose" onclick="lolaV5CloseSide()">✕ إغلاق</button>
+ <button onclick="lolaV5Go('home')">🏠 الرئيسية</button>
+ <button onclick="lolaV5Go('moviePage')">🎬 قائمة الأفلام</button>
+ <button onclick="lolaV5Go('moodPage')">💙🩷 الحالة المزاجية</button>
+ <button onclick="lolaV5Go('eventsPage')">🗓️ المناسبات والجيش</button>
+ <button onclick="lolaV5Go('leithPage')">🦁 Leith المساعد</button>
+ <button onclick="lolaV5ToggleNight()">🌗 تخفيف الإضاءة</button>
+ <button onclick="lolaV5ToggleSounds()" id="lolaV5SoundToggle">🔈 تفعيل صوت القلوب</button>
+ <p class="lola-v5-notice">الصور والذكريات القديمة محفوظة. مش بنعمل حسابات أو تسجيل دخول منفصل.</p>
+</aside>
+
+<section id="home" class="lola-page lola-current-page hero">
+    <div class="glow-effect" style="top: -20px; left: -20px;"></div>
+    
+    <div class="hero-intro">
+        <p class="small-title">The best coincidence of my life</p>
+        <h1>To the girl who makes my world beautiful</h1>
+        <div class="hero-lola">Lola ❤️</div>
+    </div>
+
+    <div class="home-dashboard">
+        <div class="dash-card">
+            <h3 class="font-serif" style="font-size: 1.25rem; color: #fff; margin-bottom: 0.5rem;">Together Since April 8, 2026 ❤️</h3>
+            <div class="countdown-grid-creative">
+                <div class="countdown-card-item">
+                    <div class="countdown-number-huge" id="daysCount">00</div>
+                    <span class="countdown-label-text">Days</span>
+                </div>
+                <div class="countdown-card-item">
+                    <div class="countdown-number-huge" id="hoursCount">00</div>
+                    <span class="countdown-label-text">Hours</span>
+                </div>
+                <div class="countdown-card-item">
+                    <div class="countdown-number-huge" id="minsCount">00</div>
+                    <span class="countdown-label-text">Mins</span>
+                </div>
+                <div class="countdown-card-item">
+                    <div class="countdown-number-huge" id="secsCount">00</div>
+                    <span class="countdown-label-text">Secs</span>
+                </div>
+            </div>
+        </div>
+        <!-- Birthday countdown is an addition: the original Together Since card above is untouched. -->
+        <div class="dash-card lola-birthday-card" id="lolaBirthdayCard">
+            <div aria-hidden="true" style="font-size:2.1rem; margin-bottom:.2rem;">🎂 ✨</div>
+            <h3 class="font-serif">Lola's Birthday ❤️</h3>
+            <p id="lolaBirthdaySubtitle">The sweetest day is getting closer…</p>
+            <div class="lola-birthday-grid" role="timer" aria-label="العد التنازلي لعيد ميلاد لولا">
+                <div class="lola-birthday-unit"><div class="lola-birthday-value" id="lolaBdayDays">--</div><span class="lola-birthday-label">Days</span></div>
+                <div class="lola-birthday-unit"><div class="lola-birthday-value" id="lolaBdayHours">--</div><span class="lola-birthday-label">Hours</span></div>
+                <div class="lola-birthday-unit"><div class="lola-birthday-value" id="lolaBdayMins">--</div><span class="lola-birthday-label">Mins</span></div>
+                <div class="lola-birthday-unit"><div class="lola-birthday-value" id="lolaBdaySecs">--</div><span class="lola-birthday-label">Secs</span></div>
+            </div>
+            <div class="lola-birthday-options"><input id="lolaBirthdayDate" type="date" aria-label="تاريخ عيد ميلاد لولا"><button onclick="lolaSaveBirthday()" type="button">حفظ التاريخ</button></div>
+            <p id="lolaBirthdayStatus" aria-live="polite">اختار تاريخ عيد الميلاد ❤️</p>
+        </div>
+    </div>
+    <div class="lola-v5-grid" style="width:min(93%,850px);margin:1.3rem auto 0">
+     <div class="lola-v5-card" style="text-align:center"><h3>🪖 لحد ما نرجع</h3><div id="lolaV5ArmyTimer" class="lola-v5-counter">--</div><p>مارس 2028 ❤️ · التاريخ قابل للتعديل</p></div>
+     <div class="lola-v5-card" style="text-align:center"><h3>💙 Heartbeat 🩷</h3><button type="button" class="lola-v5-pulse" onclick="lolaV5Heart()" aria-label="ابعت قلب">💞</button><p id="lolaV5HeartsCount">القلوب اللي بعتها: 0</p></div>
+    </div>
+</section>
+
+<section id="loveMessagesPage" class="love-messages-container lola-page">
+    <div class="section-title" style="margin-bottom: 2rem;">
+        <p>100 Reasons I Love You ❤️</p>
+        <h2>Love <span>Message</span></h2>
+    </div>
+    <div class="love-msg-card">
+        <div class="love-msg-display" id="loveMsgDisplay">"مفيش سبب، إنتِ تتحبي من غير حاجة ❤️"</div>
+        <button class="main-btn" onclick="nextLoveMessage()">
+            Another ❤️
+        </button>
+    </div>
+</section>
+
+<section id="todoPage" class="todo-container lola-page">
+    <div class="section-title" style="margin-bottom: 2rem;">
+        <p>Our Special Plans</p>
+        <h2>Our <span>Todo List</span></h2>
+    </div>
+    <div class="todo-card">
+        <div class="todo-input-group">
+            <input type="text" id="todoInput" class="todo-input" placeholder="Add a new sweet task or plan..." onkeypress="handleTodoKeypress(event)">
+            <button class="main-btn" onclick="addTodoItem()">Add</button>
+        </div>
+        <div class="todo-list-items" id="todoListContainer">
+        </div>
+    </div>
+</section>
+
+<section id="memories" class="lola-page gallery-container">
+    <div class="section-title">
+        <p>Moments I want to keep forever</p>
+        <h2>Our <span>Memories</span></h2>
+    </div>
+
+    <div class="gallery-tabs">
+        <button class="tab-btn active" onclick="filterGallery('lola', event)">❤️ لولا</button>
+        <button class="tab-btn" onclick="filterGallery('jojo', event)">❤️ جوجو</button>
+        <button class="tab-btn" onclick="filterGallery('together', event)">❤️ صورنا</button>
+    </div>
+
+    <div class="photo-grid" id="photoGrid">
+    </div>
+</section>
+
+<section id="futureSection" class="lola-page future-section">
+    <div class="section-title">
+        <p>Where our path leads together</p>
+        <h2>💍 <span>Future With You</span></h2>
+    </div>
+    <div class="future-timeline-container" id="futureTimelineContainer">
+        <div class="future-timeline-line"></div>
+    </div>
+</section>
+
+<div class="future-modal" id="futureModal">
+    <div class="future-modal-content">
+        <button class="future-modal-close" onclick="closeFutureModal()">×</button>
+        <div id="futureModalEmoji" style="font-size: 3rem; color: #ff6584; margin-bottom: 0.75rem;">💍</div>
+        <h3 id="futureModalTitle" class="font-serif" style="font-size: 1.85rem; color: #fff; margin-bottom: 0.75rem;"></h3>
+        <p id="futureModalMessage" style="color: #d1d5db; font-size: 1.05rem; line-height: 1.6; margin-bottom: 1.5rem;"></p>
+        <button class="main-btn" style="width: 100%; justify-content: center;" onclick="closeFutureModal()">
+            Forever Together ❤️
+        </button>
+    </div>
+</div>
+
+<section id="bouquet-section" class="lola-page bouquet-main-container">
+    <div class="bouquet-section-title">
+        <p>A gift made just for you</p>
+        <h2>💐 <span>A Bouquet for You</span></h2>
+    </div>
+
+    <div class="bouquet-card">
+        <div class="bouquet-scene" id="bouquetSceneContainer">
+            <div class="lola-bouquet-halo" aria-hidden="true"></div>
+            <i class="lola-v6-twinkle a" aria-hidden="true">✦</i><i class="lola-v6-twinkle b" aria-hidden="true">✧</i><i class="lola-v6-twinkle c" aria-hidden="true">✦</i>
+            <div class="lola-bouquet-shimmer lola-shimmer-one" aria-hidden="true">✧</div>
+            <div class="lola-bouquet-shimmer lola-shimmer-two" aria-hidden="true">✦</div>
+            <div class="lola-bouquet-shimmer lola-shimmer-three" aria-hidden="true">✧</div>
+            <div class="bouquet-flowers-wrapper" id="bouquetFlowersWrapper">
+                <div class="lola-bouquet-wrap" aria-hidden="true"><span></span></div>
+                <div class="lola-bouquet-leaf lola-leaf-one" aria-hidden="true"></div>
+                <div class="lola-bouquet-leaf lola-leaf-two" aria-hidden="true"></div>
+                <div class="lola-bouquet-leaf lola-leaf-three" aria-hidden="true"></div>
+                <div class="lola-bouquet-leaf lola-leaf-four" aria-hidden="true"></div>
+                <div class="bouquet-stems">
+                    <div class="bouquet-stem-line bouquet-stem-1"></div>
+                    <div class="bouquet-stem-line bouquet-stem-2"></div>
+                    <div class="bouquet-stem-line bouquet-stem-3"></div>
+                    <div class="bouquet-stem-line bouquet-stem-4"></div>
+                    <div class="bouquet-stem-line bouquet-stem-5"></div>
+                    <div class="bouquet-ribbon"></div>
+                </div>
+
+                <div class="bouquet-flower bouquet-flower-1" data-delay="200">
+                    <div class="bouquet-petal bouquet-p1"></div>
+                    <div class="bouquet-petal bouquet-p2"></div>
+                    <div class="bouquet-petal bouquet-p3"></div>
+                    <div class="bouquet-petal bouquet-p4"></div>
+                    <div class="bouquet-center"></div>
+                </div>
+                <div class="bouquet-flower bouquet-flower-2" data-delay="350">
+                    <div class="bouquet-petal bouquet-p1"></div>
+                    <div class="bouquet-petal bouquet-p2"></div>
+                    <div class="bouquet-petal bouquet-p3"></div>
+                    <div class="bouquet-petal bouquet-p4"></div>
+                    <div class="bouquet-center"></div>
+                </div>
+                <div class="bouquet-flower bouquet-flower-3" data-delay="500">
+                    <div class="bouquet-petal bouquet-p1"></div>
+                    <div class="bouquet-petal bouquet-p2"></div>
+                    <div class="bouquet-petal bouquet-p3"></div>
+                    <div class="bouquet-petal bouquet-p4"></div>
+                    <div class="bouquet-center"></div>
+                </div>
+                <div class="bouquet-flower bouquet-flower-4" data-delay="650">
+                    <div class="bouquet-petal bouquet-p1"></div>
+                    <div class="bouquet-petal bouquet-p2"></div>
+                    <div class="bouquet-petal bouquet-p3"></div>
+                    <div class="bouquet-petal bouquet-p4"></div>
+                    <div class="bouquet-center"></div>
+                </div>
+                <div class="bouquet-flower bouquet-flower-5" data-delay="800">
+                    <div class="bouquet-petal bouquet-p1"></div>
+                    <div class="bouquet-petal bouquet-p2"></div>
+                    <div class="bouquet-petal bouquet-p3"></div>
+                    <div class="bouquet-petal bouquet-p4"></div>
+                    <div class="bouquet-center"></div>
+                </div>
+            </div>
+
+
+
+            <div class="lola-bouquet-bottom-message">A little garden, made just for you ♡</div>
+            <div class="bouquet-floating-petals" id="bouquetFloatingPetals">
+                <div class="bouquet-fpetal bouquet-fp-1">🌸</div>
+                <div class="bouquet-fpetal bouquet-fp-2">🌸</div>
+                <div class="bouquet-fpetal bouquet-fp-3">🌸</div>
+            </div>
+        </div>
+
+        <div class="bouquet-text-display" id="bouquetTextDisplay">
+            <p class="bouquet-primary-text">ورد ليكي يا لولا... 🌸<br>كل وردة بتقولك بحبك ❤️</p>
+        </div>
+
+        <div class="bouquet-action-wrap">
+            <button type="button" class="bouquet-gift-btn" id="bouquetGiftBtn">
+                افتحي الهدية 💌
+            </button>
+        </div>
+    </div>
+</section>
+<section id="ringPage" class="lola-page section" style="text-align:center;max-width:52rem">
+<div class="section-title"><p>A promise for our future</p><h2>💍 <span>A Ring for You</span></h2></div>
+<div class="bouquet-card ring-card"><div class="ring-scene"><div class="ring-box"></div>            <div class="bouquet-ring-wrapper" id="bouquetRingWrapper">
+                <div class="bouquet-ring-glow"></div>
+                <div class="bouquet-ring-band">
+                    <div class="bouquet-ring-diamond">
+                        <div class="bouquet-diamond-sparkle"></div>
+                    </div>
+                </div>
+            </div></div><p id="ringMessage" class="font-serif" style="font-size:1.6rem;margin:1rem">هدية صغيرة لوعد كبير ❤️</p><button class="main-btn" type="button" onclick="document.getElementById('bouquetRingWrapper').classList.add('bouquet-ring-revealed');document.getElementById('ringMessage').textContent='نفسي ييجي اليوم اللي ألبسك فيه الخاتم بإيدي يا لولا ❤️';this.textContent='Forever Together ♥'">افتحي الخاتم 💍</button></div></section>
+
+
+<div class="lightbox-modal" id="lightboxModal">
+    <div class="lightbox-container">
+        <button class="lightbox-close" onclick="closeLightbox()">×</button>
+        <button class="lightbox-nav-btn lightbox-prev" onclick="prevPhoto()">‹</button>
+        <button class="lightbox-nav-btn lightbox-next" onclick="nextPhoto()">›</button>
+        
+        <div class="lightbox-image-wrapper">
+            <img id="lightboxImg" src="" alt="Enlarged memory" onerror="this.src='https://placehold.co/800x600/1e1b2e/ff6584?text=Photo';">
+        </div>
+        <div class="lightbox-caption">
+            <h3 id="lightboxTitle"></h3>
+            <p id="lightboxDesc"></p>
+        </div>
+    </div>
+</div>
+
+<section id="ticketsSection" class="lola-page tickets-container">
+    <div class="section-title">
+        <p>Tickets to the moments we'll never forget ❤️</p>
+        <h2>🎟️ <span>Memory Tickets</span></h2>
+    </div>
+
+    <div style="display: flex; justify-content: flex-end; margin-bottom: 1.5rem;">
+        <button class="main-btn" onclick="openAddTicketModal()">+ Add Memory</button>
+    </div>
+
+    <div class="tickets-grid" id="ticketsGridContainer">
+    </div>
+</section>
+
+<div class="modal" id="ticketModal">
+    <div class="modal-content">
+        <button class="close-modal" onclick="closeModals()">×</button>
+        <h3 class="font-serif" style="font-size: 1.75rem; color: #fff; margin-bottom: 1.25rem;" id="ticketModalTitle">Add Memory Ticket</h3>
+        <input type="hidden" id="editTicketIndex" value="-1">
+        <div style="margin-bottom: 1.25rem; text-align: left;">
+            <label style="display: block; font-size: 0.85rem; color: #d1d5db; margin-bottom: 0.4rem;">Memory Title</label>
+            <input type="text" id="inputTicketTitle" class="todo-input" placeholder="Cinema Night" style="width:100%;">
+        </div>
+        <div style="margin-bottom: 1.25rem; text-align: left;">
+            <label style="display: block; font-size: 0.85rem; color: #d1d5db; margin-bottom: 0.4rem;">Type</label>
+            <input type="text" id="inputTicketType" class="todo-input" placeholder="🎬 Cinema" style="width:100%;">
+        </div>
+        <div style="margin-bottom: 1.25rem; text-align: left;">
+            <label style="display: block; font-size: 0.85rem; color: #d1d5db; margin-bottom: 0.4rem;">Date</label>
+            <input type="text" id="inputTicketDate" class="todo-input" placeholder="15 August 2026" style="width:100%;">
+        </div>
+        <div style="margin-bottom: 1.25rem; text-align: left;">
+            <label style="display: block; font-size: 0.85rem; color: #d1d5db; margin-bottom: 0.4rem;">Place</label>
+            <input type="text" id="inputTicketPlace" class="todo-input" placeholder="Mall of Egypt" style="width:100%;">
+        </div>
+        <div style="margin-bottom: 1.25rem; text-align: left;">
+            <label style="display: block; font-size: 0.85rem; color: #d1d5db; margin-bottom: 0.4rem;">Short Note</label>
+            <input type="text" id="inputTicketNote" class="todo-input" placeholder="Our first movie night ❤️" style="width:100%;">
+        </div>
+        <div style="margin-bottom: 1.25rem; text-align: left;">
+            <label style="display: block; font-size: 0.85rem; color: #d1d5db; margin-bottom: 0.4rem;">Details</label>
+            <input type="text" id="inputTicketDetails" class="todo-input" placeholder="Longer memory description" style="width:100%;">
+        </div>
+        <div style="display: flex; gap: 0.75rem; margin-top: 1.5rem;">
+            <button class="main-btn" style="flex: 1; justify-content: center;" onclick="saveTicketItem()">Save</button>
+            <button class="btn-sm-action" style="flex: 1; padding: 0.8rem;" onclick="closeModals()">Cancel</button>
+        </div>
+    </div>
+</div>
+
+<div class="modal" id="ticketDetailsModal">
+    <div class="modal-content">
+        <button class="close-modal" onclick="closeModals()">×</button>
+        <div id="ticketDetailsContent" style="display: flex; flex-direction: column; gap: 1.0rem; text-align: left;">
+        </div>
+    </div>
+</div>
+
+<section id="surprisePage" class="section lola-page" style="text-align: center; padding-bottom: 8.0rem;">
+    <p class="small-title">One last thing...</p>
+    <h2 style="font-size: 2.5rem; margin-bottom: 2.0rem; font-family: 'Cormorant Garamond', serif;">
+        There's something I want to tell you
+    </h2>
+    <button class="main-btn" onclick="openSurprise()">
+        Open Surprise ❤️
+    </button>
+</section>
+
+
+<section id="moviePage" class="lola-page lola-v5-section">
+ <div class="section-title"><p>Movies we want to watch together 🍿</p><h2>🎬 <span>Movie Night</span></h2></div>
+ <div class="lola-v5-card">
+  <h3>قائمة أفلامنا ❤️</h3><p>اكتب اسم أي فيلم عايزين تتفرجوا عليه. لما تتفرجوا عليه، علّم عليه كمُشاهَد.</p>
+  <form id="lolaV5MovieForm" class="lola-v5-row"><input id="lolaV5MovieInput" class="lola-v5-input" maxlength="120" placeholder="اسم الفيلم..." required><button type="submit" class="lola-v5-btn">+ إضافة فيلم</button></form>
+  <div class="lola-v5-row"><button class="lola-v5-plain-btn" onclick="lolaV5SetMovieFilter('all')">الكل</button><button class="lola-v5-plain-btn" onclick="lolaV5SetMovieFilter('todo')">لسه هنتفرج</button><button class="lola-v5-plain-btn" onclick="lolaV5SetMovieFilter('done')">اتفرجنا عليها</button><span class="lola-v5-tag" id="lolaV5MovieStats">0 Movies</span></div>
+  <div class="lola-v5-items" id="lolaV5Movies"></div>
+ </div>
+</section>
+<section id="moodPage" class="lola-page lola-v5-section">
+ <div class="section-title"><p>Two hearts, one little world</p><h2>💙 <span>Our Feelings</span> 🩷</h2></div>
+ <div class="lola-v5-grid">
+  <div class="lola-v5-card"><h3>💙 يوسف</h3><div class="lola-v5-mood-emoji" id="lolaV5MoodYEmoji">🤍</div><label for="lolaV5MoodY">الحالة المزاجية</label><select id="lolaV5MoodY" class="lola-v5-select" onchange="lolaV5SaveMood('y')"></select><input id="lolaV5NoteY" class="lola-v5-input" maxlength="220" placeholder="رسالة قصيرة..." style="width:100%;margin-top:.7rem"><button type="button" class="lola-v5-btn" style="margin-top:.7rem" onclick="lolaV5SaveMood('y')">حفظ</button></div>
+  <div class="lola-v5-card"><h3>🩷 لولا</h3><div class="lola-v5-mood-emoji" id="lolaV5MoodLEmoji">🤍</div><label for="lolaV5MoodL">الحالة المزاجية</label><select id="lolaV5MoodL" class="lola-v5-select" onchange="lolaV5SaveMood('l')"></select><input id="lolaV5NoteL" class="lola-v5-input" maxlength="220" placeholder="رسالة قصيرة..." style="width:100%;margin-top:.7rem"><button type="button" class="lola-v5-btn" style="margin-top:.7rem" onclick="lolaV5SaveMood('l')">حفظ</button></div>
+ </div>
+ <div class="lola-v5-card" style="margin-top:1rem"><p>💙 و 🩷 هنا مجرد خانتين للحالة، <b>مش حسابات منفصلة</b>. ومفيش سطر "آخر تحديث".</p></div>
+</section>
+<section id="eventsPage" class="lola-page lola-v5-section">
+ <div class="section-title"><p>Little dates that mean everything</p><h2>🗓️ <span>Special Events</span></h2></div>
+ <div class="lola-v5-card"><h3>🪖 عداد انتهاء الجيش</h3><p id="lolaV5ArmyDateLabel">مارس 2028</p><div class="lola-v5-counter" id="lolaV5ArmyDetailed">--</div><div class="lola-v5-row"><input type="date" id="lolaV5ArmyDate" class="lola-v5-input"><button type="button" class="lola-v5-btn" onclick="lolaV5SaveArmy()">حفظ التاريخ</button></div><p class="lola-v5-notice">المعروف حاليًا شهر 3 / 2028 بس، عشان كده تاريخ العد المبدئي هو نهاية الشهر 31 مارس 2028. غيّره من هنا لما تعرف اليوم الدقيق.</p></div>
+ <div class="lola-v5-card"><h3>🎉 مناسباتنا وتذكيراتنا</h3><form id="lolaV5EventForm" class="lola-v5-row"><input id="lolaV5EventTitle" class="lola-v5-input" maxlength="100" placeholder="اسم المناسبة / التذكير" required><input id="lolaV5EventDate" class="lola-v5-input" type="date" required><button class="lola-v5-btn" type="submit">+ إضافة</button></form><div id="lolaV5EventItems" class="lola-v5-items"></div></div>
+</section>
+<section id="leithPage" class="lola-page lola-v5-section">
+ <div class="section-title"><p>Your gentle little reminder buddy</p><h2>🦁 <span>Leith 2.0</span></h2></div>
+ <div class="lola-v5-card"><h3>صباح الخير يا قلوب ❤️</h3><p>التذكيرات، المهام، المناسبات، واقتراحات الخروجات والأفلام في مكان واحد.</p><div class="lola-v5-items" id="lolaV5AssistantFeed"></div><div class="lola-v5-row"><button class="lola-v5-btn" type="button" onclick="lolaV5Suggestion('date')">💑 اقتراح خروجة</button><button class="lola-v5-btn" type="button" onclick="lolaV5Suggestion('movie')">🍿 فيلم الليلة</button><button class="lola-v5-btn" type="button" onclick="lolaV5Suggestion('love')">💌 رسالة حب</button></div><div class="lola-v5-card" id="lolaV5SuggestionBox" style="margin-top:1rem">اختار نوع الاقتراح ❤️</div><p class="lola-v5-notice">Leith هنا مساعد محلي بالقواعد والاقتراحات، من غير اشتراكات AI. بيعرض التذكيرات عند فتح الموقع، مش إشعارات مضمونة والموقع مقفول.</p></div>
+</section>
+
+<div id="lolaV5Toast" role="status" aria-live="polite"></div>
+<div class="modal" id="surpriseModal">
+    <div class="modal-content">
+        <button class="close-modal" onclick="closeSurprise()">×</button>
+        <div style="font-size: 3.0rem; color: #ff6584; margin-bottom: 1.0rem;">♥</div>
+        <h3 style="font-family: 'Cormorant Garamond', serif; font-size: 2.0rem; margin-bottom: 1.0rem;">I Choose You.</h3>
+        <p style="color: #d1d5db; line-height: 1.6; margin-bottom: 1.5rem;">
+            Today.<br>Tomorrow.<br>And in every beautiful moment to come.
+        </p>
+        <button class="main-btn" style="width: 100%; justify-content: center;" onclick="closeSurprise()">
+            I Love You ❤️
+        </button>
+    </div>
+</div>
+
+<div id="leithAssistant">
+    <div class="leith-speech-bubble" id="leithSpeechBubble">
+        <div class="leith-bubble-header">
+            <span id="leithMoodIndicatorTitle">🦁 Leith (هادية)</span>
+            <button class="leith-bubble-close" onclick="toggleLeithBubble()">×</button>
+        </div>
+        <div>
+            <div class="leith-bubble-text" id="leithMessageText">أهلاً يا لولا 🦁❤️ إزيك النهارده؟</div>
+            <div id="leithSenderDisplay" style="font-size: 0.75rem; color: #ffb3c1; font-weight: 600; margin-top: 0.2rem;">❤️ جوجو</div>
+            <div id="leithStreakDisplay" style="font-size: 0.75rem; color: #ffb3c1; font-weight: 600; margin-top: 0.2rem;"></div>
+        </div>
+        
+        <div class="leith-summary-box" id="leithSummaryBox"></div>
+
+        <div class="leith-actions-row">
+            <button class="leith-action-btn" onclick="setLeithMood('happy')">😊 Happy</button>
+            <button class="leith-action-btn" onclick="setLeithMood('love')">😍 In Love</button>
+            <button class="leith-action-btn" onclick="setLeithMood('angry')">😡 Angry</button>
+            <button class="leith-action-btn" onclick="setLeithMood('sad')">😔 Sad</button>
+            <button class="leith-action-btn" onclick="setLeithMood('tired')">😴 Tired</button>
+            <button class="leith-action-btn" onclick="setLeithMood('bored')">😑 Bored</button>
+            <button class="leith-action-btn" onclick="triggerLeithSurprise()">🎁 Surprise</button>
+        </div>
+
+
+
+        <div class="leith-input-row">
+            <input type="text" id="leithUserInput" class="leith-user-input" placeholder="اكتبي رسالة..." onkeypress="handleLeithKeypress(event)">
+            <button class="leith-send-btn" onclick="sendLeithMessage()">إرسال</button>
+        </div>
+    </div>
+
+    <div class="leith-chat-head" id="leithChatHead" onclick="toggleLeithBubble()" title="Leith Assistant">
+        <span id="leithHeadEmoji">🦁</span>
+        <span class="leith-unread-dot active" id="leithUnreadDot"></span>
+    </div>
+</div>
+
+<footer>
+    <p>Designed with love, just for you.</p>
+    <span>♥</span>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+
+<script>
+
+    const APP_STORAGE_KEY = 'lola_forever_app_state_v4';
+
+    let appState = {
+        leith: {
+            currentMood: "neutral",
+            latestMessage: "أهلاً يا لولا 🦁❤️ إزيك النهارده؟",
+            sender: "jojo",
+            isPersistentMsg: true
+        },
+        todos: [
+            { id: 1, text: "Drink water and smile ❤️", completed: false },
+            { id: 2, text: "Talk to Youssef ✨", completed: true }
+        ],
+        tickets: [
+            {
+                title: "Cinema Night",
+                type: "🎬 Cinema",
+                date: "15 August 2026",
+                place: "Mall of Egypt",
+                note: "Our first movie night ❤️",
+                details: "An amazing evening watching a wonderful movie together with popcorn and laughs."
+            }
+        ],
+        loveMsgIndex: 0
+    };
+
+    function saveAppState() {
+        try {
+            localStorage.setItem(APP_STORAGE_KEY, JSON.stringify(appState));
+        } catch(e) {
+            console.error("Storage error:", e);
+        }
+        syncPushState();
+    }
+
+    function loadAppState() {
+        try {
+            const saved = localStorage.getItem(APP_STORAGE_KEY);
+            if (saved) {
+                const parsed = JSON.parse(saved);
+                if (parsed) {
+                    appState = Object.assign({}, appState, parsed);
+                }
+            } else {
+                // No local state: remote pull will populate first; do not upsert defaults.
+                localStorage.setItem(APP_STORAGE_KEY, JSON.stringify(appState));
+            }
+        } catch(e) {
+            console.error("Error loading app state:", e);
+        }
+    }
+
+    /* ================================================================= */
+    /* SUPABASE REALTIME SYNC — works with existing tables:              */
+    /*   leith_state (id, mood, message, sender, updated_at,             */
+    /*                streak_count, last_active_date)                    */
+    /*   todo_state  (id, todos, updated_at)                             */
+    /* ================================================================= */
+
+    const SYNC_SUPABASE_URL = 'https://gdngjpzkatjxzydxpqrm.supabase.co';
+    const SYNC_SUPABASE_ANON_KEY = 'sb_publishable_3iOeehVNl6Djk1Ut2M6n_g_wQ6Nmwfh';
+
+    // The single shared row id used in both tables.
+    const SYNC_ROW_ID = 1;
+
+    let syncClient = null;
+    let syncLeithTimer = null;
+    let syncTodoTimer = null;
+    let syncReady = false;
+    let syncApplyingRemote = false;
+    const syncInstanceId = 'inst_' + Date.now() + '_' + Math.random().toString(36).slice(2);
+
+    function syncInit() {
+        try {
+            if (typeof window.supabase === 'undefined') {
+                console.warn('[sync] Supabase library not loaded, staying localStorage-only.');
+                return;
+            }
+            syncClient = window.supabase.createClient(SYNC_SUPABASE_URL, SYNC_SUPABASE_ANON_KEY);
+            syncReady = true;
+            console.log('[sync] Supabase client ready.');
+        } catch (e) {
+            console.warn('[sync] Failed to init Supabase client:', e);
+            syncReady = false;
+        }
+    }
+
+    // Called by saveAppState() — pushes both tables (debounced)
+    function syncPushState() {
+        if (!syncReady || !syncClient) return;
+        if (syncApplyingRemote) return; // don't echo back what we just received
+        syncPushLeith();
+        syncPushTodos();
+    }
+
+    function syncPushLeith() {
+        clearTimeout(syncLeithTimer);
+        syncLeithTimer = setTimeout(async () => {
+            try {
+                const l = appState.leith || {};
+                const { error } = await syncClient
+                    .from('leith_state')
+                    .upsert({
+                        id: SYNC_ROW_ID,
+                        mood: l.currentMood || 'neutral',
+                        message: l.latestMessage || '',
+                        sender: l.sender || 'jojo',
+                        streak_count: Number(l.streak) || 0,
+                        last_active_date: l.lastInteractionDate || null,
+                        updated_at: new Date().toISOString()
+                    });
+                if (error) console.warn('[sync] leith push error:', error.message);
+            } catch (e) {
+                console.warn('[sync] leith push failed:', e);
+            }
+        }, 500);
+    }
+
+    function syncPushTodos() {
+        clearTimeout(syncTodoTimer);
+        syncTodoTimer = setTimeout(async () => {
+            try {
+                const { error } = await syncClient
+                    .from('todo_state')
+                    .upsert({
+                        id: SYNC_ROW_ID,
+                        todos: appState.todos || [],
+                        updated_at: new Date().toISOString()
+                    });
+                if (error) console.warn('[sync] todo push error:', error.message);
+            } catch (e) {
+                console.warn('[sync] todo push failed:', e);
+            }
+        }, 500);
+    }
+
+    async function syncPullInitial() {
+        if (!syncReady || !syncClient) return;
+
+        // Pull Leith state
+        try {
+            const { data, error } = await syncClient
+                .from('leith_state')
+                .select('*')
+                .eq('id', SYNC_ROW_ID)
+                .maybeSingle();
+
+            if (error) {
+                console.warn('[sync] leith pull error:', error.message);
+            } else if (data) {
+                syncApplyLeithRow(data);
+            } else {
+                syncPushLeith(); // no row yet, create it
+            }
+        } catch (e) {
+            console.warn('[sync] leith pull failed:', e);
+        }
+
+        // Pull Todos
+        try {
+            const { data, error } = await syncClient
+                .from('todo_state')
+                .select('*')
+                .eq('id', SYNC_ROW_ID)
+                .maybeSingle();
+
+            if (error) {
+                console.warn('[sync] todo pull error:', error.message);
+            } else if (data) {
+                syncApplyTodoRow(data);
+            } else {
+                syncPushTodos(); // no row yet, create it
+            }
+        } catch (e) {
+            console.warn('[sync] todo pull failed:', e);
+        }
+    }
+
+    function syncApplyLeithRow(row) {
+        if (!row) return;
+        syncApplyingRemote = true;
+        try {
+            appState.leith = appState.leith || {};
+            if (row.mood) appState.leith.currentMood = row.mood;
+            if (typeof row.message === 'string') appState.leith.latestMessage = row.message;
+            if (row.sender) appState.leith.sender = row.sender;
+            if (row.streak_count !== null && row.streak_count !== undefined) {
+                appState.leith.streak = Number(row.streak_count) || 0;
+            }
+            if (row.last_active_date) appState.leith.lastInteractionDate = row.last_active_date;
+
+            try {
+                localStorage.setItem(APP_STORAGE_KEY, JSON.stringify(appState));
+            } catch (e) {}
+
+            try { applyLeithMoodUI(appState.leith.currentMood || 'neutral'); } catch (e) {}
+            try {
+                if (appState.leith.latestMessage) {
+                    showLeithMessage(appState.leith.latestMessage, appState.leith.sender || 'jojo');
+                }
+            } catch (e) {}
+            try { updateLeithDailySummary(); } catch (e) {}
+        } finally {
+            syncApplyingRemote = false;
+        }
+    }
+
+    function syncApplyTodoRow(row) {
+        if (!row) return;
+        syncApplyingRemote = true;
+        try {
+            let incoming = row.todos;
+            // todos column may come back as a JSON string instead of an array
+            if (typeof incoming === 'string') {
+                try { incoming = JSON.parse(incoming); } catch (e) { incoming = null; }
+            }
+            if (Array.isArray(incoming)) {
+                appState.todos = incoming;
+                try {
+                    localStorage.setItem(APP_STORAGE_KEY, JSON.stringify(appState));
+                } catch (e) {}
+                try { renderTodoList(); } catch (e) {}
+            }
+        } finally {
+            syncApplyingRemote = false;
+        }
+    }
+
+    function syncSubscribe() {
+        if (!syncReady || !syncClient) return;
+        try {
+            syncClient
+                .channel('lola-realtime')
+                .on('postgres_changes',
+                    { event: '*', schema: 'public', table: 'leith_state' },
+                    (payload) => {
+                        if (payload && payload.new) syncApplyLeithRow(payload.new);
+                    })
+                .on('postgres_changes',
+                    { event: '*', schema: 'public', table: 'todo_state' },
+                    (payload) => {
+                        if (payload && payload.new) syncApplyTodoRow(payload.new);
+                    })
+                .subscribe((status) => {
+                    console.log('[sync] realtime status:', status);
+                });
+        } catch (e) {
+            console.warn('[sync] subscribe failed:', e);
+        }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+        const startupTasks = [
+            ['syncInit', syncInit],
+            ['loadAppState', loadAppState],
+            ['initCountdown', initCountdown],
+            ['initLoveMessages', initLoveMessages],
+            ['initTodoList', initTodoList],
+            ['filterGallery', () => filterGallery('lola', null)],
+            ['renderFutureTimeline', renderFutureTimeline],
+            ['createFloatingHearts', createFloatingHearts],
+            ['renderTicketsModule', renderTicketsModule],
+            ['initLeith2Module', initLeith2Module],
+            ['syncPullInitial', syncPullInitial],
+            ['syncSubscribe', syncSubscribe]
+        ];
+        startupTasks.forEach(([name, task]) => {
+            try { task(); }
+            catch (error) { console.error(`Startup error in ${name}:`, error); }
+        });
+    });
+
+    const futureStationsData = [
+        { title: "Now ❤️", emoji: "❤️", message: "دلوقتي إحنا هنا... وكل يوم بنعيشه سوا بيبقى ذكرى. ❤️" },
+        { title: "Army 🪖", emoji: "🪖", message: "حتى لو بعدنا شوية، قلبي مكانه ثابت معاكي. 🪖❤️" },
+        { title: "Work 💼", emoji: "💼", message: "بشتغل عشان بكرة يبقى أحسن ليكي وليا. 💼" },
+        { title: "Engagement 💍", emoji: "💍", message: "يوم ما هبقى واقف قصادك واقولك: خليكي معايا لبقية العمر. 💍" },
+        { title: "Apartment 🏠", emoji: "🏠", message: "بيت صغير، بس هيبقى فيه كل حاجة حلوة بينا. 🏠" },
+        { title: "Wedding 💒", emoji: "💒", message: "يوم ما هيبقى اسمك جمبي رسمي قدام الدنيا كلها. 💒" },
+        { title: "Our Life ❤️", emoji: "✨", message: "وبعدها... حياة كاملة، إحنا الاتنين بس. ❤️" }
+    ];
+
+    function renderFutureTimeline() {
+        const container = document.getElementById('futureTimelineContainer');
+        if (!container) return;
+
+        let html = '<div class="future-timeline-line"></div>';
+        futureStationsData.forEach((station, index) => {
+            html += `
+                <div class="future-station" onclick="openFutureModal(${index})">
+                    <div class="future-station-dot"></div>
+                    <div class="future-station-card">
+                        <div class="future-station-title">
+                            <span>${station.emoji}</span> ${escapeHtml(station.title)}
+                        </div>
+                        <div class="future-station-preview">Click to see memory & promise...</div>
+                    </div>
+                </div>
+            `;
+        });
+        container.innerHTML = html;
+    }
+
+    function openFutureModal(index) {
+        const station = futureStationsData[index];
+        if (!station) return;
+        document.getElementById('futureModalEmoji').textContent = station.emoji;
+        document.getElementById('futureModalTitle').textContent = station.title;
+        document.getElementById('futureModalMessage').textContent = station.message;
+        document.getElementById('futureModal').classList.add('future-active');
+    }
+
+    function closeFutureModal() {
+        const modal = document.getElementById('futureModal');
+        if (modal) modal.classList.remove('future-active');
+    }
+
+    (function() {
+        window.addEventListener('DOMContentLoaded', () => {
+            const flowersWrapper = document.getElementById('bouquetFlowersWrapper');
+            const flowerItems = document.querySelectorAll('.bouquet-flower');
+            const ringWrapper = null;
+            const textDisplay = document.getElementById('bouquetTextDisplay');
+            const giftBtn = document.getElementById('bouquetGiftBtn');
+            const sceneContainer = document.getElementById('bouquetSceneContainer');
+
+            if (!flowersWrapper || !giftBtn) return;
+
+            let bouquetSequenceStarted = false;
+
+            function startBouquetSequence() {
+                if (bouquetSequenceStarted) return;
+                bouquetSequenceStarted = true;
+
+                flowersWrapper.classList.add('bouquet-visible');
+
+                flowerItems.forEach((fl) => {
+                    const delay = parseInt(fl.getAttribute('data-delay') || '200', 10);
+                    setTimeout(() => {
+                        fl.classList.add('bouquet-bloomed');
+                    }, delay);
+                });
+
+                setTimeout(() => {
+                    if (ringWrapper) ringWrapper.classList.add('bouquet-ring-revealed');
+                }, 1200);
+
+                setTimeout(() => {
+                    if (textDisplay) textDisplay.classList.add('bouquet-text-active');
+                }, 1800);
+            }
+
+            const sectionEl = document.getElementById('bouquet-section');
+            if ('IntersectionObserver' in window && sectionEl) {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            startBouquetSequence();
+                            observer.disconnect();
+                        }
+                    });
+                }, { threshold: 0.3 });
+                observer.observe(sectionEl);
+            } else {
+                setTimeout(startBouquetSequence, 1000);
+            }
+
+            giftBtn.addEventListener('click', () => {
+                if (ringWrapper) {
+                    ringWrapper.style.transform = 'translate(-50%, -50%) scale(1.15)';
+                    setTimeout(() => {
+                        ringWrapper.style.transform = 'translate(-50%, -50%) scale(1)';
+                    }, 400);
+                }
+                if (textDisplay) {
+                    textDisplay.style.opacity = '0';
+                    setTimeout(() => {
+                        textDisplay.innerHTML = `<p class="bouquet-primary-text">كل وردة هنا ليكي، وكل حاجة حلوة نفسي أقدمهالك يومًا ما. ❤️</p>`;
+                        textDisplay.style.opacity = '1';
+                    }, 300);
+                }
+                giftBtn.textContent = "بحبك يا لولا 💖";
+                giftBtn.disabled = true;
+                giftBtn.style.opacity = '0.8';
+            });
+        });
+    })();
+
+    function initCountdown() {
+        const startDate = new Date('2026-04-08T00:00:00');
+        setInterval(() => {
+            const now = new Date();
+            const diff = now - startDate;
+            if (diff < 0) return;
+
+            const dEl = document.getElementById('daysCount');
+            const hEl = document.getElementById('hoursCount');
+            const mEl = document.getElementById('minsCount');
+            const sEl = document.getElementById('secsCount');
+
+            if (dEl) dEl.textContent = String(Math.floor(diff / (1000 * 60 * 60 * 24))).padStart(2, '0');
+            if (hEl) hEl.textContent = String(Math.floor((diff / (1000 * 60 * 60)) % 24)).padStart(2, '0');
+            if (mEl) mEl.textContent = String(Math.floor((diff / 1000 / 60) % 60)).padStart(2, '0');
+            if (sEl) sEl.textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
+        }, 1000);
+    }
+
+    const loveReasonsArray = [
+        "مفيش سبب، إنتِ تتحبي من غير حاجة ❤️",
+        "هفضل معاكي ❤️",
+        "بحبك بعيوبك وبكل حاجة فيكي ❤️",
+        "إنتِ أذكى وأشطر من إنتِ متخيلة 🧠❤️",
+        "إنتِ ناجحة وأنا مؤمن بيكي 🎓❤️",
+        "You make my world better every day 🌎❤️",
+        "I love the way you care about the people you love 🥹❤️",
+        "Your smile can change my entire day 😊❤️",
+        "You are stronger than you think 💪❤️",
+        "I will always be proud of you 🫶❤️"
+    ];
+    for (let i = loveReasonsArray.length + 1; i <= 100; i++) {
+        loveReasonsArray.push(`سبب رقم ${i}: وجودك يملأ قلبي سعادة وسلامًا كل يوم ❤️`);
+    }
+
+    function initLoveMessages() {
+        const display = document.getElementById('loveMsgDisplay');
+        if (!display) return;
+        const idx = appState.loveMsgIndex || 0;
+        display.textContent = `"${loveReasonsArray[idx]}"`;
+    }
+
+    function nextLoveMessage() {
+        const display = document.getElementById('loveMsgDisplay');
+        if (!display) return;
+        display.classList.add('fade-out');
+        setTimeout(() => {
+            appState.loveMsgIndex = ((appState.loveMsgIndex || 0) + 1) % loveReasonsArray.length;
+            saveAppState();
+            display.textContent = `"${loveReasonsArray[appState.loveMsgIndex]}"`;
+            display.classList.remove('fade-out');
+        }, 500);
+    }
+
+    function initTodoList() {
+        renderTodoList();
+        const todoInput = document.getElementById('todoInput');
+        if (todoInput) {
+            todoInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    addTodoItem();
+                }
+            });
+        }
+    }
+
+    function renderTodoList() {
+        const container = document.getElementById('todoListContainer');
+        if (!container) return;
+
+        if (!appState.todos || appState.todos.length === 0) {
+            container.innerHTML = `<p style="text-align: center; color: #9ca3af; font-size: 0.9rem; padding: 1rem;">No tasks yet. Add something sweet above! ❤️</p>`;
+            return;
+        }
+
+        container.innerHTML = '';
+        appState.todos.forEach((item) => {
+            container.innerHTML += `
+                <div class="todo-item ${item.completed ? 'completed' : ''}">
+                    <div style="display:flex;align-items:center;gap:.75rem;flex:1;cursor:pointer;" onclick="toggleTodoItem(${item.id})">
+                        <input type="checkbox" ${item.completed ? 'checked' : ''} onclick="event.stopPropagation(); toggleTodoItem(${item.id})">
+                        <span style="font-size: 0.95rem; color: #f3f4f6;">${escapeHtml(item.text)}</span>
+                    </div>
+                    <button class="todo-delete-btn" onclick="deleteTodoItem(${item.id})" aria-label="Delete task">×</button>
+                </div>
+            `;
+        });
+        updateLeithDailySummary();
+    }
+
+    function addTodoItem() {
+        const input = document.getElementById('todoInput');
+        if (!input) return;
+        const text = input.value.trim();
+        if (!text) return;
+
+        const newItem = { id: Date.now(), text: text, completed: false };
+        appState.todos.unshift(newItem);
+        input.value = '';
+        saveAppState();
+        renderTodoList();
+    }
+
+    function toggleTodoItem(id) {
+        const item = appState.todos.find(t => t.id === id);
+        if (item) {
+            item.completed = !item.completed;
+            saveAppState();
+            renderTodoList();
+        }
+    }
+
+    function deleteTodoItem(id) {
+        appState.todos = appState.todos.filter(t => t.id !== id);
+        saveAppState();
+        renderTodoList();
+    }
+
+    function escapeHtml(str) {
+        return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+    }
+
+    /* =================================================================
+       Real photos — paths match images/ folder already in the repo.
+       ================================================================= */
+    const foldersData = {
+        lola: [
+            { id: "lola-1", file: "images/lola/lola1.jpg", title: "Lola 1", description: "Beautiful moment ❤️" },
+            { id: "lola-2", file: "images/lola/lola2.jpg", title: "Lola 2", description: "Gorgeous smile ✨" },
+            { id: "lola-3", file: "images/lola/lola3.jpg", title: "Lola 3", description: "Precious memory 🌸" }
+        ],
+        jojo: [
+            { id: "jojo-1", file: "images/jojo/jojo1.jpg", title: "Jojo 1", description: "Working hard 💻" },
+            { id: "jojo-2", file: "images/jojo/jojo2.jpg", title: "Jojo 2", description: "Ready for the day 🌟" },
+            { id: "jojo-3", file: "images/jojo/jojo3.jpg", title: "Jojo 3", description: "Focused & determined 💪" },
+            { id: "jojo-4", file: "images/jojo/jojo4.jpg", title: "Jojo 4", description: "Always by your side ❤️" }
+        ],
+        together: [
+            { id: "tog-1", file: "images/together/together1.jpg", title: "Together 1", description: "Our special day 🌹" }
+        ]
+    };
+
+    let activeFolder = 'lola';
+    let activeLightboxIndex = 0;
+
+    function filterGallery(folderKey, eventObj) {
+        activeFolder = folderKey;
+        const grid = document.getElementById('photoGrid');
+        if (!grid) return;
+
+        document.querySelectorAll('.gallery-tabs .tab-btn').forEach(btn => btn.classList.remove('active'));
+        if (eventObj && eventObj.target && eventObj.target.classList) {
+            eventObj.target.classList.add('active');
+        }
+
+        const photos = foldersData[folderKey] || [];
+        grid.innerHTML = '';
+
+        photos.forEach((photo, idx) => {
+            grid.innerHTML += `
+                <div class="photo-card" onclick="openLightbox(${idx})">
+                    <div class="photo-img-wrapper">
+                        <img src="${photo.file}" alt="${photo.title}" loading="lazy" onerror="this.src='https://placehold.co/600x400/1e1b2e/ff6584?text=Photo';">
+                    </div>
+                    <div class="photo-info">
+                        <h3>${photo.title}</h3>
+                        <p>${photo.description}</p>
+                    </div>
+                </div>
+            `;
+        });
+    }
+
+    function openLightbox(index) {
+        activeLightboxIndex = index;
+        updateLightboxContent();
+        document.getElementById('lightboxModal').classList.add('active');
+    }
+
+    function closeLightbox() {
+        document.getElementById('lightboxModal').classList.remove('active');
+    }
+
+    function updateLightboxContent() {
+        const photos = foldersData[activeFolder] || [];
+        const photo = photos[activeLightboxIndex];
+        if (!photo) return;
+        document.getElementById('lightboxImg').src = photo.file;
+        document.getElementById('lightboxTitle').textContent = photo.title;
+        document.getElementById('lightboxDesc').textContent = photo.description;
+    }
+
+    function prevPhoto() {
+        const photos = foldersData[activeFolder] || [];
+        activeLightboxIndex = (activeLightboxIndex - 1 + photos.length) % photos.length;
+        updateLightboxContent();
+    }
+
+    function nextPhoto() {
+        const photos = foldersData[activeFolder] || [];
+        activeLightboxIndex = (activeLightboxIndex + 1) % photos.length;
+        updateLightboxContent();
+    }
+
+    function renderTicketsModule() {
+        const grid = document.getElementById('ticketsGridContainer');
+        if (!grid) return;
+
+        if (!appState.tickets || appState.tickets.length === 0) {
+            grid.innerHTML = `<p style="grid-column: span 2; text-align: center; color: #9ca3af; padding: 2rem;">No memory tickets added yet.</p>`;
+            return;
+        }
+
+        grid.innerHTML = '';
+        appState.tickets.forEach((ticket, idx) => {
+            grid.innerHTML += `
+                <div class="ticket-card" onclick="openTicketDetails(${idx})">
+                    <div class="ticket-header">
+                        <span class="ticket-type-badge">${escapeHtml(ticket.type || '❤️ Special')}</span>
+                        <div style="display: flex; gap: 0.4rem;" onclick="event.stopPropagation()">
+                            <button class="btn-sm-action" onclick="openEditTicketModal(${idx})">✏️</button>
+                            <button class="btn-sm-action" style="background:rgba(248,113,113,0.1);color:#f87171;" onclick="deleteTicketItem(${idx})">🗑️</button>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="ticket-title">${escapeHtml(ticket.title)}</h3>
+                        <div class="ticket-meta" style="margin-top: 0.5rem;">
+                            <span>📅 ${escapeHtml(ticket.date)}</span>
+                            <span>📍 ${escapeHtml(ticket.place)}</span>
+                        </div>
+                    </div>
+                    <p class="ticket-note">${escapeHtml(ticket.note)}</p>
+                </div>
+            `;
+        });
+    }
+
+    function openAddTicketModal() {
+        document.getElementById('ticketModalTitle').textContent = "Add Memory Ticket";
+        document.getElementById('editTicketIndex').value = "-1";
+        document.getElementById('inputTicketTitle').value = "";
+        document.getElementById('inputTicketType').value = "🎬 Cinema";
+        document.getElementById('inputTicketDate').value = "";
+        document.getElementById('inputTicketPlace').value = "";
+        document.getElementById('inputTicketNote').value = "";
+        document.getElementById('inputTicketDetails').value = "";
+        document.getElementById('ticketModal').classList.add('active');
+    }
+
+    function openEditTicketModal(index) {
+        const t = appState.tickets[index];
+        if (!t) return;
+        document.getElementById('ticketModalTitle').textContent = "Edit Memory Ticket";
+        document.getElementById('editTicketIndex').value = index;
+        document.getElementById('inputTicketTitle').value = t.title || "";
+        document.getElementById('inputTicketType').value = t.type || "";
+        document.getElementById('inputTicketDate').value = t.date || "";
+        document.getElementById('inputTicketPlace').value = t.place || "";
+        document.getElementById('inputTicketNote').value = t.note || "";
+        document.getElementById('inputTicketDetails').value = t.details || "";
+        document.getElementById('ticketModal').classList.add('active');
+    }
+
+    function saveTicketItem() {
+        const index = parseInt(document.getElementById('editTicketIndex').value, 10);
+        const title = document.getElementById('inputTicketTitle').value.trim();
+        const type = document.getElementById('inputTicketType').value.trim();
+        const date = document.getElementById('inputTicketDate').value.trim();
+        const place = document.getElementById('inputTicketPlace').value.trim();
+        const note = document.getElementById('inputTicketNote').value.trim();
+        const details = document.getElementById('inputTicketDetails').value.trim();
+
+        if (!title) return;
+
+        const obj = { title, type, date, place, note, details };
+        if (index === -1) {
+            appState.tickets.push(obj);
+        } else {
+            appState.tickets[index] = obj;
+        }
+
+        saveAppState();
+        renderTicketsModule();
+        closeModals();
+    }
+
+    function deleteTicketItem(index) {
+        appState.tickets.splice(index, 1);
+        saveAppState();
+        renderTicketsModule();
+    }
+
+    function openTicketDetails(index) {
+        const t = appState.tickets[index];
+        if (!t) return;
+        const content = document.getElementById('ticketDetailsContent');
+        content.innerHTML = `
+            <span class="ticket-type-badge" style="align-self: flex-start;">${escapeHtml(t.type)}</span>
+            <h3 class="font-serif" style="font-size: 2.0rem; color: #fff;">${escapeHtml(t.title)}</h3>
+            <div style="color: #9ca3af; font-size: 0.9rem; display: flex; gap: 1.5rem;">
+                <span>📅 ${escapeHtml(t.date)}</span>
+                <span>📍 ${escapeHtml(t.place)}</span>
+            </div>
+            <p style="color: #d1d5db; font-size: 1.0rem; margin-top: 0.5rem; background: rgba(255,255,255,0.03); padding: 1.0rem; border-radius: 1.0rem;">${escapeHtml(t.note)}</p>
+            ${t.details ? `<p style="color: #9ca3af; font-size: 0.9rem;">${escapeHtml(t.details)}</p>` : ''}
+            <button class="main-btn" style="width: 100%; justify-content: center; margin-top: 1.0rem;" onclick="closeModals()">Close</button>
+        `;
+        document.getElementById('ticketDetailsModal').classList.add('active');
+    }
+
+    function updateLeithStreak() {
+        if (!appState.leith) return;
+        const today = new Date().toISOString().slice(0, 10);
+        const last = appState.leith.lastInteractionDate || '';
+        if (last === today) return;
+
+        const yesterday = new Date();
+        yesterday.setDate(yesterday.getDate() - 1);
+        const yesterdayKey = yesterday.toISOString().slice(0, 10);
+
+        appState.leith.streak = last === yesterdayKey ? (Number(appState.leith.streak) || 0) + 1 : 1;
+        appState.leith.lastInteractionDate = today;
+        saveAppState();
+    }
+
+    function updateLeithDailySummary() {
+        const summaryBox = document.getElementById('leithSummaryBox');
+        if (!summaryBox) return;
+
+        const completedTasks = Array.isArray(appState.todos) ? appState.todos.filter(t => t.completed).length : 0;
+        const totalTasks = Array.isArray(appState.todos) ? appState.todos.length : 0;
+        summaryBox.innerHTML = `<div>🎯 Tasks: ${completedTasks} / ${totalTasks}</div><div>🔥 Streak: ${Number(appState.leith?.streak) || 0} day(s)</div>`;
+    }
+
+    const leithMoodDefinitions = {
+        angry: { name: "Angry", emoji: "😡", headEmoji: "🦁🔥", ringClass: "mood-angry", responses: ["متزعليش من جوجو ❤️", "جوجو بيحبك ❤️"] },
+        sad: { name: "Sad", emoji: "😔", headEmoji: "🦁💧", ringClass: "mood-sad", responses: ["متزعليش ❤️", "أنا معاكي ❤️"] },
+        love: { name: "In Love", emoji: "😍", headEmoji: "🦁💖", ringClass: "mood-love", responses: ["وأنا كمان بحبك ❤️", "إنتِ قلبي ❤️"] },
+        bored: { name: "Bored", emoji: "😑", headEmoji: "🦁🥱", ringClass: "mood-bored", responses: ["اطبخي يلا لجوجو 😂❤️", "كلمي جوجو 👀"] },
+        stressed: { name: "Stressed", emoji: "😰", headEmoji: "🦁💫", ringClass: "mood-stressed", responses: ["مالك مخنوقة ليه؟ ❤️", "خدي نفس كده... واحدة واحدة ❤️"] },
+        tired: { name: "Tired", emoji: "😴", headEmoji: "🦁💤", ringClass: "mood-tired", responses: ["كفاية سهر... نامي بدري 😴❤️"] },
+        happy: { name: "Happy", emoji: "😊", headEmoji: "🦁✨", ringClass: "mood-happy", responses: ["حلو إنك مبسوطة النهارده ❤️"] },
+        neutral: { name: "Neutral", emoji: "🤍", headEmoji: "🦁", ringClass: "mood-neutral", responses: ["أنا معاكي كالعادة 🦁❤️"] }
+    };
+
+    function initLeith2Module() {
+        const moodKey = appState.leith.currentMood || 'neutral';
+        applyLeithMoodUI(moodKey);
+        if (appState.leith.latestMessage) {
+            showLeithMessage(appState.leith.latestMessage, appState.leith.sender || 'jojo');
+        }
+        updateLeithDailySummary();
+        updateLeithStreak();
+    }
+
+    function toggleLeithBubble() {
+        const bubble = document.getElementById('leithSpeechBubble');
+        const dot = document.getElementById('leithUnreadDot');
+        if (bubble) {
+            bubble.classList.toggle('active');
+            if (bubble.classList.contains('active') && dot) dot.classList.remove('active');
+        }
+    }
+
+    function setLeithMood(moodKey) {
+        const def = leithMoodDefinitions[moodKey] || leithMoodDefinitions['neutral'];
+        appState.leith.currentMood = moodKey;
+        const randomResp = def.responses[Math.floor(Math.random() * def.responses.length)];
+        appState.leith.latestMessage = randomResp;
+        appState.leith.sender = 'jojo';
+        saveAppState();
+        applyLeithMoodUI(moodKey);
+        showLeithMessage(randomResp, 'jojo');
+    }
+
+    function applyLeithMoodUI(moodKey) {
+        const def = leithMoodDefinitions[moodKey] || leithMoodDefinitions['neutral'];
+        const head = document.getElementById('leithChatHead');
+        if (head) head.className = `leith-chat-head ${def.ringClass}`;
+        const headEmoji = document.getElementById('leithHeadEmoji');
+        if (headEmoji) headEmoji.textContent = def.emoji;
+        const title = document.getElementById('leithMoodIndicatorTitle');
+        if (title) title.textContent = `🦁 Leith (${def.name})`;
+    }
+
+    function setLeithSender(sender) {
+        appState.leith.sender = sender;
+        saveAppState();
+        const btnJojo = document.getElementById('senderBtnJojo');
+        const btnLola = document.getElementById('senderBtnLola');
+        if (btnJojo && btnLola) {
+            if (sender === 'jojo') {
+                btnJojo.classList.add('active');
+                btnLola.classList.remove('active');
+            } else {
+                btnLola.classList.add('active');
+                btnJojo.classList.remove('active');
+            }
+        }
+        const senderDisplay = document.getElementById('leithSenderDisplay');
+        if (senderDisplay) senderDisplay.textContent = sender === 'jojo' ? '❤️ جوجو' : '🤍 لولا';
+    }
+
+    function showLeithMessage(msg, sender = 'jojo') {
+        const textEl = document.getElementById('leithMessageText');
+        const dot = document.getElementById('leithUnreadDot');
+        if (textEl) textEl.textContent = msg;
+        if (dot) dot.classList.add('active');
+        // Displaying an incoming message should not write back to the database.
+        const shown = document.getElementById('leithSenderDisplay');
+        if(shown) shown.textContent=sender==='lola'?'🤍 لولا':'❤️ جوجو';
+    }
+
+    function triggerLeithSurprise() {
+        const surprises = ["وحشتيني ❤️", "جوجو بيحبك 😂❤️", "أجمل صدفة في عمري ❤️"];
+        const pick = surprises[Math.floor(Math.random() * surprises.length)];
+        appState.leith.latestMessage = pick;
+        saveAppState();
+        showLeithMessage(pick, 'jojo');
+    }
+
+    function handleLeithKeypress(e) {
+        if (e.key === 'Enter') sendLeithMessage();
+    }
+
+    function sendLeithMessage() {
+        const input = document.getElementById('leithUserInput');
+        if (!input) return;
+        const txt = input.value.trim();
+        if (!txt) return;
+        const currentSender = appState.leith.sender || 'jojo';
+        appState.leith.latestMessage = txt;
+        saveAppState();
+        input.value = '';
+        showLeithMessage(txt, currentSender);
+    }
+
+    function closeModals() {
+        document.querySelectorAll('.modal').forEach(m => {
+            if (m.id !== 'surpriseModal') m.classList.remove('active');
+        });
+    }
+
+    function openSurprise() { document.getElementById('surpriseModal').classList.add('active'); }
+    function closeSurprise() { document.getElementById('surpriseModal').classList.remove('active'); }
+
+    function createFloatingHearts() {
+        const container = document.getElementById('heartsContainer');
+        if (!container) return;
+        setInterval(() => {
+            const heart = document.createElement('div');
+            heart.classList.add('floating-heart');
+            heart.innerText = '♥';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = (Math.random() * 1 + 1) + 'rem';
+            const duration = Math.random() * 5 + 5;
+            heart.style.animationDuration = duration + 's';
+            container.appendChild(heart);
+            setTimeout(() => heart.remove(), duration * 1000);
+        }, 1000);
+    }
+
+
+
+/* ===== LOLA ADD-ON: switch theme, heart matrix, birthday countdown ===== */
+const LOLA_THEME_KEY = 'lola_look_theme_v1';
+const LOLA_BIRTHDAY_KEY = 'lola_birthday_month_day_v1';
+let lolaBirthdayTimer = null;
+function lolaApplyTheme(choice) {
+    const silver = choice !== 'original';
+    document.body.classList.toggle('lola-silver-theme', silver);
+    const btn = document.getElementById('lolaThemeToggle');
+    if (btn) {
+        btn.textContent = silver ? '🎨 Blue × Pink × Silver' : '🎨 Original Look';
+        btn.setAttribute('aria-pressed', String(silver));
+        btn.title = silver ? 'اضغط للرجوع للألوان الأصلية' : 'اضغط للبينك والسيلفر';
+    }
+}
+function lolaToggleTheme() {
+    const next = document.body.classList.contains('lola-silver-theme') ? 'original' : 'silver';
+    try { localStorage.setItem(LOLA_THEME_KEY, next); } catch (e) {}
+    lolaApplyTheme(next);
+}
+function lolaStartHeartMatrix() {
+    const canvas = document.getElementById('lolaHeartMatrix');
+    if (!canvas || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    let w, h, drops = [], timer=0;
+    const unit = 37;
+    function resize() {
+        const ratio = Math.min(window.devicePixelRatio||1, 2);
+        w = window.innerWidth; h = window.innerHeight;
+        canvas.width = Math.ceil(w * ratio); canvas.height = Math.ceil(h * ratio);
+        ctx.setTransform(ratio,0,0,ratio,0,0);
+        drops = Array.from({length:Math.ceil(w / unit)},()=> Math.random() * -(h/unit));
+        ctx.clearRect(0,0,w,h);
+    }
+    resize(); window.addEventListener('resize', resize, {passive:true});
+    let frame=0;
+    function step(time) {
+        requestAnimationFrame(step);
+        if (document.hidden || time-timer<42) return;
+        timer=time;
+        ctx.fillStyle='rgba(10,11,18,.12)';ctx.fillRect(0,0,w,h);
+        ctx.textAlign='center';ctx.font='18px sans-serif';
+        for (let i=0;i<drops.length;i++) {
+            const x=i*unit+unit/2, y=drops[i]*unit;
+            ctx.fillStyle = (i%3===0)?'rgba(229,235,245,.62)':(i%3===1)?'rgba(105,165,255,.72)':'rgba(248,122,171,.68)';
+            ctx.fillText((i+frame)%3===0?'♥':((i+frame)%3===1?'♡':'❤'), x, y);
+            if (y > h + 60 && Math.random()>.975) drops[i]= -Math.random()*12;
+            else drops[i] += .16 + (i%3)*.038;
+        }
+        frame++;
+    }
+    requestAnimationFrame(step);
+}
+function lolaCairoDateParts(date) {
+    const parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Cairo',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(date);
+    return Object.fromEntries(parts.filter(p=>p.type!=='literal').map(p=>[p.type, Number(p.value)]));
+}
+/* Convert a Cairo wall-clock midnight to a UTC instant, respecting Egypt's DST. */
+function lolaCairoMidnight(year,month,day) {
+    const wall=Date.UTC(year,month-1,day,0,0,0);
+    let guess=wall-(2*60*60*1000);
+    for(let i=0;i<4;i++) {
+        const actual=lolaCairoDateParts(new Date(guess));
+        const seen=Date.UTC(actual.year,actual.month-1,actual.day,actual.hour,actual.minute,actual.second);
+        const delta=seen-wall;
+        guess-=delta;
+        if(delta===0)break;
+    }
+    return guess;
+}
+function lolaReadBirthday() {
+    try { const saved=JSON.parse(localStorage.getItem(LOLA_BIRTHDAY_KEY)||'null');
+        if(saved && Number.isInteger(saved.month) && Number.isInteger(saved.day) && saved.month>=1 && saved.month<=12 && saved.day>=1 && saved.day<=31) return saved;
+    } catch(e) {}
+    return null;
+}
+function lolaSaveBirthday() {
+    const el=document.getElementById('lolaBirthdayDate'), status=document.getElementById('lolaBirthdayStatus');
+    if(!el || !el.value) { if(status)status.textContent='اختار تاريخ عيد الميلاد الأول ❤️';return; }
+    const [yr,m,d]=el.value.split('-').map(Number);
+    if(!yr || !m || !d || new Date(Date.UTC(yr,m-1,d)).getUTCMonth()!==m-1 || new Date(Date.UTC(yr,m-1,d)).getUTCDate()!==d) {
+        if(status)status.textContent='التاريخ مش صحيح، جرّب تاني';return;
+    }
+    try {localStorage.setItem(LOLA_BIRTHDAY_KEY,JSON.stringify({month:m,day:d}));}catch(e) {}
+    if(status)status.textContent='اتحفظ التاريخ على الجهاز ده ❤️';
+    lolaUpdateBirthday();
+}
+function lolaUpdateBirthday() {
+    const date=lolaReadBirthday();
+    const subtitle=document.getElementById('lolaBirthdaySubtitle');
+    const status=document.getElementById('lolaBirthdayStatus');
+    if(!date) {
+       ['lolaBdayDays','lolaBdayHours','lolaBdayMins','lolaBdaySecs'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent='--';});
+       if(status)status.textContent='اختار تاريخ عيد الميلاد من فوق ❤️';
+       return;
+    }
+    const parts=lolaCairoDateParts(new Date());
+    const today=parts.month===date.month && parts.day===date.day;
+    let targetYear=parts.year;
+    if(!today && (parts.month>date.month || (parts.month===date.month && parts.day>date.day)))targetYear++;
+    let target=0;
+    for(let i=0;i<8;i++,targetYear++) {
+        if(new Date(Date.UTC(targetYear,date.month-1,date.day)).getUTCMonth()!==date.month-1)continue;
+        const instant=lolaCairoMidnight(targetYear,date.month,date.day);
+        if(today || instant>Date.now()) {target=instant;break;}
+    }
+    const ms=today?0:Math.max(0,target-Date.now());
+    const days=Math.floor(ms/86400000),hours=Math.floor(ms%86400000/3600000),mins=Math.floor(ms%3600000/60000),secs=Math.floor(ms%60000/1000);
+    [['lolaBdayDays',days],['lolaBdayHours',hours],['lolaBdayMins',mins],['lolaBdaySecs',secs]].forEach(([id,n])=>{
+        const el=document.getElementById(id);if(el)el.textContent=String(n).padStart(2,'0');
+    });
+    if(subtitle)subtitle.textContent=today?'🎉 Happy Birthday, Lola! أجمل يوم في السنة ❤️':'A little closer to your special day… 🎂';
+    if(status) status.textContent=today?'كل سنة وإنتِ حبيبتي يا لولا! ❤️':'📅 '+String(date.day).padStart(2,'0')+'/'+String(date.month).padStart(2,'0')+' — توقيت القاهرة 🇪🇬';
+}
+function lolaInitAddons() {
+    let theme='silver';try{theme=localStorage.getItem(LOLA_THEME_KEY)||'silver';}catch(e){}
+    lolaApplyTheme(theme);
+    lolaUpdateBirthday();
+    if(!lolaBirthdayTimer)lolaBirthdayTimer=setInterval(lolaUpdateBirthday,1000);
+    lolaStartHeartMatrix();
+}
+window.addEventListener('DOMContentLoaded',lolaInitAddons);
+
+
+/* LOLA: one section at a time (no site-wide scrolling). Does not modify any stored app data. */
+(function(){
+    const pages=['home','loveMessagesPage','todoPage','memories','futureSection','bouquet-section','ringPage','ticketsSection','surprisePage','moviePage','moodPage','eventsPage','leithPage'];
+    function pageFromHash(){const id=decodeURIComponent(window.location.hash.slice(1));return pages.includes(id)?id:'home';}
+    function showPage(id){
+        if(!pages.includes(id))id='home';
+        document.body.classList.add('lola-page-mode');
+        pages.forEach(pageId=>{
+            const section=document.getElementById(pageId);
+            if(section) {
+                const active=pageId===id;
+                section.classList.toggle('lola-current-page',active);
+                section.setAttribute('aria-hidden',String(!active));
+            }
+        });
+        document.querySelectorAll('[data-lola-page]').forEach(a=>{
+            const on=a.getAttribute('data-lola-page')===id;
+            a.classList.toggle('lola-current',on);
+            if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+        });
+        window.scrollTo({top:0,behavior:'instant'});
+    }
+    window.lolaNavigate=function(id){
+        if(!pages.includes(id))id='home';
+        if(window.location.hash==='#'+id)showPage(id);else window.location.hash=id;
+    };
+    document.addEventListener('DOMContentLoaded',()=>{
+        document.querySelectorAll('[data-lola-page]').forEach(a=>a.addEventListener('click',(event)=>{event.preventDefault();window.lolaNavigate(a.getAttribute('data-lola-page'));}));
+        window.addEventListener('hashchange',()=>showPage(pageFromHash()));
+        showPage(pageFromHash());
+    });
+})();
+
+
+/* ===== LOLA V5 single shared site ===== */
+const LOLA_V5_STORAGE='lola_v5_shared_extras_2026';
+let lolaV5State={movies:[],events:[],moods:{y:{mood:'love',note:''},l:{mood:'love',note:''}},hearts:0,armyDate:'2028-03-31',sounds:false,night:false};
+let lolaV5MovieFilter='all',lolaV5Channel;
+const lolaV5Moods=[['happy','😊 مبسوط'],['sad','😔 زعلان'],['angry','😡 متعصب'],['miss','🥺 مشتاق'],['tired','😴 تعبان'],['bored','😑 زهقان'],['love','😍 بحبك'],['neutral','🤍 عادي']];
+const lolaV5Emoji={happy:'😊',sad:'😔',angry:'😡',miss:'🥺',tired:'😴',bored:'😑',love:'😍',neutral:'🤍'};
+function lolaV5Read(){try{const o=JSON.parse(localStorage.getItem(LOLA_V5_STORAGE)||'null');if(o&&typeof o==='object'){lolaV5State={...lolaV5State,...o,moods:{...lolaV5State.moods,...o.moods}}}}catch(e){}}
+function lolaV5Store(){try{localStorage.setItem(LOLA_V5_STORAGE,JSON.stringify(lolaV5State));lolaV5Channel?.postMessage({type:'refresh'});}catch(e){console.warn('[V5] saved locally only',e)}lolaV5Render();}
+function lolaV5Escape(t){return String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function lolaV5Toast(message){const el=document.getElementById('lolaV5Toast');if(!el)return;el.textContent=message;el.classList.add('visible');clearTimeout(el._close);el._close=setTimeout(()=>el.classList.remove('visible'),2800);}
+function lolaV5OpenSide(){document.getElementById('lolaV5Side').classList.add('open')}
+function lolaV5CloseSide(){document.getElementById('lolaV5Side').classList.remove('open')}
+function lolaV5Go(page){lolaV5CloseSide();window.lolaNavigate?.(page)}
+function lolaV5SetMovieFilter(x){lolaV5MovieFilter=x;lolaV5RenderMovies();}
+function lolaV5AddMovie(e){e.preventDefault();const inp=document.getElementById('lolaV5MovieInput'),title=inp.value.trim();if(!title)return;
+ if(lolaV5State.movies.some(x=>x.title.toLocaleLowerCase()===title.toLocaleLowerCase()))return lolaV5Toast('الفيلم ده موجود بالفعل 🍿');
+ lolaV5State.movies.push({id:crypto.randomUUID?.()||Date.now()+'',title,done:false});inp.value='';lolaV5Store();lolaV5Toast('اتضاف لقائمة الأفلام 🎬');}
+function lolaV5MarkMovie(id){const x=lolaV5State.movies.find(x=>x.id===id);if(x){x.done=!x.done;lolaV5Store()}}
+function lolaV5DeleteMovie(id){if(!confirm('تحذف الفيلم من القائمة؟'))return;lolaV5State.movies=lolaV5State.movies.filter(x=>x.id!==id);lolaV5Store()}
+function lolaV5RenderMovies(){const wrap=document.getElementById('lolaV5Movies');if(!wrap)return;const filtered=lolaV5State.movies.filter(x=>lolaV5MovieFilter==='all'||(lolaV5MovieFilter==='done'?x.done:!x.done));wrap.replaceChildren();
+ if(!filtered.length){wrap.textContent='القائمة فاضية حاليًا 🍿';}
+ filtered.forEach(x=>{const el=document.createElement('div');el.className='lola-v5-item';const box=document.createElement('input');box.type='checkbox';box.checked=!!x.done;box.setAttribute('aria-label','اتفرجنا على '+x.title);box.onchange=()=>lolaV5MarkMovie(x.id);const main=document.createElement('main');main.className=x.done?'lola-v5-movie-done':'';main.textContent=x.title;const del=document.createElement('button');del.className='lola-v5-plain-btn';del.textContent='حذف';del.onclick=()=>lolaV5DeleteMovie(x.id);el.append(box,main,del);wrap.append(el)});
+ document.getElementById('lolaV5MovieStats').textContent=lolaV5State.movies.filter(x=>x.done).length+' / '+lolaV5State.movies.length+' اتفرجنا';}
+function lolaV5SaveMood(who){const key=who==='y'?'Y':'L';const select=document.getElementById('lolaV5Mood'+key);const note=document.getElementById('lolaV5Note'+key);lolaV5State.moods[who]={mood:select.value,note:note.value.slice(0,220)};lolaV5Store();lolaV5Toast('اتحفظت الحالة ❤️')}
+function lolaV5RenderMoods(){for(const who of ['y','l']){const key=who==='y'?'Y':'L',obj=lolaV5State.moods[who]||{mood:'neutral',note:''};const sel=document.getElementById('lolaV5Mood'+key);if(!sel)continue;if(!sel.options.length)lolaV5Moods.forEach(([v,label])=>sel.add(new Option(label,v)));if(document.activeElement!==sel)sel.value=obj.mood||'neutral';const emoji=document.getElementById('lolaV5Mood'+key+'Emoji');emoji.textContent=lolaV5Emoji[obj.mood]||'🤍';const input=document.getElementById('lolaV5Note'+key);if(document.activeElement!==input)input.value=obj.note||'';}}
+function lolaV5DateValid(v){if(!/^\d{4}-\d{2}-\d{2}$/.test(v))return false;const x=new Date(v+'T12:00:00Z');return !Number.isNaN(x.valueOf()) && x.toISOString().slice(0,10)===v;}
+function lolaV5DatePretty(d){try{return new Intl.DateTimeFormat('ar-EG',{day:'numeric',month:'long',year:'numeric',timeZone:'Africa/Cairo'}).format(new Date(d+'T12:00:00Z'))}catch(e){return d}}
+function lolaV5SaveArmy(){const d=document.getElementById('lolaV5ArmyDate').value;if(!lolaV5DateValid(d))return lolaV5Toast('اختار تاريخ صحيح');lolaV5State.armyDate=d;lolaV5Store();lolaV5Toast('اتحفظ تاريخ الجيش 🪖')}
+function lolaV5ArmyLeft(){const d=lolaV5State.armyDate||'2028-03-31';const left=Math.max(0,Math.ceil((new Date(d+'T00:00:00+02:00').getTime()-Date.now())/86400000));return left;}
+function lolaV5RenderArmy(){const d=lolaV5State.armyDate||'2028-03-31',n=lolaV5ArmyLeft();for(const id of ['lolaV5ArmyTimer','lolaV5ArmyDetailed']){const e=document.getElementById(id);if(e)e.textContent=n?'فاضل '+n+' يوم 🪖':'🎉 خلصت الفترة ❤️'}const inp=document.getElementById('lolaV5ArmyDate');if(inp&&document.activeElement!==inp)inp.value=d;const l=document.getElementById('lolaV5ArmyDateLabel');if(l)l.textContent='الموعد: '+lolaV5DatePretty(d)}
+function lolaV5Heart(){lolaV5State.hearts=(Number(lolaV5State.hearts)||0)+1;lolaV5Store();lolaV5Toast('القلب وصل 💞');lolaV5Beep();}
+function lolaV5AddEvent(e){e.preventDefault();const title=document.getElementById('lolaV5EventTitle').value.trim(),date=document.getElementById('lolaV5EventDate').value;if(!title||!lolaV5DateValid(date))return;lolaV5State.events.push({id:crypto.randomUUID?.()||Date.now()+'',title,date});document.getElementById('lolaV5EventForm').reset();lolaV5Store();lolaV5Toast('اتضافت المناسبة 🗓️')}
+function lolaV5RemoveEvent(id){lolaV5State.events=lolaV5State.events.filter(x=>x.id!==id);lolaV5Store()}
+function lolaV5DaysUntil(d){return Math.ceil((new Date(d+'T12:00:00Z').getTime()-Date.now())/86400000)}
+function lolaV5RenderEvents(){const el=document.getElementById('lolaV5EventItems');if(!el)return;el.replaceChildren();const items=[...lolaV5State.events].sort((a,b)=>a.date.localeCompare(b.date));if(!items.length)el.textContent='لسه مفيش مناسبات مضافة ❤️';items.forEach(x=>{const row=document.createElement('div');row.className='lola-v5-item';const main=document.createElement('main');const st=document.createElement('strong');st.textContent=x.title;const small=document.createElement('small');const days=lolaV5DaysUntil(x.date);small.textContent=lolaV5DatePretty(x.date)+' · '+(days>=0?'فاضل '+days+' يوم':'فات من '+Math.abs(days)+' يوم');main.append(st,small);const del=document.createElement('button');del.className='lola-v5-plain-btn';del.textContent='حذف';del.onclick=()=>lolaV5RemoveEvent(x.id);row.append(main,del);el.append(row)})}
+function lolaV5Suggestion(type){const options={date:['خروجة بسيطة: قهوة ومشية هادية مع بعض ☕❤️','نختار مكان جديد وناخد أول صورة فيه 📷','Picnic صغير مع ساندوتشات وموسيقى 🎶'],movie:['اختاروا فيلم من قائمة Movie Night واعمِلوا فشار 🍿','ليلة أفلام كلاسيكية مع مشروب سخن 🎬','فيلم كوميدي وضحك من القلب 🤣'],love:['كل يوم باختارك من جديد ❤️','وجودك بيخلّي حتى أصعب يوم أسهل 💗','بحبك قد كل حاجة حلوة لسه جاية 💙🩷']};const a=options[type]||options.date;document.getElementById('lolaV5SuggestionBox').textContent=a[Math.floor(Math.random()*a.length)];lolaV5Beep()}
+function lolaV5RenderFeed(){const e=document.getElementById('lolaV5AssistantFeed');if(!e)return;e.replaceChildren();const tasks=(typeof appState!=='undefined'&&Array.isArray(appState.todos)?appState.todos:[]).filter(x=>!x.completed).slice(0,4);const events=lolaV5State.events.filter(x=>lolaV5DaysUntil(x.date)>=0).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,4);const lines=[`🪖 الجيش: فاضل ${lolaV5ArmyLeft()} يوم على التاريخ المختار`,`💌 القلوب: ${Number(lolaV5State.hearts)||0} قلب`,`🎬 أفلام لسه هنتفرج عليها: ${lolaV5State.movies.filter(x=>!x.done).length}`,...tasks.map(x=>'✅ مهمة: '+x.text),...events.map(x=>'🎉 '+x.title+' — '+lolaV5DatePretty(x.date))];lines.forEach(t=>{const row=document.createElement('div');row.className='lola-v5-item';row.textContent=t;e.append(row)})}
+function lolaV5Render(){lolaV5RenderMovies();lolaV5RenderMoods();lolaV5RenderArmy();lolaV5RenderEvents();lolaV5RenderFeed();const h=document.getElementById('lolaV5HeartsCount');if(h)h.textContent='القلوب اللي بعتها: '+(Number(lolaV5State.hearts)||0)}
+function lolaV5ToggleNight(){lolaV5State.night=!lolaV5State.night;document.body.classList.toggle('lola-night-soft',lolaV5State.night);lolaV5Store()}
+function lolaV5ToggleSounds(){lolaV5State.sounds=!lolaV5State.sounds;document.getElementById('lolaV5SoundToggle').textContent=lolaV5State.sounds?'🔊 إيقاف صوت القلوب':'🔈 تفعيل صوت القلوب';lolaV5Store();lolaV5Beep()}
+function lolaV5Beep(){if(!lolaV5State.sounds)return;try{const C=window.AudioContext||window.webkitAudioContext;const ctx=new C();const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.setValueAtTime(550,ctx.currentTime);o.frequency.exponentialRampToValueAtTime(880,ctx.currentTime+.13);g.gain.setValueAtTime(.025,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.2);o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+.2);o.onended=()=>ctx.close()}catch(e){}}
+window.addEventListener('DOMContentLoaded',()=>{
+ lolaV5Read();
+ document.getElementById('lolaV5MovieForm').addEventListener('submit',lolaV5AddMovie);
+ document.getElementById('lolaV5EventForm').addEventListener('submit',lolaV5AddEvent);
+ document.body.classList.toggle('lola-night-soft',!!lolaV5State.night);
+ document.getElementById('lolaV5SoundToggle').textContent=lolaV5State.sounds?'🔊 إيقاف صوت القلوب':'🔈 تفعيل صوت القلوب';
+ lolaV5Render();setInterval(()=>{lolaV5RenderArmy();lolaV5RenderFeed();},60000);
+ window.addEventListener('storage',e=>{if(e.key===LOLA_V5_STORAGE){lolaV5Read();lolaV5Render()}});
+ if('BroadcastChannel'in window){lolaV5Channel=new BroadcastChannel('lola-v5-extras');lolaV5Channel.onmessage=()=>{lolaV5Read();lolaV5Render()}}
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')lolaV5CloseSide()});
+});
+
+</script>
+</body>
+</html>
