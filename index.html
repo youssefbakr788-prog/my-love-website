@@ -1486,7 +1486,9 @@ body.v9-motion-off #v9Sky,body.v9-motion-off #v9Portal{display:none!important}bo
 @media(prefers-reduced-motion:reduce){#v9Sky,#v9Portal{display:none}.v9-holo-heart,#v9HugVisual{animation:none}}
 
 </style>
-</head>
+<style>
+#leithSpeechBubble{background:#17233e!important;max-height:75vh;overflow:auto;color:#fff;width:min(340px,calc(100vw - 32px))!important;box-sizing:border-box}#leithHeadEmoji{color:white}#leithChatHead{cursor:pointer}#v10Actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}#v10Actions button,#v10Identity{background:#263858;color:white;border:1px solid #8ba8d0;border-radius:12px;padding:10px;cursor:pointer}#v10Actions button:hover{background:#563653}#v10Feedback{min-height:2em;color:#ffd1eb;font-size:13px}#v10Visual{font-size:38px;text-align:center;min-height:50px}#v10Visual.play{animation:v10pop .65s ease both}@keyframes v10pop{0%{transform:scale(.5)}60%{transform:scale(1.2)}100%{transform:scale(1)}}@media(prefers-reduced-motion:reduce){#v10Visual.play{animation:none}}
+</style></head>
 <body class="lola-page-mode">
 
 
@@ -1899,8 +1901,8 @@ body.v9-motion-off #v9Sky,body.v9-motion-off #v9Portal{display:none!important}bo
             <button class="leith-bubble-close" onclick="toggleLeithBubble()">×</button>
         </div>
         <div>
-            <div class="leith-bubble-text" id="leithMessageText">أهلاً يا لولا 🦁❤️ إزيك النهارده؟</div>
-            <div id="leithSenderDisplay" style="font-size: 0.75rem; color: #ffb3c1; font-weight: 600; margin-top: 0.2rem;">❤️ جوجو</div>
+            <div hidden class="leith-bubble-text" id="leithMessageText">أهلاً يا لولا 🦁❤️ إزيك النهارده؟</div>
+            <div hidden id="leithSenderDisplay" style="font-size: 0.75rem; color: #ffb3c1; font-weight: 600; margin-top: 0.2rem;">❤️ جوجو</div>
             <div id="leithStreakDisplay" style="font-size: 0.75rem; color: #ffb3c1; font-weight: 600; margin-top: 0.2rem;"></div>
         </div>
         
@@ -1913,19 +1915,16 @@ body.v9-motion-off #v9Sky,body.v9-motion-off #v9Portal{display:none!important}bo
             <button class="leith-action-btn" onclick="setLeithMood('sad')">😔 Sad</button>
             <button class="leith-action-btn" onclick="setLeithMood('tired')">😴 Tired</button>
             <button class="leith-action-btn" onclick="setLeithMood('bored')">😑 Bored</button>
-            <button class="leith-action-btn" onclick="triggerLeithSurprise()">🎁 Surprise</button>
+            
         </div>
 
 
 
-        <div class="leith-input-row">
-            <input type="text" id="leithUserInput" class="leith-user-input" placeholder="اكتبي رسالة..." onkeypress="handleLeithKeypress(event)">
-            <button class="leith-send-btn" onclick="sendLeithMessage()">إرسال</button>
-        </div>
+        <div id="v10Actions" dir="rtl"><button onclick="v10Send('touch')">💞 Touch Together</button><button onclick="v10Send('morning')">☀️ صباح الخير</button><button onclick="v10Send('night')">🌙 تصبح على خير</button><button onclick="v10Send('kiss')">💋 Kiss</button></div><label for="v10Identity">أنا:</label><select id="v10Identity"><option value="">اختار اسمك</option><option value="y">يوسف 💙</option><option value="l">لولا 🩷</option></select><div id="v10Visual" aria-hidden="true">🤍</div><div id="v10Feedback" role="status" aria-live="polite"></div>
     </div>
 
     <div class="leith-chat-head" id="leithChatHead" onclick="toggleLeithBubble()" title="Leith Assistant">
-        <span id="leithHeadEmoji">🦁</span>
+        <span id="leithHeadEmoji">🤍</span>
         <span class="leith-unread-dot active" id="leithUnreadDot"></span>
     </div>
 </div>
@@ -2708,7 +2707,7 @@ body.v9-motion-off #v9Sky,body.v9-motion-off #v9Portal{display:none!important}bo
         const head = document.getElementById('leithChatHead');
         if (head) head.className = `leith-chat-head ${def.ringClass}`;
         const headEmoji = document.getElementById('leithHeadEmoji');
-        if (headEmoji) headEmoji.textContent = def.emoji;
+        if (headEmoji) headEmoji.textContent = "🤍";
         const title = document.getElementById('leithMoodIndicatorTitle');
         if (title) title.textContent = `🦁 Leith (${def.name})`;
     }
@@ -3076,5 +3075,13 @@ function v9BridgeExisting(){if(typeof lolaV5Heart==='function'){const old=lolaV5
 window.addEventListener('DOMContentLoaded',()=>{v9Init();v9BridgeExisting()});
 
 </script>
-</body>
+<script>
+const v10Labels={touch:'💞 Touch Together',morning:'☀️ صباح الخير',night:'🌙 تصبح على خير',kiss:'💋 بوسة'};
+let v10TouchTimer;
+function v10Show(text,emoji){document.getElementById('v10Feedback').textContent=text;const e=document.getElementById('v10Visual');e.textContent=emoji;e.classList.remove('play');void e.offsetWidth;if(v9Model.motion)e.classList.add('play');}
+function v10Match(e){const t=Date.parse(e.at);return v9Model.events.some(x=>x.id!==e.id&&x.kind==='general'&&x.payload?.interaction==='touch'&&['y','l'].includes(x.from)&&x.from!==e.from&&Math.abs(Date.parse(x.at)-t)<=20000);}
+function v10Send(type){const who=document.getElementById('v10Identity').value;if(!['y','l'].includes(who)){v10Show('اختار اسمك الأول','🤍');return;}v9Model.identity=who;v9Save();v9Emit('general',{interaction:type,text:v10Labels[type]});if(type==='touch'){clearTimeout(v10TouchTimer);const last=v9Model.events[v9Model.events.length-1];if(last&&v10Match(last)){v10Show('القلبين اتقابلوا 💞','💙🩷');return;}v10Show('مستني الطرف التاني يلمس القلب خلال 20 ثانية','🤍');v10TouchTimer=setTimeout(()=>v10Show('انتهت المهلة، جربوا تاني','🤍'),20000);}else v10Show(v9Connected?'اتسجل التفاعل، جاري الإرسال':'اتحفظ محليًا — المزامنة غير متصلة',v10Labels[type].split(' ')[0]);}
+const v10OldProcess=v9ProcessEvent;v9ProcessEvent=function(e,local=false){const seen=v9Model.events.some(x=>x.id===e?.id);v10OldProcess(e,local);const type=e?.payload?.interaction;if(seen||!v10Labels[type]||local||!v9Model.identity||e.from===v9Model.identity||!['y','l'].includes(e.from))return;if(Date.now()-Date.parse(e.at)>60000)return;document.getElementById('leithUnreadDot')?.classList.add('active');if(type==='touch'&&v10Match(e)){clearTimeout(v10TouchTimer);v10Show('القلبين اتقابلوا 💞','💙🩷');}else v10Show('وصلك '+v10Labels[type],v10Labels[type].split(' ')[0]);lolaV5Toast('🤍 وصلك '+v10Labels[type]);};
+window.addEventListener('DOMContentLoaded',()=>{document.getElementById('v10Identity').value=v9Model.identity||'';document.getElementById('v10Identity').addEventListener('change',e=>{v9Model.identity=e.target.value;v9Save();v9Sync()});});
+</script></body>
 </html>
