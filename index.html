@@ -1552,16 +1552,54 @@ body.v12-locked{overflow:hidden!important}
 @media(max-width:550px){#v12LoveHub{margin:12px 8px;padding:17px 10px}.v12Stats{gap:6px}.v12Stat{padding:8px 3px}.v12Stat small{font-size:10px}#v12RoseOverlay{top:5px;width:95%;height:345px}.v12Log{font-size:11px}#bouquet-section .bouquet-scene{height:440px!important}}
 @media(prefers-reduced-motion:reduce){#v12Heartbeat,#v12GateCard .v12GateHeart,#v12RoseOverlay .rose-stars,.v12Petal,#v10Visual[class*=v12-]{animation:none!important}#v12RoseOverlay .rose-head{transition:none!important}}
 
+</style><style id="v13Style">
+/* LOLA V13 — Dynamic Island, emojis, reminder list, notification dismissing. */
+#v13Island{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:9200;width:min(330px,calc(100vw - 30px));min-height:37px;box-sizing:border-box;display:flex;justify-content:center;align-items:center;gap:9px;padding:7px 14px;color:#eef3fa;background:linear-gradient(120deg,#05080e,#17223a 55%,#101018);border:1px solid #8c9dbb66;border-radius:999px;box-shadow:0 8px 28px #000a,0 0 16px #ff8ac626;font:600 11px/1.5 system-ui,sans-serif;direction:rtl;cursor:pointer;transition:width .28s ease,padding .28s ease,box-shadow .28s ease;max-width:calc(100vw - 24px)}
+#v13Island:hover,#v13Island:focus-visible{box-shadow:0 10px 35px #000c,0 0 16px #ff8ac668;outline-offset:3px}
+#v13Island.v13-expanded{width:min(420px,calc(100vw - 24px));border-radius:22px;padding:11px 15px;box-shadow:0 12px 38px #000e,0 0 27px #ff91ca66}
+#v13IslandDot{width:8px;height:8px;flex:0 0 8px;background:#91a0b5;border-radius:50%;box-shadow:0 0 9px #91a0b5}
+#v13IslandDot.v13-connected{background:#5df2ae;box-shadow:0 0 12px #5df2ae}
+#v13IslandDot.v13-offline{background:#d8a4b7;box-shadow:0 0 12px #d8a4b7}
+#v13IslandStatus{white-space:nowrap;color:#fbd7ea;flex:0 0 auto}
+#v13IslandMessage{color:#d1e2f5;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+#v13IslandCount{background:#ec91c7;color:#171627;border-radius:999px;min-width:17px;text-align:center;padding:1px 5px;font-size:10px}
+#v13IslandCount[hidden]{display:none}
+body.v12-locked #v13Island{pointer-events:none;opacity:.2}
+#v9Notifications{z-index:9600;max-height:min(70vh,560px)}
+#v9Notifications .v9-note{position:relative;padding-left:43px}
+#v9Notifications .v13-note-dismiss{position:absolute;left:8px;top:9px;width:27px;height:27px;display:grid;place-items:center;padding:0;font-size:18px;border-radius:8px;background:#445a78}
+#v9Notifications .v9-actions{flex-wrap:wrap}
+#leithAssistant{z-index:9300}
+#leithSpeechBubble{max-height:min(72vh,600px)!important;overflow:auto!important}
+#leithChatHead{background:linear-gradient(140deg,#e5eef9 0%,#fff 42%,#f7c9e2 100%)!important;border-color:#d1dded!important;box-shadow:0 10px 35px #9dc8ff66,0 0 0 2px #f9ebff!important;transition:transform .2s ease;user-select:none}
+#leithChatHead:hover{transform:scale(1.07)}
+#leithHeadEmoji{font-size:34px;line-height:1;color:#1a2640!important;filter:drop-shadow(0 3px 2px #ffffff88)}
+#leithChatHead .v11Name{color:#eef3ff}
+#leithMoodIndicatorTitle{color:#ffe0f0}
+.v13-feelings{border:1px solid #8d9fbd66;border-radius:13px;padding:10px;background:#0d1a2e88;direction:rtl}
+.v13-feelings-label{color:#e7edfb;font-size:12px;display:block;margin-bottom:8px}
+.v13-emoji-row{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.v13-emoji-row button{font-size:23px;min-width:37px;min-height:37px;border:1px solid #96acd077;background:#263959;color:white;border-radius:11px;cursor:pointer;transition:transform .14s,background .14s}
+.v13-emoji-row button:hover{transform:translateY(-3px)}.v13-emoji-row button.v13-selected{background:#624569;border-color:#ffa9d3;box-shadow:0 0 13px #fca2d177}
+.v13-todo-settings{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:12px 0;color:#e9def5;font-size:13px}
+.v13-todo-settings input,.v13-todo-settings button{font:inherit;color:white;border:1px solid #7797bd;border-radius:10px;background:#263858;padding:10px;min-height:39px;max-width:100%}
+.v13-todo-settings button{cursor:pointer}.v13-todo-hint{color:#c5cadb;font-size:12px;line-height:1.8;margin:8px 0 18px;direction:rtl}
+.v13-reminder-time{display:block;margin-top:5px;font-size:11px;color:#ffbdd8;direction:rtl}
+@media(max-width:650px){#v13Island{top:7px;font-size:10px;padding:7px 9px;gap:6px;width:min(290px,calc(100vw - 22px))}#v13Island.v13-expanded{width:min(340px,calc(100vw - 18px))}#v13IslandMessage{max-width:125px}#v13Island.v13-expanded #v13IslandMessage{max-width:190px}#v9Notifications{bottom:64px;left:8px}#leithAssistant{right:12px;bottom:22px}#leithChatHead{width:56px;height:56px}}
+@media(prefers-reduced-motion:reduce){#v13Island,#leithChatHead,.v13-emoji-row button{transition:none!important}}
 </style></head>
 <body class="lola-page-mode">
 
 
 
 
+<div id="v13Island" role="status" aria-live="polite" aria-atomic="true" tabindex="0" onclick="v13OpenNotifications()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();v13OpenNotifications()}">
+    <span class="v13-island-dot" id="v13IslandDot"></span><span id="v13IslandStatus">🤍 LOLA WORLD</span><span id="v13IslandMessage">الإشعارات وحالة الاتصال</span><span id="v13IslandCount" hidden></span>
+</div>
 <div id="v9Sky" aria-hidden="true"><div id="v9Moon" class="v9-home"></div></div>
 <div id="v9Portal" aria-hidden="true"><div class="v9-portal-ring"></div></div>
 <div id="v9Tools"><button type="button" id="v9Bell" onclick="v9ToggleNotifications()" aria-label="مركز الإشعارات">🔔<span id="v9BellCount" hidden>0</span></button></div>
-<aside id="v9Notifications" aria-label="الإشعارات" aria-live="polite"><h3>🔔 إشعارات عالمنا</h3><button id="v11Sound" type="button" onclick="v11ToggleSound()">🔈 تفعيل صوت الإشعارات</button><p id="v9SyncMessage">بيانات V9 المحلية محفوظة على الجهاز.</p><div id="v9NoteList"></div><div class="v9-actions"><button type="button" onclick="v9MarkRead()">✓ تعيين الكل كمقروء</button><button type="button" onclick="v9ToggleNotifications()">إغلاق ✕</button></div></aside>
+<aside id="v9Notifications" aria-label="الإشعارات" aria-live="polite"><h3>🔔 إشعارات عالمنا</h3><button id="v11Sound" type="button" onclick="v11ToggleSound()">🔈 تفعيل صوت الإشعارات</button><p id="v9SyncMessage">بيانات V9 المحلية محفوظة على الجهاز.</p><div id="v9NoteList"></div><div class="v9-actions"><button type="button" onclick="v9MarkRead()">✓ مقروء</button><button type="button" onclick="v13ClearNotifications()">🗑️ مسح الكل</button><button type="button" onclick="v9ToggleNotifications()">إغلاق ✕</button></div></aside>
 <div id="v9Dialog" class="v9-dialog" role="dialog" aria-modal="true" aria-labelledby="v9DialogTitle" aria-hidden="true"><div class="v9-dialog-inner"><h2 id="v9DialogTitle">🎁 هدية من القلب</h2><div id="v9DialogContent"></div><button type="button" class="lola-v5-btn" onclick="v9CloseDialog()">إغلاق ✕</button></div></div>
 
 
@@ -1590,7 +1628,6 @@ body.v12-locked{overflow:hidden!important}
             <a href="#ticketsSection" data-lola-page="ticketsSection" class="" >🎟️ Tickets</a>
             <a href="#surprisePage" data-lola-page="surprisePage" class="" >♥ Surprise</a>
             <a href="#moviePage" data-lola-page="moviePage">🎬 Movies</a>
-            <a href="#moodPage" data-lola-page="moodPage">💙 Mood</a>
             <a href="#eventsPage" data-lola-page="eventsPage">🗓️ Events</a>
             <a href="#leithPage" data-lola-page="leithPage">🦁 Leith</a>
         </div>
@@ -1602,7 +1639,7 @@ body.v12-locked{overflow:hidden!important}
  <button id="lolaV5SideClose" onclick="lolaV5CloseSide()">✕ إغلاق</button>
  <button onclick="lolaV5Go('home')">🏠 الرئيسية</button>
  <button onclick="lolaV5Go('moviePage')">🎬 قائمة الأفلام</button>
- <button onclick="lolaV5Go('moodPage')">💙🩷 الحالة المزاجية</button>
+ 
  <button onclick="lolaV5Go('eventsPage')">🗓️ المناسبات والجيش</button>
  <button onclick="lolaV5Go('leithPage')">🦁 Leith المساعد</button>
  <button onclick="lolaV5ToggleNight()">🌗 تخفيف الإضاءة</button>
@@ -1709,8 +1746,10 @@ body.v12-locked{overflow:hidden!important}
     <div class="todo-card">
         <div class="todo-input-group">
             <input type="text" id="todoInput" class="todo-input" placeholder="Add a new sweet task or plan..." onkeypress="handleTodoKeypress(event)">
-            <button class="main-btn" onclick="addTodoItem()">Add</button>
+            <button class="main-btn" onclick="addTodoItem()">إضافة ✓</button>
         </div>
+        <div class="v13-todo-settings" dir="rtl"><label for="v13TodoWhen">⏰ ذكرني بالمهمة (اختياري)</label><input id="v13TodoWhen" type="datetime-local" aria-label="وقت التذكير"><button type="button" onclick="v13AskBrowserNotifications()">🔔 تفعيل إشعارات الجهاز</button></div>
+        <p class="v13-todo-hint">هيجيلك تنبيه في الموقع عند ميعاد المهمة. إشعارات الجهاز محتاجة موافقة المتصفح والموقع يكون مفتوح؛ وقت ما الموقع مقفول مش مضمونة.</p>
         <div class="todo-list-items" id="todoListContainer">
         </div>
     </div>
@@ -1947,14 +1986,6 @@ body.v12-locked{overflow:hidden!important}
   <small class="v8status">جاري الاتصال...</small><div class="lola-v5-items" id="lolaV5Movies"></div>
  </div>
 </section>
-<section id="moodPage" class="lola-page lola-v5-section">
- <div class="section-title"><p>Two hearts, one little world</p><h2>💙 <span>Our Feelings</span> 🩷</h2></div>
- <div class="lola-v5-grid">
-  <div class="lola-v5-card"><h3>💙 يوسف</h3><div class="lola-v5-mood-emoji" id="lolaV5MoodYEmoji">🤍</div><label for="lolaV5MoodY">الحالة المزاجية</label><select id="lolaV5MoodY" class="lola-v5-select" onchange="lolaV5SaveMood('y')"></select><input id="lolaV5NoteY" class="lola-v5-input" maxlength="220" placeholder="رسالة قصيرة..." style="width:100%;margin-top:.7rem"><button type="button" class="lola-v5-btn" style="margin-top:.7rem" onclick="lolaV5SaveMood('y')">حفظ</button></div>
-  <div class="lola-v5-card"><h3>🩷 لولا</h3><div class="lola-v5-mood-emoji" id="lolaV5MoodLEmoji">🤍</div><label for="lolaV5MoodL">الحالة المزاجية</label><select id="lolaV5MoodL" class="lola-v5-select" onchange="lolaV5SaveMood('l')"></select><input id="lolaV5NoteL" class="lola-v5-input" maxlength="220" placeholder="رسالة قصيرة..." style="width:100%;margin-top:.7rem"><button type="button" class="lola-v5-btn" style="margin-top:.7rem" onclick="lolaV5SaveMood('l')">حفظ</button></div>
- </div>
- <div class="lola-v5-card" style="margin-top:1rem"><p>💙 و 🩷 هنا مجرد خانتين للحالة، <b>مش حسابات منفصلة</b>. ومفيش سطر "آخر تحديث".</p></div>
-</section>
 <section id="eventsPage" class="lola-page lola-v5-section">
  <div class="section-title"><p>Little dates that mean everything</p><h2>🗓️ <span>Special Events</span></h2></div>
  <div class="lola-v5-card"><h3>🪖 عداد انتهاء الجيش</h3><p id="lolaV5ArmyDateLabel">مارس 2028</p><div class="lola-v5-counter" id="lolaV5ArmyDetailed">--</div><div class="lola-v5-row"><input type="date" id="lolaV5ArmyDate" class="lola-v5-input"><button type="button" class="lola-v5-btn" onclick="lolaV5SaveArmy()">حفظ التاريخ</button></div><p class="lola-v5-notice">المعروف حاليًا شهر 3 / 2028 بس، عشان كده تاريخ العد المبدئي هو نهاية الشهر 31 مارس 2028. غيّره من هنا لما تعرف اليوم الدقيق.</p></div>
@@ -1983,25 +2014,22 @@ body.v12-locked{overflow:hidden!important}
 <div id="leithAssistant">
     <div class="leith-speech-bubble" id="leithSpeechBubble">
         <div class="leith-bubble-header">
-            <span id="leithMoodIndicatorTitle">🦁 Leith (هادية)</span>
+            <span id="leithMoodIndicatorTitle">🤍 LEITH · حالة القلب</span>
             <button class="leith-bubble-close" onclick="toggleLeithBubble()">×</button>
         </div>
-        <div>
-            <div hidden class="leith-bubble-text" id="leithMessageText">أهلاً يا لولا 🦁❤️ إزيك النهارده؟</div>
-            <div hidden id="leithSenderDisplay" style="font-size: 0.75rem; color: #ffb3c1; font-weight: 600; margin-top: 0.2rem;">❤️ جوجو</div>
-            <div id="leithStreakDisplay" style="font-size: 0.75rem; color: #ffb3c1; font-weight: 600; margin-top: 0.2rem;"></div>
-        </div>
         
-        <div class="leith-summary-box" id="leithSummaryBox"></div>
-
-        <div class="leith-actions-row">
-            <button class="leith-action-btn" onclick="setLeithMood('happy')">😊 Happy</button>
-            <button class="leith-action-btn" onclick="setLeithMood('love')">😍 In Love</button>
-            <button class="leith-action-btn" onclick="setLeithMood('angry')">😡 Angry</button>
-            <button class="leith-action-btn" onclick="setLeithMood('sad')">😔 Sad</button>
-            <button class="leith-action-btn" onclick="setLeithMood('tired')">😴 Tired</button>
-            <button class="leith-action-btn" onclick="setLeithMood('bored')">😑 Bored</button>
-            
+        
+        <div class="v13-feelings" role="group" aria-label="اختار تعبير قلب ليث">
+          <span class="v13-feelings-label">🤍 غيّر تعبير ليث</span>
+          <div class="v13-emoji-row">
+            <button type="button" data-feeling="neutral" onclick="v13SetFeeling('neutral')" aria-label="عادي">🤍</button>
+            <button type="button" data-feeling="happy" onclick="v13SetFeeling('happy')" aria-label="مبسوط">😄</button>
+            <button type="button" data-feeling="sad" onclick="v13SetFeeling('sad')" aria-label="زعلان">😢</button>
+            <button type="button" data-feeling="love" onclick="v13SetFeeling('love')" aria-label="بحبك">🥰</button>
+            <button type="button" data-feeling="sick" onclick="v13SetFeeling('sick')" aria-label="تعبان">🤒</button>
+            <button type="button" data-feeling="tired" onclick="v13SetFeeling('tired')" aria-label="نعسان">😴</button>
+            <button type="button" data-feeling="angry" onclick="v13SetFeeling('angry')" aria-label="متعصب">😠</button>
+          </div>
         </div>
 
 
@@ -2009,7 +2037,7 @@ body.v12-locked{overflow:hidden!important}
         <div id="v10Actions" dir="rtl"><button onclick="v10Send('touch')">💞 Touch Together</button><button onclick="v10Send('morning')">☀️ صباح الخير</button><button onclick="v10Send('night')">🌙 تصبح على خير</button><button onclick="v10Send('kiss')">💋 Kiss</button><button type="button" onclick="v10Send('hug')">🫂 حضن</button><button type="button" onclick="v10Send('heartbeat')">💓 نبضة قلب</button><button type="button" onclick="v10Send('miss')">🥺 وحشتني</button><button type="button" onclick="v10Send('here')">🫶 أنا جنبك</button><button type="button" onclick="v10Send('rose')">🌹 وردة</button><button type="button" onclick="v10Send('butterfly')">🦋 فراشة</button><button type="button" onclick="v10Send('hand')">🤝 امسك إيدي</button><button type="button" onclick="v10Send('love')">❤️ بحبك</button><button type="button" onclick="v10Send('need')">💗 محتاجك</button><button type="button" onclick="v10Send('surprise')">🎁 مفاجأة</button></div><p id="v11Presence" role="status"></p><label for="v10Identity">أنا:</label><select id="v10Identity"><option value="">اختار اسمك</option><option value="y">يوسف 💙</option><option value="l">لولا 🩷</option></select><div id="v10Visual" aria-hidden="true">🤍</div><div id="v10Feedback" role="status" aria-live="polite"></div>
     </div>
 
-    <div class="leith-chat-head" id="leithChatHead" onclick="toggleLeithBubble()" title="LEITH 🤍" aria-label="LEITH">
+    <div class="leith-chat-head" id="leithChatHead" onclick="toggleLeithBubble()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleLeithBubble()}" tabindex="0" role="button" title="LEITH 🤍" aria-label="LEITH">
         <span id="leithHeadEmoji">🤍</span><small class="v11Name">LEITH</small>
         <span class="leith-unread-dot active" id="leithUnreadDot"></span>
     </div>
@@ -2494,7 +2522,7 @@ body.v12-locked{overflow:hidden!important}
                 <div class="todo-item ${item.completed ? 'completed' : ''}">
                     <div style="display:flex;align-items:center;gap:.75rem;flex:1;cursor:pointer;" onclick="toggleTodoItem(${item.id})">
                         <input type="checkbox" ${item.completed ? 'checked' : ''} onclick="event.stopPropagation(); toggleTodoItem(${item.id})">
-                        <span style="font-size: 0.95rem; color: #f3f4f6;">${escapeHtml(item.text)}</span>
+                        <span style="font-size: 0.95rem; color: #f3f4f6;">${escapeHtml(item.text)}${item.remindAt ? `<small class="v13-reminder-time">⏰ ${escapeHtml(String(item.remindAt).replace('T',' '))}</small>` : ''}</span>
                     </div>
                     <button class="todo-delete-btn" onclick="deleteTodoItem(${item.id})" aria-label="Delete task">×</button>
                 </div>
@@ -2509,11 +2537,14 @@ body.v12-locked{overflow:hidden!important}
         const text = input.value.trim();
         if (!text) return;
 
-        const newItem = { id: Date.now(), text: text, completed: false };
+        const reminder = document.getElementById('v13TodoWhen')?.value || '';
+        const newItem = { id: Date.now(), text: text, completed: false, remindAt: reminder, reminded: false };
         appState.todos.unshift(newItem);
         input.value = '';
+        const whenInput = document.getElementById('v13TodoWhen'); if(whenInput) whenInput.value = '';
         saveAppState();
         renderTodoList();
+        if(typeof v13AddTodoNotice === 'function') v13AddTodoNotice(newItem, 'added');
     }
 
     function toggleTodoItem(id) {
@@ -2522,13 +2553,16 @@ body.v12-locked{overflow:hidden!important}
             item.completed = !item.completed;
             saveAppState();
             renderTodoList();
+            if(typeof v13AddTodoNotice === 'function') v13AddTodoNotice(item, item.completed ? 'done' : 'reopened');
         }
     }
 
     function deleteTodoItem(id) {
-        appState.todos = appState.todos.filter(t => t.id !== id);
+        const old = appState.todos.find(t => String(t.id) === String(id));
+        appState.todos = appState.todos.filter(t => String(t.id) !== String(id));
         saveAppState();
         renderTodoList();
+        if(old && typeof v13AddTodoNotice === 'function') v13AddTodoNotice(old, 'deleted');
     }
 
     function escapeHtml(str) {
@@ -2793,9 +2827,9 @@ body.v12-locked{overflow:hidden!important}
         const head = document.getElementById('leithChatHead');
         if (head) head.className = `leith-chat-head ${def.ringClass}`;
         const headEmoji = document.getElementById('leithHeadEmoji');
-        if (headEmoji) headEmoji.textContent = "🤍";
+        if (headEmoji) headEmoji.textContent = (window.v13FeelingEmoji && window.v13FeelingEmoji[moodKey]) || "🤍";
         const title = document.getElementById('leithMoodIndicatorTitle');
-        if (title) title.textContent = `🦁 Leith (${def.name})`;
+        if (title) title.textContent = `🤍 LEITH · حالة القلب`;
     }
 
     function setLeithSender(sender) {
@@ -2999,7 +3033,7 @@ window.addEventListener('DOMContentLoaded',lolaInitAddons);
 
 /* LOLA: one section at a time (no site-wide scrolling). Does not modify any stored app data. */
 (function(){
-    const pages=['home','loveMessagesPage','todoPage','memories','futureSection','bouquet-section','ringPage','ticketsSection','surprisePage','moviePage','moodPage','eventsPage','leithPage'];
+    const pages=['home','loveMessagesPage','todoPage','memories','futureSection','bouquet-section','ringPage','ticketsSection','surprisePage','moviePage','eventsPage','leithPage'];
     function pageFromHash(){const id=decodeURIComponent(window.location.hash.slice(1));return pages.includes(id)?id:'home';}
     function showPage(id){
         if(!pages.includes(id))id='home';
@@ -3201,5 +3235,32 @@ const v12PrevProcess=v9ProcessEvent;v9ProcessEvent=function(e,local=false){const
 function v12Bouquet(){const container=document.getElementById('v12PetalField');if(!container)return;for(let i=0;i<15;i++){const el=document.createElement('span');el.className='v12Petal';el.textContent=i%4===0?'✿':'❀';el.style.setProperty('--x',((i*37+11)%94)+'%');el.style.setProperty('--s',(13+(i%4)*5)+'px');el.style.setProperty('--t',(4+(i%4))+'s');el.style.setProperty('--d',(-i*.48)+'s');el.style.setProperty('--dx',((i%2?1:-1)*(25+i*3))+'px');container.append(el)}}
 window.addEventListener('DOMContentLoaded',()=>{document.getElementById('v12GateForm').addEventListener('submit',v12Unlock);v12ShowGate();v12LoadMeta();const old=document.getElementById('v10Actions');if(old){old.querySelectorAll('button').forEach(b=>{const arg=b.getAttribute('onclick')||'';const match=arg.match(/v10Send\('([^']+)'\)/);if(match&&!v12Allowed[match[1]])b.remove();else if(match)b.textContent=v12Allowed[match[1]];});}v12Bouquet();v12Render();v12Radar();setInterval(()=>{v12Radar();v12Render()},4500);document.addEventListener('visibilitychange',()=>{if(!document.hidden){v12Radar();v12Render()}});});
 
+</script><script id="v13Script">
+/* LOLA V13: realtime-aware island, honest local reminder checks, independent notification dismissal. */
+const V13_EMOJI_KEY='lola_v13_emoji',V13_HIDDEN_KEY='lola_v13_hidden_notifications',V13_LOCAL_KEY='lola_v13_local_notes',V13_REM_KEY='lola_v13_reminders_shown';
+window.v13FeelingEmoji={neutral:'🤍',happy:'😄',sad:'😢',love:'🥰',sick:'🤒',tired:'😴',angry:'😠'};
+const v13Names={neutral:'عادي',happy:'مبسوط',sad:'زعلان',love:'بحبك',sick:'تعبان',tired:'نعسان',angry:'متعصب'};
+let v13Hidden=new Set(v9ReadJSON(V13_HIDDEN_KEY,[])),v13LocalNotes=v9ReadJSON(V13_LOCAL_KEY,[]),v13Reminded=new Set(v9ReadJSON(V13_REM_KEY,[])),v13IslandTimer=0,v13LastIslandID='';
+function v13Persist(){try{localStorage.setItem(V13_HIDDEN_KEY,JSON.stringify([...v13Hidden].slice(-600)));localStorage.setItem(V13_LOCAL_KEY,JSON.stringify(v13LocalNotes.slice(0,100)));localStorage.setItem(V13_REM_KEY,JSON.stringify([...v13Reminded].slice(-800)))}catch(e){console.warn('[V13] local storage',e)}}
+function v13SetFeeling(key){if(!window.v13FeelingEmoji[key])key='neutral';localStorage.setItem(V13_EMOJI_KEY,key);if(appState?.leith){appState.leith.currentMood=key;saveAppState()}v13RenderFeeling();v13PulseIsland(v13Names[key]+' '+window.v13FeelingEmoji[key]);}
+function v13RenderFeeling(){let key=localStorage.getItem(V13_EMOJI_KEY)||appState?.leith?.currentMood||'neutral';if(!window.v13FeelingEmoji[key])key='neutral';const emoji=document.getElementById('leithHeadEmoji');if(emoji)emoji.textContent=window.v13FeelingEmoji[key];const title=document.getElementById('leithMoodIndicatorTitle');if(title)title.textContent='🤍 LEITH · '+v13Names[key];document.querySelectorAll('.v13-emoji-row [data-feeling]').forEach(x=>{const selected=x.dataset.feeling===key;x.classList.toggle('v13-selected',selected);x.setAttribute('aria-pressed',selected?'true':'false')});}
+function v13PulseIsland(message){const island=document.getElementById('v13Island'),msg=document.getElementById('v13IslandMessage');if(!island||!msg)return;msg.textContent=String(message||'').slice(0,140);island.classList.add('v13-expanded');clearTimeout(v13IslandTimer);v13IslandTimer=setTimeout(()=>{island.classList.remove('v13-expanded');v13UpdateIsland()},4700)}
+function v13OpenNotifications(){document.getElementById('v9Notifications')?.classList.add('v9-open');if(typeof v9RenderNotes==='function')v9RenderNotes()}
+function v13AllNotes(){const remote=Array.isArray(v9Model?.notes)?v9Model.notes:[];const local=Array.isArray(v13LocalNotes)?v13LocalNotes:[];return [...local,...remote].filter(x=>x&&x.id&&!v13Hidden.has(String(x.id))).sort((a,b)=>Date.parse(b.at||0)-Date.parse(a.at||0)).slice(0,100)}
+function v13DismissNotification(id){v13Hidden.add(String(id));v13LocalNotes=v13LocalNotes.filter(x=>String(x.id)!==String(id));v13Persist();v9RenderNotes();v13UpdateIsland()}
+function v13ClearNotifications(){for(const n of [...(v9Model?.notes||[]),...v13LocalNotes])if(n?.id)v13Hidden.add(String(n.id));v13LocalNotes=[];v13Persist();v9RenderNotes();v13UpdateIsland();v13PulseIsland('تم مسح الإشعارات 🗑️')}
+function v13MarkNotificationsRead(){v13LocalNotes.forEach(x=>x.read=true);v13Persist();v13UpdateIsland()}
+function v13UpdateIsland(){const dot=document.getElementById('v13IslandDot'),title=document.getElementById('v13IslandStatus'),desc=document.getElementById('v13IslandMessage'),badge=document.getElementById('v13IslandCount'),island=document.getElementById('v13Island');if(!dot||!title||!badge)return;const notes=v13AllNotes(),unread=notes.filter(x=>!x.read).length;badge.hidden=!unread;badge.textContent=unread>99?'99+':String(unread);dot.classList.toggle('v13-connected',!!v9Connected);dot.classList.toggle('v13-offline',!v9Connected);const self=v9Model?.identity,other=self==='y'?'l':self==='l'?'y':null,online=!!(v9Connected&&other&&Date.now()-Number(v9Model.presence?.[other]||0)<30000);title.textContent=online?'🟢 '+(other==='y'?'يوسف':'لولا')+' Online':v9Connected?'🟢 متصل':'⚪ محلي';if(!island.classList.contains('v13-expanded')&&desc)desc.textContent=notes[0]?notes[0].text.slice(0,90):online?'القلبين متصلين 🤍':v9Connected?'جاهزين للتفاعل 🤍':'المزامنة غير متاحة';}
+function v13AppendLocal(text,kind='todo',opts={}){const note={id:'v13-'+Date.now()+'-'+Math.random().toString(36).slice(2,9),text,at:new Date().toISOString(),read:false,kind};v13LocalNotes.unshift(note);v13LocalNotes=v13LocalNotes.slice(0,100);v13Persist();v9RenderNotes();v13PulseIsland(text);v13UpdateIsland();if(opts.browser)v13BrowserNotify(text);return note}
+function v13AddTodoNotice(todo,action){if(!todo)return;const t=String(todo.text||'').slice(0,120);const text=action==='added'?'✅ مهمة جديدة: '+t:action==='done'?'🎉 اتعملت المهمة: '+t:action==='reopened'?'↩️ مهمة رجعت: '+t:action==='deleted'?'🗑️ اتمسحت المهمة: '+t:'⏰ ميعاد المهمة: '+t;v13AppendLocal(text,'todo',{browser:action==='reminder'});}
+async function v13AskBrowserNotifications(){if(!('Notification' in window)){v13PulseIsland('المتصفح مش بيدعم إشعارات الجهاز');return;}if(!window.isSecureContext){v13PulseIsland('إشعارات الجهاز تحتاج HTTPS');return;}try{const p=await Notification.requestPermission();v13PulseIsland(p==='granted'?'🔔 تم تفعيل إشعارات الجهاز لما الموقع مفتوح':p==='denied'?'الإشعارات مرفوضة من إعدادات المتصفح':'تفعيل الإشعارات اتلغى')}catch(e){v13PulseIsland('مش قادر أفعل إشعارات الجهاز')}}
+function v13BrowserNotify(text){if(!('Notification' in window)||Notification.permission!=='granted'||!window.isSecureContext)return;try{const n=new Notification('LOLA WORLD · تذكير 💗',{body:text,tag:'lola-v13-todo'});n.onclick=()=>{window.focus();window.lolaNavigate?.('todoPage');n.close()}}catch(e){console.warn('browser notification unavailable',e)}}
+function v13CheckTodoReminders(){const todos=Array.isArray(appState?.todos)?appState.todos:[];const now=Date.now();let changed=false;for(const t of todos){if(t.completed||!t.remindAt)continue;const due=Date.parse(t.remindAt);if(!Number.isFinite(due)||due>now||v13Reminded.has(String(t.id)))continue;v13Reminded.add(String(t.id));t.reminded=true;v13AddTodoNotice(t,'reminder');changed=true}if(changed){v13Persist();saveAppState();renderTodoList()}}
+const v13PrevRenderNotes=v9RenderNotes;
+v9RenderNotes=function(){const list=document.getElementById('v9NoteList'),badge=document.getElementById('v9BellCount');if(!list||!badge)return;const notes=v13AllNotes();list.replaceChildren();if(!notes.length){const p=document.createElement('p');p.className='v9-note';p.textContent='مفيش إشعارات حاليًا 🤍';list.append(p)}else notes.slice(0,50).forEach(n=>{const box=document.createElement('article');box.className='v9-note';const msg=document.createElement('span');msg.textContent=(n.read?'':'🔵 ')+String(n.text||'');const time=document.createElement('small');time.textContent=new Date(n.at).toLocaleString('ar-EG',{dateStyle:'short',timeStyle:'short'});const del=document.createElement('button');del.className='v13-note-dismiss';del.type='button';del.textContent='×';del.setAttribute('aria-label','مسح الإشعار');del.onclick=()=>v13DismissNotification(n.id);box.append(msg,time,del);list.append(box)});const unread=notes.filter(n=>!n.read).length;badge.hidden=!unread;badge.textContent=unread>99?'99+':unread;v13UpdateIsland()};
+const v13PrevMarkRead=v9MarkRead;v9MarkRead=function(){v13PrevMarkRead();v13MarkNotificationsRead();v9RenderNotes()};
+const v13PrevProcess=v9ProcessEvent;v9ProcessEvent=function(e,local=false){const seen=(v9Model.events||[]).some(x=>x.id===e?.id);v13PrevProcess(e,local);if(!e||seen||local||!v9DidInitial)return;const n=v9Model.notes?.find(x=>x.id===e.id);if(n && !v13Hidden.has(String(n.id)) && Math.abs(Date.now()-Date.parse(e.at))<120000){v13PulseIsland(n.text);v13UpdateIsland()}};
+const v13PrevApplyTodo=syncApplyTodoRow;syncApplyTodoRow=function(row){const before=new Set((appState?.todos||[]).map(x=>String(x.id)));v13PrevApplyTodo(row);const next=(appState?.todos||[]);const fresh=next.filter(x=>!before.has(String(x.id)));for(const x of fresh){v13AppendLocal('📋 مهمة جديدة مشتركة: '+String(x.text||'').slice(0,100),'todo')}v13CheckTodoReminders()};
+window.addEventListener('DOMContentLoaded',()=>{const moodNav=document.querySelectorAll('[data-lola-page="moodPage"],a[href="#moodPage"]');moodNav.forEach(e=>e.remove());const selector=document.getElementById('v10Identity');selector?.addEventListener('change',()=>setTimeout(v13UpdateIsland,200));v13RenderFeeling();v13CheckTodoReminders();v13UpdateIsland();v9RenderNotes();setInterval(()=>{v13CheckTodoReminders();v13RenderFeeling();v13UpdateIsland()},8000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){v13CheckTodoReminders();v13UpdateIsland()}});window.addEventListener('storage',e=>{if(e.key===V13_EMOJI_KEY)v13RenderFeeling();if([V13_HIDDEN_KEY,V13_LOCAL_KEY].includes(e.key)){v13Hidden=new Set(v9ReadJSON(V13_HIDDEN_KEY,[]));v13LocalNotes=v9ReadJSON(V13_LOCAL_KEY,[]);v9RenderNotes()}})});
 </script></body>
 </html>
