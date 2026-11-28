@@ -1434,10 +1434,69 @@ body .nav-links a.lola-current{background:#39547c!important;color:#fff!important
 #ringPage .ring-box::after{opacity:1!important}
 body.lola-page-mode .lola-page.lola-current-page{animation:none!important;opacity:1!important}
 </style>
+<style id="lola-v9-styles">
+
+/* ===== LOLA V9: luminous romantic interactions, layered over opaque V8 UI ===== */
+:root{--v9blue:#8ac8ff;--v9pink:#ffadd9;--v9silver:#dde9fa}
+#v9Sky{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden;contain:strict}
+.v9-butterfly{position:absolute;top:var(--top);left:-70px;color:var(--flutter-color);font-size:var(--size);filter:drop-shadow(0 0 7px currentColor);opacity:.8;animation:v9ButterflyFly var(--duration) linear infinite;animation-delay:var(--delay);will-change:transform}
+.v9-butterfly span{display:block;animation:v9Wing .8s ease-in-out infinite alternate}.v9-butterfly svg{width:1.6em;height:1.6em;fill:currentColor;filter:drop-shadow(0 0 4px currentColor)}
+@keyframes v9ButterflyFly{0%{transform:translate3d(-8vw,30px,0) rotate(-14deg);opacity:0}10%{opacity:.8}45%{transform:translate3d(52vw,-44px,0) rotate(16deg)}90%{opacity:.75}100%{transform:translate3d(110vw,10px,0) rotate(-15deg);opacity:0}}
+@keyframes v9Wing{from{transform:scaleX(.74) rotate(-10deg)}to{transform:scaleX(1.18) rotate(8deg)}}
+.v9-season-particle{position:absolute;top:-50px;left:var(--left);font-size:var(--size);opacity:.7;color:var(--v9silver);animation:v9SeasonFall var(--duration) linear infinite;animation-delay:var(--delay);filter:drop-shadow(0 0 7px #e7baf277)}
+@keyframes v9SeasonFall{from{transform:translate3d(0,-30px,0) rotate(0);opacity:0}10%{opacity:.65}to{transform:translate3d(var(--drift),115vh,0) rotate(440deg);opacity:0}}
+#v9Moon{position:absolute;width:clamp(74px,10vw,136px);height:clamp(74px,10vw,136px);top:118px;right:3vw;border-radius:50%;background:radial-gradient(circle at 33% 28%,#fff 1%,#edf5ff 24%,#b4cde8 64%,#4c6e98 96%);box-shadow:0 0 45px #b8d5fa42,0 0 95px #83a9ec18,inset -14px -12px 20px #5069937c;opacity:.65;animation:v9MoonDrift 12s ease-in-out infinite alternate}
+#v9Moon:after{content:"";position:absolute;width:21%;height:20%;border-radius:50%;left:31%;top:30%;background:#9db6d15c;box-shadow:20px 23px 0 3px #94acc753,-18px 26px 0 -2px #94acc753}
+@keyframes v9MoonDrift{to{transform:translateY(18px) rotate(8deg)}}
+#v9Moon:not(.v9-home){display:none}
+#v9Portal{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;z-index:5000;opacity:0;visibility:hidden;transition:opacity .17s,visibility .17s;background:radial-gradient(circle,#15264344,transparent 60%)}
+#v9Portal.v9-active{opacity:1;visibility:visible}
+#v9Portal .v9-portal-ring{width:min(65vmin,400px);aspect-ratio:1;border:4px solid #96c8ffba;border-left-color:#ffb1db;border-right-color:#f3e8ff;border-radius:50%;box-shadow:0 0 45px #80bfffa0,inset 0 0 30px #f6a3d288,0 0 110px #e19cfe66;animation:v9PortalOpen .67s ease-out both}
+@keyframes v9PortalOpen{0%{transform:scale(.12) rotate(-200deg);opacity:0}45%{opacity:1}100%{transform:scale(1.7) rotate(200deg);opacity:0}}
+.v9-holo{width:125px;height:135px;display:grid;place-items:center;margin:.4rem auto;position:relative;isolation:isolate}
+.v9-holo-heart{font-size:6.1rem;line-height:1;background:linear-gradient(125deg,#8cd7ff,#f3fbff 45%,#ff8ac8 76%,#6db8fa);background-clip:text;-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 0 15px #78baff8a);animation:v9HeartFloat 2.4s ease-in-out infinite}
+.v9-holo:before,.v9-holo:after{content:"";position:absolute;left:-15px;right:-15px;top:48%;border-top:1px solid #b2dcff88;box-shadow:0 0 14px #8bc7ff;transform:rotate(14deg)}
+.v9-holo:after{transform:rotate(-14deg)}
+@keyframes v9HeartFloat{0%,100%{transform:scale(.97) translateY(4px)}50%{transform:scale(1.08) translateY(-6px)}}
+#v9Tools{position:fixed;bottom:14px;left:14px;display:flex;gap:8px;align-items:center;z-index:2100;direction:rtl}
+#v9Tools button{cursor:pointer;border-radius:999px;border:1px solid #a8bbd7;background:#182840;color:#fce9f5;padding:10px 13px;min-height:42px;box-shadow:0 4px 18px #050d1a99;font-size:15px}
+#v9Bell{position:relative}#v9BellCount{position:absolute;top:-7px;right:-6px;border-radius:100px;background:#f49ac6;color:#161e30;font-weight:800;min-width:19px;padding:1px 4px;font-size:11px}#v9BellCount[hidden]{display:none}
+#v9Notifications{position:fixed;left:14px;bottom:68px;width:min(370px,calc(100vw - 28px));max-height:60vh;overflow:auto;z-index:2500;display:none;border-radius:17px;border:1px solid #91b5e9;background:#15243a;padding:15px;direction:rtl;box-shadow:0 16px 45px #000b}
+#v9Notifications.v9-open{display:block}#v9Notifications h3{font-size:1.2rem;color:#ffe1f1}#v9Notifications .v9-note{padding:10px;margin-top:8px;border-radius:12px;background:#243750;border:1px solid #5b7ca0;font-size:.83rem;line-height:1.7;color:#ecf2ff}
+#v9Notifications .v9-note small{display:block;color:#b9c8db;font-size:.72rem}#v9Notifications .v9-actions{display:flex;gap:10px;margin-top:12px;justify-content:space-between}
+#v9Notifications button{border:1px solid #8eacd0;border-radius:9px;background:#2c3e57;color:#fff;padding:8px;cursor:pointer}
+#v9HeartPanel{text-align:center;max-width:850px;margin:10px auto 16px;padding:20px!important}
+.v9-button-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:13px auto}
+.v9-status-pill{display:inline-flex;gap:6px;align-items:center;border:1px solid #8aaad3;border-radius:25px;padding:7px 13px;background:#1b2b44;color:#fff;font-size:.76rem}
+.v9-dialog{position:fixed;inset:0;background:#050b19d9;display:none;place-items:center;z-index:5200;padding:15px}.v9-dialog.v9-open{display:grid}
+.v9-dialog-inner{width:min(500px,100%);background:linear-gradient(145deg,#253750,#141d31);border:1px solid #adc0de;border-radius:23px;padding:23px;text-align:center;box-shadow:0 18px 80px #000c;color:#fff;direction:rtl}
+.v9-dialog-inner h2{color:#ffd1e8}.v9-dialog-inner p{line-height:1.9;margin:.6rem 0;color:#e5ebf7}
+.v9-gift-box{position:relative;margin:15px auto;width:126px;height:140px;cursor:pointer;border:0;background:transparent;display:block;perspective:500px}
+.v9-gift-base{width:112px;height:92px;position:absolute;bottom:10px;left:7px;border:2px solid #ffe8f4;border-radius:11px;background:linear-gradient(120deg,#e58ebf,#a7599b);box-shadow:0 10px 20px #020615aa}
+.v9-gift-base:after{content:"";position:absolute;left:43px;width:23px;height:100%;top:0;background:#e8eefc}
+.v9-gift-lid{position:absolute;top:26px;left:0;width:126px;height:31px;border:2px solid #ffe8f4;border-radius:9px;background:linear-gradient(120deg,#f5b3d6,#bd6daa);z-index:2;transform-origin:14% 85%;transition:transform .65s cubic-bezier(.17,.88,.23,1.25)}
+.v9-gift-lid:after{content:'🎀';position:absolute;left:44px;top:-29px;font-size:36px}
+.v9-gift-box.v9-opened .v9-gift-lid{transform:rotate(-33deg) translate(-9px,-65px)}
+.v9-gift-message{opacity:0;transform:translateY(14px);transition:.7s .25s;font-size:1.25rem;color:#ffd4ec}
+.v9-gift-box.v9-opened + .v9-gift-message{opacity:1;transform:none}
+#v9HugVisual{font-size:clamp(65px,14vw,105px);display:block;filter:drop-shadow(0 0 28px #f3a0c6);animation:v9HeartFloat 1.9s infinite}
+#v9SyncMessage{font-size:.77rem;line-height:1.6}
+body.v9-motion-off #v9Sky,body.v9-motion-off #v9Portal{display:none!important}body.v9-motion-off .v9-holo-heart,body.v9-motion-off #v9HugVisual{animation:none}
+@media(max-width:650px){#home .glow-effect{max-width:100vw!important;width:100vw!important;left:0!important}#v9Moon{top:120px;right:2vw;width:58px;height:58px;opacity:.4}#v9Tools{bottom:8px;left:8px}#v9Tools button{padding:10px}#v9HeartPanel{margin:15px 10px}#v9Notifications{bottom:60px;left:8px}}
+@media(prefers-reduced-motion:reduce){#v9Sky,#v9Portal{display:none}.v9-holo-heart,#v9HugVisual{animation:none}}
+
+</style>
 </head>
 <body class="lola-page-mode">
 
 
+
+
+<div id="v9Sky" aria-hidden="true"><div id="v9Moon" class="v9-home"></div></div>
+<div id="v9Portal" aria-hidden="true"><div class="v9-portal-ring"></div></div>
+<div id="v9Tools"><button type="button" id="v9Bell" onclick="v9ToggleNotifications()" aria-label="مركز الإشعارات">🔔<span id="v9BellCount" hidden>0</span></button><button type="button" onclick="v9OpenDialog('gift')" title="هدية لولا">🎁</button><button type="button" onclick="v9OpenDialog('hug')" title="حضن افتراضي">🫂</button></div>
+<aside id="v9Notifications" aria-label="الإشعارات" aria-live="polite"><h3>🔔 إشعارات عالمنا</h3><p id="v9SyncMessage">بيانات V9 المحلية محفوظة على الجهاز.</p><div id="v9NoteList"></div><div class="v9-actions"><button type="button" onclick="v9MarkRead()">✓ تعيين الكل كمقروء</button><button type="button" onclick="v9ToggleNotifications()">إغلاق ✕</button></div></aside>
+<div id="v9Dialog" class="v9-dialog" role="dialog" aria-modal="true" aria-labelledby="v9DialogTitle" aria-hidden="true"><div class="v9-dialog-inner"><h2 id="v9DialogTitle">🎁 هدية من القلب</h2><div id="v9DialogContent"></div><button type="button" class="lola-v5-btn" onclick="v9CloseDialog()">إغلاق ✕</button></div></div>
 
 <div class="hearts-container" id="heartsContainer"></div>
 <canvas id="lolaHeartMatrix" aria-hidden="true"></canvas>
@@ -1475,6 +1534,11 @@ body.lola-page-mode .lola-page.lola-current-page{animation:none!important;opacit
  <button onclick="lolaV5ToggleNight()">🌗 تخفيف الإضاءة</button>
  <button onclick="lolaV5ToggleSounds()" id="lolaV5SoundToggle">🔈 تفعيل صوت القلوب</button>
  <p class="lola-v5-notice">الصور والذكريات القديمة محفوظة. مش بنعمل حسابات أو تسجيل دخول منفصل.</p>
+
+ <button type="button" id="v9MotionBtn" onclick="v9ToggleMotion()">🦋 إيقاف المؤثرات</button>
+ <button type="button" onclick="v9CycleSeason()">🌦️ تغيير الموسم: تلقائي</button>
+ <button type="button" onclick="v9OpenDialog('identity')">💙🩷 اختار اسمي على الجهاز</button>
+ <p class="lola-v5-notice">تحديد يوسف أو لولا على كل جهاز لتشغيل الحالة المباشرة والإشعارات الموجهة، من غير حسابات جديدة. لا يوجد باسورد للموقع.</p>
 </aside>
 
 <section id="home" class="lola-page lola-current-page hero">
@@ -1519,14 +1583,22 @@ body.lola-page-mode .lola-page.lola-current-page{animation:none!important;opacit
                 <div class="lola-birthday-unit"><div class="lola-birthday-value" id="lolaBdayMins">--</div><span class="lola-birthday-label">Mins</span></div>
                 <div class="lola-birthday-unit"><div class="lola-birthday-value" id="lolaBdaySecs">--</div><span class="lola-birthday-label">Secs</span></div>
             </div>
-            <p style="font-weight:bold">🎂 01/01/2008</p><div id="birthdayCake" hidden><div style="font-size:80px">🎂</div><button class="lola-v5-btn" onclick="this.textContent='كل سنة وإنتِ حبيبتي ❤️';this.disabled=true">🕯️ اطفي الشموع</button></div>
-            <p id="lolaBirthdayStatus" aria-live="polite">اختار تاريخ عيد الميلاد ❤️</p>
+            <p style="font-weight:bold">🎂 <span id="v9BirthdayDateLabel">01/01</span></p><div id="birthdayCake" hidden><div style="font-size:80px">🎂</div><button class="lola-v5-btn" onclick="this.textContent='كل سنة وإنتِ حبيبتي ❤️';this.disabled=true">🕯️ اطفي الشموع</button></div>
+            <div class="lola-v5-row" dir="rtl"><input type="date" class="lola-v5-input" id="lolaBirthdayDate" aria-label="تاريخ ميلاد لولا"><button class="lola-v5-btn" type="button" onclick="lolaSaveBirthday()">🎂 حفظ التاريخ</button></div><p id="lolaBirthdayStatus" aria-live="polite">اختار تاريخ عيد الميلاد ❤️</p>
         </div>
     </div>
     <div class="lola-v5-grid" style="width:min(93%,850px);margin:1.3rem auto 0">
      <div class="lola-v5-card" style="text-align:center"><h3>🪖 لحد ما نرجع</h3><div id="lolaV5ArmyTimer" class="lola-v5-counter">--</div><p>مارس 2028 ❤️ · التاريخ قابل للتعديل</p></div>
      <div class="lola-v5-card" style="text-align:center"><h3>💙 Heartbeat 🩷</h3><button type="button" class="lola-v5-pulse" onclick="lolaV5Heart()" aria-label="ابعت قلب">💞</button><small class="v8status">جاري الاتصال...</small><p id="lolaV5HeartsCount">القلوب اللي بعتها: 0</p></div>
     </div>
+
+<div id="v9HeartPanel" class="lola-v5-card" dir="rtl">
+ <div class="v9-holo" aria-hidden="true"><div class="v9-holo-heart">♥</div></div>
+ <h3>💙 قلبنا الهولوجرام 🩷</h3><p>في عالمنا الصغير، كل نبضة بتقول بحبك ✨</p>
+ <div class="v9-button-row"><button type="button" class="lola-v5-btn" onclick="v9SendHug('y')">🫂 يوسف يبعت حضن</button><button type="button" class="lola-v5-btn" onclick="v9SendHug('l')">🩷 لولا تبعت حضن</button><button type="button" class="lola-v5-btn" onclick="v9OpenDialog('gift')">🎁 افتح هدية</button></div>
+ <div class="v9-status-pill" id="v9LiveStatus" aria-live="polite">⚪ حالة الاتصال: غير مؤكدة</div>
+ <p style="font-size:.75rem;margin-top:8px">حالة الاتصال تعتمد على تفعيل Supabase والاتصال بالإنترنت، مش على GPS.</p>
+</div>
 </section>
 
 <section id="loveMessagesPage" class="love-messages-container lola-page">
@@ -2790,7 +2862,7 @@ function lolaCairoMidnight(year,month,day) {
     }
     return guess;
 }
-function lolaReadBirthday(){return {month:1,day:1,year:2008};}
+function lolaReadBirthday(){try{const d=JSON.parse(localStorage.getItem(LOLA_BIRTHDAY_KEY)||'null');if(d&&Number.isInteger(d.month)&&Number.isInteger(d.day)&&d.month>=1&&d.month<=12&&d.day>=1&&d.day<=31)return d;}catch(e){}return {month:1,day:1,year:2008};}
 function lolaSaveBirthday() {
     const el=document.getElementById('lolaBirthdayDate'), status=document.getElementById('lolaBirthdayStatus');
     if(!el || !el.value) { if(status)status.textContent='اختار تاريخ عيد الميلاد الأول ❤️';return; }
@@ -2826,6 +2898,7 @@ function lolaUpdateBirthday() {
     [['lolaBdayDays',days],['lolaBdayHours',hours],['lolaBdayMins',mins],['lolaBdaySecs',secs]].forEach(([id,n])=>{
         const el=document.getElementById(id);if(el)el.textContent=String(n).padStart(2,'0');
     });
+    const birthdayText=document.getElementById('v9BirthdayDateLabel');if(birthdayText)birthdayText.textContent=String(date.day).padStart(2,'0')+'/'+String(date.month).padStart(2,'0');
     if(subtitle)subtitle.textContent=today?'🎉 Happy Birthday, Lola! أجمل يوم في السنة ❤️':'A little closer to your special day… 🎂';
     if(status) status.textContent=today?'كل سنة وإنتِ حبيبتي يا لولا! ❤️':'📅 '+String(date.day).padStart(2,'0')+'/'+String(date.month).padStart(2,'0')+' — توقيت القاهرة 🇪🇬';
 }
@@ -2932,6 +3005,76 @@ function v8Status(t){document.querySelectorAll('.v8status').forEach(e=>e.textCon
 function v8Send(kind,payload){let q=JSON.parse(localStorage.getItem(v8Key)||'[]');q.push({id:crypto.randomUUID(),kind,payload});localStorage.setItem(v8Key,JSON.stringify(q));v8Sync()}
 async function v8Sync(){if(v8Busy)return;v8Busy=true;try{if(!syncClient)throw Error('offline');let q=JSON.parse(localStorage.getItem(v8Key)||'[]');if(q.length){let {error}=await syncClient.from('lola_events').upsert(q,{onConflict:'id',ignoreDuplicates:true});if(error)throw error;let ids=new Set(q.map(x=>x.id));localStorage.setItem(v8Key,JSON.stringify(JSON.parse(localStorage.getItem(v8Key)||'[]').filter(x=>!ids.has(x.id))))}let rows=[],offset=0;while(true){let {data,error}=await syncClient.from('lola_events').select('*').order('seq').range(offset,offset+499);if(error)throw error;rows.push(...data);if(data.length<500)break;offset+=500}if(JSON.parse(localStorage.getItem(v8Key)||'[]').length)return;let movies=new Map(lolaV5State.movies.map(x=>[x.id,x])),hearts=0;for(let r of rows){let x=r.payload;if(r.kind==='heart')hearts++;if(r.kind==='add')movies.set(x.id,{...x});if(r.kind==='mark'&&movies.has(x.id))movies.get(x.id).done=x.done;if(r.kind==='delete')movies.delete(x.id)}let prev=Number(localStorage.getItem('v8_last_hearts')||0);if(hearts>prev&&prev>0)lolaV5Toast('💞 نبضة قلب جديدة');localStorage.setItem('v8_last_hearts',String(hearts));lolaV5State.hearts=Math.max(hearts,Number(lolaV5State.hearts)||0);lolaV5State.movies=[...movies.values()];lolaV5Store();v8Status('🟢 متصل — تم التحديث')}catch(e){v8Status('🟠 المزامنة غير متاحة — البيانات محفوظة محليًا');console.warn(e)}finally{v8Busy=false}}
 window.addEventListener('DOMContentLoaded',()=>{setInterval(v8Sync,5000);v8Sync()});
+
+
+/* ===== LOLA V9: additive effects, events, notifications, optional Supabase sync ===== */
+const V9_KEY='lola_v9_extras_2026', V9_PENDING='lola_v9_outbox', V9_LASTSEQ='lola_v9_lastseq';
+const v9Model={identity:'',motion:true,season:'auto',notes:[],hearts:{y:0,l:0},events:[],moods:{},details:{},presence:{y:0,l:0}};
+let v9Syncing=false,v9Connected=false,v9DidInitial=false,v9PortalTimeout=0,v9HeartbeatTimer=0,v9Channel=null,v9RemoteRealtime=null;
+function v9Id(){try{return crypto.randomUUID()}catch(e){return 'v9-'+Date.now()+'-'+Math.random().toString(36).slice(2)}}
+function v9ReadJSON(k,otherwise){try{return JSON.parse(localStorage.getItem(k)||'null')??otherwise}catch(e){return otherwise}}
+function v9Save(){try{localStorage.setItem(V9_KEY,JSON.stringify(v9Model))}catch(e){console.warn('[V9] storage error',e)}v9RenderNotes();}
+function v9Init(){const saved=v9ReadJSON(V9_KEY,{});if(saved&&typeof saved==='object')Object.assign(v9Model,saved);v9Model.notes=Array.isArray(v9Model.notes)?v9Model.notes:[];v9Model.events=Array.isArray(v9Model.events)?v9Model.events:[];
+ if(!v9Model.identity){v9Model.identity='';}v9SetSeason(v9Model.season||'auto');v9ApplyMotion();v9RenderNotes();v9SetMoon();v9RefreshPresence();
+ document.addEventListener('click',e=>{const a=e.target.closest('[data-lola-page]');if(a&&v9Model.motion&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const id=a.getAttribute('data-lola-page');if(id&&id!==location.hash.slice(1))v9Portal()}});
+ window.addEventListener('hashchange',()=>{v9SetMoon();v9Portal()});document.addEventListener('keydown',e=>{if(e.key==='Escape'){v9CloseDialog();document.getElementById('v9Notifications')?.classList.remove('v9-open')}});
+ window.addEventListener('storage',e=>{if(e.key===V9_KEY){const o=v9ReadJSON(V9_KEY,{});Object.assign(v9Model,o);v9RenderNotes();v9RefreshPresence()}});
+ if('BroadcastChannel' in window){v9Channel=new BroadcastChannel('lola-v9');v9Channel.onmessage=()=>{const o=v9ReadJSON(V9_KEY,{});Object.assign(v9Model,o);v9RenderNotes()}};
+ setInterval(()=>{v9Sync();v9RefreshPresence()},7500);setTimeout(()=>{v9Sync();v9CheckBirthday()},1100);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden){v9Sync();v9RefreshPresence()}});
+}
+function v9SetMoon(){document.getElementById('v9Moon')?.classList.toggle('v9-home',(!location.hash||location.hash==='#home'))}
+function v9Portal(){const e=document.getElementById('v9Portal');if(!e||!v9Model.motion||matchMedia('(prefers-reduced-motion: reduce)').matches)return;e.classList.remove('v9-active');void e.offsetWidth;e.classList.add('v9-active');clearTimeout(v9PortalTimeout);v9PortalTimeout=setTimeout(()=>e.classList.remove('v9-active'),650)}
+function v9ApplyMotion(){document.body.classList.toggle('v9-motion-off',!v9Model.motion);const btn=document.getElementById('v9MotionBtn');if(btn)btn.textContent=v9Model.motion?'🦋 إيقاف المؤثرات':'🦋 تشغيل المؤثرات';v9BuildSky()}
+function v9ToggleMotion(){v9Model.motion=!v9Model.motion;v9Save();v9ApplyMotion()}
+const v9Seasons=['auto','spring','summer','autumn','winter','rain','off'];
+function v9CycleSeason(){const n=(v9Seasons.indexOf(v9Model.season)+1)%v9Seasons.length;v9Model.season=v9Seasons[n];v9Save();v9SetSeason(v9Model.season)}
+function v9SetSeason(s){const current=s==='auto'?(['winter','winter','spring','spring','spring','summer','summer','summer','autumn','autumn','autumn','winter'][new Date().getMonth()]):s;const label={auto:'تلقائي',spring:'ربيع 🌸',summer:'صيف ✨',autumn:'خريف 🍂',winter:'شتاء ❄️',rain:'مطر 🌧️',off:'بدون مؤثرات'}[s]||'تلقائي';const b=document.querySelector('#lolaV5Side button[onclick="v9CycleSeason()"]');if(b)b.textContent='🌦️ الموسم: '+label;window.v9ActualSeason=current;v9BuildSky()}
+function v9BuildSky(){const sky=document.getElementById('v9Sky');if(!sky)return;sky.querySelectorAll('.v9-butterfly,.v9-season-particle').forEach(e=>e.remove());if(!v9Model.motion||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ for(let i=0;i<5;i++){const d=document.createElement('div');d.className='v9-butterfly';d.style.setProperty('--top',(13+i*16)+'%');d.style.setProperty('--size',(19+(i%3)*9)+'px');d.style.setProperty('--duration',(19+(i%3)*4)+'s');d.style.setProperty('--delay',(-i*5.6)+'s');d.style.setProperty('--flutter-color',i%2?'#f4a9dd':'#9dcfff');d.innerHTML='<span><svg viewBox="0 0 90 80" aria-hidden="true"><path d="M44 35 C18 -10 -3 5 13 34 C-1 50 22 78 44 44 Z"/><path d="M47 35 C73 -10 93 5 77 34 C91 50 69 78 47 44 Z"/><path d="M45 19 Q48 39 45 63" stroke="#f3f8ff" stroke-width="3" fill="none"/></svg></span>';sky.append(d)}
+ const season=window.v9ActualSeason;if(!season||season==='off'||season==='summer')return;
+ const marks={winter:['❄','✧','❅'],spring:['🌸','✿','🌺'],autumn:['🍂','🍁','✧'],rain:['💧','💦','💧']}[season]||[];for(let i=0;i<12;i++){const d=document.createElement('div');d.className='v9-season-particle';d.textContent=marks[i%marks.length];d.style.setProperty('--left',(i*8.7%100)+'%');d.style.setProperty('--size',(13+(i%4)*4)+'px');d.style.setProperty('--duration',(12+(i%6)*2.7)+'s');d.style.setProperty('--delay',(-i*2.1)+'s');d.style.setProperty('--drift',((i%2?1:-1)*(25+i*7))+'px');sky.append(d)}
+}
+function v9OpenDialog(type){const wrap=document.getElementById('v9Dialog'),title=document.getElementById('v9DialogTitle'),body=document.getElementById('v9DialogContent');if(!wrap||!body)return;
+ if(type==='gift'){title.textContent='🎁 صندوق المفاجآت';body.innerHTML='<p>افتح الصندوق وشوف رسالة لولا 💗</p><button class="v9-gift-box" type="button" aria-label="افتح الصندوق" onclick="v9OpenGift(this)"><span class="v9-gift-lid"></span><span class="v9-gift-base"></span></button><div class="v9-gift-message">بحبك قد الكون كله يا لولا... وكل يوم معاكي هدية 💙🩷</div><p>هدية مخصوصة ليكي من قلبي ✨</p>'}
+ if(type==='hug'){title.textContent='🫂 حضن بيوصل للقلب';body.innerHTML='<span id="v9HugVisual">🫂💞</span><p>حتى لو المسافات بعيدة، حضني دايمًا ليكي ❤️</p><div class="v9-button-row"><button class="lola-v5-btn" onclick="v9SendHug(\'y\')">🫂 حضن من يوسف</button><button class="lola-v5-btn" onclick="v9SendHug(\'l\')">🩷 حضن من لولا</button></div>'}
+ if(type==='identity'){title.textContent='💙🩷 أنت مين على الجهاز ده؟';body.innerHTML='<p>اختار الاسم من غير باسورد أو حساب. ده بيحدد مين ظاهر أونلاين ومين بيستقبل الحضن. اختاره على كل جهاز مرة واحدة.</p><div class="v9-button-row"><button class="lola-v5-btn" onclick="v9ChooseIdentity(\'y\')">💙 أنا يوسف</button><button class="lola-v5-btn" onclick="v9ChooseIdentity(\'l\')">🩷 أنا لولا</button></div><p>لو الموقع مفتوح للناس من غير حماية، أي شخص يقدر يختار أي اسم.</p>'}
+ wrap.classList.add('v9-open');wrap.setAttribute('aria-hidden','false')}
+function v9OpenGift(btn){if(btn.classList.contains('v9-opened'))return;btn.classList.add('v9-opened');v9Emit('gift',{text:'🎁 اتفتحت هدية الحب'})}
+function v9CloseDialog(){const e=document.getElementById('v9Dialog');e?.classList.remove('v9-open');e?.setAttribute('aria-hidden','true')}
+function v9ChooseIdentity(id){v9Model.identity=id;v9Save();v9CloseDialog();lolaV5Toast('اتحدد الجهاز: '+(id==='y'?'يوسف 💙':'لولا 🩷'));v9RefreshPresence();v9Sync()}
+function v9SendHug(from){v9Emit('hug',{from});v9OpenDialog('hug');lolaV5Toast('الحضن اتسجّل 🫂💞 — هيظهر في الإشعارات');}
+function v9Emit(kind,payload={}){const event={id:v9Id(),kind,payload,at:new Date().toISOString(),from:v9Model.identity||'unknown'};const pending=v9ReadJSON(V9_PENDING,[]);pending.push(event);try{localStorage.setItem(V9_PENDING,JSON.stringify(pending))}catch(e){}v9ProcessEvent(event,true);v9Sync();}
+function v9ProcessEvent(event,local=false){if(!event||!event.id||v9Model.events.some(x=>x.id===event.id))return;v9Model.events.push({id:event.id,kind:event.kind,payload:event.payload||{},at:event.at||new Date().toISOString(),from:event.from||'unknown'});if(v9Model.events.length>350)v9Model.events.splice(0,v9Model.events.length-350);v9Model.notes.unshift(v9Note(event));v9Model.notes=v9Model.notes.slice(0,100);v9Save();if(local&&v9Channel)v9Channel.postMessage('refresh');if(!local&&v9DidInitial&&['hug','gift','heart','mood'].includes(event.kind))lolaV5Toast('🔔 وصلك تفاعل جديد ❤️')}
+function v9Note(e){const p=e.payload||{},identity=v9Model.identity;const me= e.from===identity&&identity;const fromName=e.from==='y'?'يوسف 💙':e.from==='l'?'لولا 🩷': 'عالمنا 💞';const names={hug:'🫂 حضن افتراضي',gift:'🎁 هدية اتفتحت',heart:'💓 نبضة قلب',mood:'😊 تحديث الحالة',event:'🗓️ مناسبة اتضافت',army:'🪖 تحديث موعد الجيش',movie:'🎬 تحديث فيلم',general:'💌 تفاعل جديد'};
+ const title=names[e.kind]||names.general;const detail=e.kind==='hug'?(p.from==='y'?'يوسف بعت حضن دافي 🫂💙':'لولا بعتت حضن دافي 🫂🩷'):e.kind==='mood'?'الحالة اتغيرت ❤️':(typeof p.text==='string'?p.text.slice(0,110):'');return{id:e.id,text:(me?'↗️ أنت: ':fromName+': ')+title+(detail?' — '+detail:''),at:e.at||new Date().toISOString(),read:!!me}}
+function v9RenderNotes(){const list=document.getElementById('v9NoteList'),counter=document.getElementById('v9BellCount');if(!list||!counter)return;list.replaceChildren();if(!v9Model.notes?.length){const p=document.createElement('p');p.textContent='مفيش إشعارات لسه. أول حضن هيظهر هنا 💗';p.className='v9-note';list.append(p)}else{for(const n of v9Model.notes.slice(0,35)){const e=document.createElement('article');e.className='v9-note';e.textContent=(n.read?'':'🔵 ')+n.text;const time=document.createElement('small');try{time.textContent=new Date(n.at).toLocaleString('ar-EG',{dateStyle:'short',timeStyle:'short'})}catch(_){}e.append(time);list.append(e)}}const count=v9Model.notes.filter(x=>!x.read).length;counter.hidden=count===0;counter.textContent=count>99?'99+':String(count)}
+function v9ToggleNotifications(){document.getElementById('v9Notifications')?.classList.toggle('v9-open')}
+function v9MarkRead(){v9Model.notes.forEach(x=>x.read=true);v9Save()}
+function v9Status(t){const e=document.getElementById('v9SyncMessage');if(e)e.textContent=t}
+function v9RefreshPresence(){const indicator=document.getElementById('v9LiveStatus');if(!indicator)return;const y=v9Model.presence?.y||0,l=v9Model.presence?.l||0,now=Date.now();const self=v9Model.identity;const other=self==='y'?'l':self==='l'?'y':null;const otherOnline=other&&now-(v9Model.presence[other]||0)<30000;
+ if(!v9Connected)indicator.textContent='⚪ Live Status: لسه مش متصل بالسيرفر';else if(!other)indicator.textContent='🟡 اختار اسمك من ⚙️ عشان تشوف الطرف التاني';else indicator.textContent=otherOnline?'🟢 '+(other==='y'?'يوسف':'لولا')+' فاتح الموقع الآن':'⚪ '+(other==='y'?'يوسف':'لولا')+' مش ظاهر أونلاين حاليًا';}
+function v9QueueRemoteEvent(e){try{const p=v9ReadJSON(V9_PENDING,[]);p.push(e);localStorage.setItem(V9_PENDING,JSON.stringify(p))}catch(_){} }
+async function v9Sync(){if(v9Syncing)return;v9Syncing=true;try{
+ if(!syncClient)throw new Error('supabase_offline');
+ // Private shared workspace tables require explicit secure RLS configuration. The existing public V8 log is not used for mood/presence.
+ const queue=v9ReadJSON(V9_PENDING,[]);if(queue.length){const rows=queue.map(e=>({id:e.id,kind:e.kind,payload:e.payload,at:e.at,actor:e.from}));const {error}=await syncClient.from('lola_v9_events').upsert(rows,{onConflict:'id',ignoreDuplicates:true});if(error)throw error;const sent=new Set(queue.map(x=>x.id));localStorage.setItem(V9_PENDING,JSON.stringify(v9ReadJSON(V9_PENDING,[]).filter(x=>!sent.has(x.id))))}
+ const since=Number(localStorage.getItem(V9_LASTSEQ)||'0');const {data,error}=await syncClient.from('lola_v9_events').select('seq,id,kind,payload,at,actor').gt('seq',since).order('seq').limit(300);if(error)throw error;
+ let maxSeq=since;for(const r of data||[]){maxSeq=Math.max(maxSeq,Number(r.seq));v9ProcessEvent({id:r.id,kind:r.kind,payload:r.payload,at:r.at,from:r.actor},false)}if(maxSeq>since)localStorage.setItem(V9_LASTSEQ,String(maxSeq));
+ if(v9Model.identity){const {error:perr}=await syncClient.from('lola_v9_presence').upsert({actor:v9Model.identity,seen_at:new Date().toISOString()},{onConflict:'actor'});if(perr)throw perr;}
+ const {data:presence,error:pError}=await syncClient.from('lola_v9_presence').select('actor,seen_at');if(pError)throw pError;v9Model.presence={y:0,l:0};for(const p of presence||[])if(p.actor==='y'||p.actor==='l')v9Model.presence[p.actor]=new Date(p.seen_at).getTime();
+ v9Connected=true;v9DidInitial=true;v9Save();v9RefreshPresence();v9Status('🟢 V9 متصل بـ Supabase — الأحداث والإشعارات وحالة الاتصال بتتحدث تلقائيًا.');
+ }catch(err){v9Connected=false;v9RefreshPresence();v9Status('🟠 V9 شغال محليًا. المزامنة بين الجهازين محتاجة تنفيذ SQL في Supabase وصلاحيات آمنة.');if(!String(err).includes('offline'))console.warn('[V9 sync]',err?.message||err)}finally{v9Syncing=false}}
+function v9CheckBirthday(){try{const parts=lolaCairoDateParts(new Date());if(parts.month===1&&parts.day===1)lolaV5Toast('🎂 كل سنة وإنتِ حبيبتي يا لولا 💗')}catch(_){}}
+// Bridge existing interactions to V9 notifications without changing old data formats.
+function v9BridgeExisting(){if(typeof lolaV5Heart==='function'){const old=lolaV5Heart;lolaV5Heart=function(){old.apply(this,arguments);v9Emit('heart',{text:'نبضة حب جديدة 💞'})}};
+ if(typeof lolaV5SaveMood==='function'){const old=lolaV5SaveMood;lolaV5SaveMood=function(who){old.apply(this,arguments);v9Emit('mood',{who})}};
+ if(typeof lolaV5AddEvent==='function'){const old=lolaV5AddEvent;lolaV5AddEvent=function(e){const title=document.getElementById('lolaV5EventTitle')?.value||'';old.apply(this,arguments);if(title)v9Emit('event',{text:title.slice(0,100)})}};
+ if(typeof lolaV5AddMovie==='function'){const old=lolaV5AddMovie;lolaV5AddMovie=function(e){const title=document.getElementById('lolaV5MovieInput')?.value||'';old.apply(this,arguments);if(title)v9Emit('movie',{text:title.slice(0,100)})}};
+ if(typeof lolaV5SaveArmy==='function'){const old=lolaV5SaveArmy;lolaV5SaveArmy=function(){old.apply(this,arguments);v9Emit('army',{text:'تاريخ الجيش اتحدث'})}};
+}
+window.addEventListener('DOMContentLoaded',()=>{v9Init();v9BridgeExisting()});
+
 </script>
 </body>
 </html>
