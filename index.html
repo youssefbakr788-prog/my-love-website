@@ -1519,13 +1519,13 @@ body.lola-page-mode .lola-page.lola-current-page{animation:none!important;opacit
                 <div class="lola-birthday-unit"><div class="lola-birthday-value" id="lolaBdayMins">--</div><span class="lola-birthday-label">Mins</span></div>
                 <div class="lola-birthday-unit"><div class="lola-birthday-value" id="lolaBdaySecs">--</div><span class="lola-birthday-label">Secs</span></div>
             </div>
-            <div class="lola-birthday-options"><input id="lolaBirthdayDate" type="date" aria-label="تاريخ عيد ميلاد لولا"><button onclick="lolaSaveBirthday()" type="button">حفظ التاريخ</button></div>
+            <p style="font-weight:bold">🎂 01/01/2008</p><div id="birthdayCake" hidden><div style="font-size:80px">🎂</div><button class="lola-v5-btn" onclick="this.textContent='كل سنة وإنتِ حبيبتي ❤️';this.disabled=true">🕯️ اطفي الشموع</button></div>
             <p id="lolaBirthdayStatus" aria-live="polite">اختار تاريخ عيد الميلاد ❤️</p>
         </div>
     </div>
     <div class="lola-v5-grid" style="width:min(93%,850px);margin:1.3rem auto 0">
      <div class="lola-v5-card" style="text-align:center"><h3>🪖 لحد ما نرجع</h3><div id="lolaV5ArmyTimer" class="lola-v5-counter">--</div><p>مارس 2028 ❤️ · التاريخ قابل للتعديل</p></div>
-     <div class="lola-v5-card" style="text-align:center"><h3>💙 Heartbeat 🩷</h3><button type="button" class="lola-v5-pulse" onclick="lolaV5Heart()" aria-label="ابعت قلب">💞</button><p id="lolaV5HeartsCount">القلوب اللي بعتها: 0</p></div>
+     <div class="lola-v5-card" style="text-align:center"><h3>💙 Heartbeat 🩷</h3><button type="button" class="lola-v5-pulse" onclick="lolaV5Heart()" aria-label="ابعت قلب">💞</button><small class="v8status">جاري الاتصال...</small><p id="lolaV5HeartsCount">القلوب اللي بعتها: 0</p></div>
     </div>
 </section>
 
@@ -1784,7 +1784,7 @@ body.lola-page-mode .lola-page.lola-current-page{animation:none!important;opacit
   <h3>قائمة أفلامنا ❤️</h3><p>اكتب اسم أي فيلم عايزين تتفرجوا عليه. لما تتفرجوا عليه، علّم عليه كمُشاهَد.</p>
   <form id="lolaV5MovieForm" class="lola-v5-row"><input id="lolaV5MovieInput" class="lola-v5-input" maxlength="120" placeholder="اسم الفيلم..." required><button type="submit" class="lola-v5-btn">+ إضافة فيلم</button></form>
   <div class="lola-v5-row"><button class="lola-v5-plain-btn" onclick="lolaV5SetMovieFilter('all')">الكل</button><button class="lola-v5-plain-btn" onclick="lolaV5SetMovieFilter('todo')">لسه هنتفرج</button><button class="lola-v5-plain-btn" onclick="lolaV5SetMovieFilter('done')">اتفرجنا عليها</button><span class="lola-v5-tag" id="lolaV5MovieStats">0 Movies</span></div>
-  <div class="lola-v5-items" id="lolaV5Movies"></div>
+  <small class="v8status">جاري الاتصال...</small><div class="lola-v5-items" id="lolaV5Movies"></div>
  </div>
 </section>
 <section id="moodPage" class="lola-page lola-v5-section">
@@ -2790,12 +2790,7 @@ function lolaCairoMidnight(year,month,day) {
     }
     return guess;
 }
-function lolaReadBirthday() {
-    try { const saved=JSON.parse(localStorage.getItem(LOLA_BIRTHDAY_KEY)||'null');
-        if(saved && Number.isInteger(saved.month) && Number.isInteger(saved.day) && saved.month>=1 && saved.month<=12 && saved.day>=1 && saved.day<=31) return saved;
-    } catch(e) {}
-    return null;
-}
+function lolaReadBirthday(){return {month:1,day:1,year:2008};}
 function lolaSaveBirthday() {
     const el=document.getElementById('lolaBirthdayDate'), status=document.getElementById('lolaBirthdayStatus');
     if(!el || !el.value) { if(status)status.textContent='اختار تاريخ عيد الميلاد الأول ❤️';return; }
@@ -2817,7 +2812,7 @@ function lolaUpdateBirthday() {
        return;
     }
     const parts=lolaCairoDateParts(new Date());
-    const today=parts.month===date.month && parts.day===date.day;
+    const today=parts.month===date.month && parts.day===date.day; document.getElementById("birthdayCake").hidden=!today;
     let targetYear=parts.year;
     if(!today && (parts.month>date.month || (parts.month===date.month && parts.day>date.day)))targetYear++;
     let target=0;
@@ -2894,9 +2889,9 @@ function lolaV5Go(page){lolaV5CloseSide();window.lolaNavigate?.(page)}
 function lolaV5SetMovieFilter(x){lolaV5MovieFilter=x;lolaV5RenderMovies();}
 function lolaV5AddMovie(e){e.preventDefault();const inp=document.getElementById('lolaV5MovieInput'),title=inp.value.trim();if(!title)return;
  if(lolaV5State.movies.some(x=>x.title.toLocaleLowerCase()===title.toLocaleLowerCase()))return lolaV5Toast('الفيلم ده موجود بالفعل 🍿');
- lolaV5State.movies.push({id:crypto.randomUUID?.()||Date.now()+'',title,done:false});inp.value='';lolaV5Store();lolaV5Toast('اتضاف لقائمة الأفلام 🎬');}
-function lolaV5MarkMovie(id){const x=lolaV5State.movies.find(x=>x.id===id);if(x){x.done=!x.done;lolaV5Store()}}
-function lolaV5DeleteMovie(id){if(!confirm('تحذف الفيلم من القائمة؟'))return;lolaV5State.movies=lolaV5State.movies.filter(x=>x.id!==id);lolaV5Store()}
+ const movie={id:crypto.randomUUID?.()||Date.now()+'',title,done:false};lolaV5State.movies.push(movie);v8Send('add',movie);inp.value='';lolaV5Store();lolaV5Toast('اتضاف لقائمة الأفلام 🎬');}
+function lolaV5MarkMovie(id){const x=lolaV5State.movies.find(x=>x.id===id);if(x){x.done=!x.done;v8Send('mark',{id,done:x.done});lolaV5Store()}}
+function lolaV5DeleteMovie(id){if(!confirm('تحذف الفيلم من القائمة؟'))return;lolaV5State.movies=lolaV5State.movies.filter(x=>x.id!==id);v8Send('delete',{id});lolaV5Store()}
 function lolaV5RenderMovies(){const wrap=document.getElementById('lolaV5Movies');if(!wrap)return;const filtered=lolaV5State.movies.filter(x=>lolaV5MovieFilter==='all'||(lolaV5MovieFilter==='done'?x.done:!x.done));wrap.replaceChildren();
  if(!filtered.length){wrap.textContent='القائمة فاضية حاليًا 🍿';}
  filtered.forEach(x=>{const el=document.createElement('div');el.className='lola-v5-item';const box=document.createElement('input');box.type='checkbox';box.checked=!!x.done;box.setAttribute('aria-label','اتفرجنا على '+x.title);box.onchange=()=>lolaV5MarkMovie(x.id);const main=document.createElement('main');main.className=x.done?'lola-v5-movie-done':'';main.textContent=x.title;const del=document.createElement('button');del.className='lola-v5-plain-btn';del.textContent='حذف';del.onclick=()=>lolaV5DeleteMovie(x.id);el.append(box,main,del);wrap.append(el)});
@@ -2908,7 +2903,7 @@ function lolaV5DatePretty(d){try{return new Intl.DateTimeFormat('ar-EG',{day:'nu
 function lolaV5SaveArmy(){const d=document.getElementById('lolaV5ArmyDate').value;if(!lolaV5DateValid(d))return lolaV5Toast('اختار تاريخ صحيح');lolaV5State.armyDate=d;lolaV5Store();lolaV5Toast('اتحفظ تاريخ الجيش 🪖')}
 function lolaV5ArmyLeft(){const d=lolaV5State.armyDate||'2028-03-31';const left=Math.max(0,Math.ceil((new Date(d+'T00:00:00+02:00').getTime()-Date.now())/86400000));return left;}
 function lolaV5RenderArmy(){const d=lolaV5State.armyDate||'2028-03-31',n=lolaV5ArmyLeft();for(const id of ['lolaV5ArmyTimer','lolaV5ArmyDetailed']){const e=document.getElementById(id);if(e)e.textContent=n?'فاضل '+n+' يوم 🪖':'🎉 خلصت الفترة ❤️'}const inp=document.getElementById('lolaV5ArmyDate');if(inp&&document.activeElement!==inp)inp.value=d;const l=document.getElementById('lolaV5ArmyDateLabel');if(l)l.textContent='الموعد: '+lolaV5DatePretty(d)}
-function lolaV5Heart(){lolaV5State.hearts=(Number(lolaV5State.hearts)||0)+1;lolaV5Store();lolaV5Toast('القلب وصل 💞');lolaV5Beep();}
+function lolaV5Heart(){v8Send('heart',{});lolaV5State.hearts=(Number(lolaV5State.hearts)||0)+1;lolaV5Store();lolaV5Toast('اتحفظ القلب — جاري المزامنة 💞');lolaV5Beep();}
 function lolaV5AddEvent(e){e.preventDefault();const title=document.getElementById('lolaV5EventTitle').value.trim(),date=document.getElementById('lolaV5EventDate').value;if(!title||!lolaV5DateValid(date))return;lolaV5State.events.push({id:crypto.randomUUID?.()||Date.now()+'',title,date});document.getElementById('lolaV5EventForm').reset();lolaV5Store();lolaV5Toast('اتضافت المناسبة 🗓️')}
 function lolaV5RemoveEvent(id){lolaV5State.events=lolaV5State.events.filter(x=>x.id!==id);lolaV5Store()}
 function lolaV5DaysUntil(d){return Math.ceil((new Date(d+'T12:00:00Z').getTime()-Date.now())/86400000)}
@@ -2931,6 +2926,12 @@ window.addEventListener('DOMContentLoaded',()=>{
  document.addEventListener('keydown',e=>{if(e.key==='Escape')lolaV5CloseSide()});
 });
 
+
+const v8Key='lola_v8_pending'; let v8Busy=false;
+function v8Status(t){document.querySelectorAll('.v8status').forEach(e=>e.textContent=t)}
+function v8Send(kind,payload){let q=JSON.parse(localStorage.getItem(v8Key)||'[]');q.push({id:crypto.randomUUID(),kind,payload});localStorage.setItem(v8Key,JSON.stringify(q));v8Sync()}
+async function v8Sync(){if(v8Busy)return;v8Busy=true;try{if(!syncClient)throw Error('offline');let q=JSON.parse(localStorage.getItem(v8Key)||'[]');if(q.length){let {error}=await syncClient.from('lola_events').upsert(q,{onConflict:'id',ignoreDuplicates:true});if(error)throw error;let ids=new Set(q.map(x=>x.id));localStorage.setItem(v8Key,JSON.stringify(JSON.parse(localStorage.getItem(v8Key)||'[]').filter(x=>!ids.has(x.id))))}let rows=[],offset=0;while(true){let {data,error}=await syncClient.from('lola_events').select('*').order('seq').range(offset,offset+499);if(error)throw error;rows.push(...data);if(data.length<500)break;offset+=500}if(JSON.parse(localStorage.getItem(v8Key)||'[]').length)return;let movies=new Map(lolaV5State.movies.map(x=>[x.id,x])),hearts=0;for(let r of rows){let x=r.payload;if(r.kind==='heart')hearts++;if(r.kind==='add')movies.set(x.id,{...x});if(r.kind==='mark'&&movies.has(x.id))movies.get(x.id).done=x.done;if(r.kind==='delete')movies.delete(x.id)}let prev=Number(localStorage.getItem('v8_last_hearts')||0);if(hearts>prev&&prev>0)lolaV5Toast('💞 نبضة قلب جديدة');localStorage.setItem('v8_last_hearts',String(hearts));lolaV5State.hearts=Math.max(hearts,Number(lolaV5State.hearts)||0);lolaV5State.movies=[...movies.values()];lolaV5Store();v8Status('🟢 متصل — تم التحديث')}catch(e){v8Status('🟠 المزامنة غير متاحة — البيانات محفوظة محليًا');console.warn(e)}finally{v8Busy=false}}
+window.addEventListener('DOMContentLoaded',()=>{setInterval(v8Sync,5000);v8Sync()});
 </script>
 </body>
 </html>
