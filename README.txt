@@ -1,1 +1,1 @@
-V10: نفس جداول V9، التفاعلات تستخدم general. المزامنة تحتاج مصادقة وصلاحيات آمنة؛ SQL المرفق لا يفتحها. ارفع index.html مع إبقاء مجلد images القديم. Touch Together: 20 ثانية.
+Replace index.html only; keep images. Existing V9/V10 database tables and policies unchanged. New interactions use general event payload. Enable sound from bell and interact with page. No background push. Public anon policies are not private. Live sync not verified.

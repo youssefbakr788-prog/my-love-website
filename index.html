@@ -1488,7 +1488,7 @@ body.v9-motion-off #v9Sky,body.v9-motion-off #v9Portal{display:none!important}bo
 </style>
 <style>
 #leithSpeechBubble{background:#17233e!important;max-height:75vh;overflow:auto;color:#fff;width:min(340px,calc(100vw - 32px))!important;box-sizing:border-box}#leithHeadEmoji{color:white}#leithChatHead{cursor:pointer}#v10Actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}#v10Actions button,#v10Identity{background:#263858;color:white;border:1px solid #8ba8d0;border-radius:12px;padding:10px;cursor:pointer}#v10Actions button:hover{background:#563653}#v10Feedback{min-height:2em;color:#ffd1eb;font-size:13px}#v10Visual{font-size:38px;text-align:center;min-height:50px}#v10Visual.play{animation:v10pop .65s ease both}@keyframes v10pop{0%{transform:scale(.5)}60%{transform:scale(1.2)}100%{transform:scale(1)}}@media(prefers-reduced-motion:reduce){#v10Visual.play{animation:none}}
-</style></head>
+</style><style>#leithChatHead .v11Name{position:absolute;bottom:-16px;left:50%;transform:translateX(-50%);font-size:10px;letter-spacing:1px;color:#fff;background:#17233e;padding:2px 6px;border-radius:6px}#leithChatHead.v11-y{box-shadow:0 0 26px 8px #66b9ff!important}#leithChatHead.v11-l{box-shadow:0 0 26px 8px #ff8acb!important}#v11Presence{font-size:12px;color:#d5eaff;margin:10px 0}#v10Actions button{min-height:44px}#leithSpeechBubble{overscroll-behavior:contain}#v11Sound{margin:8px 0}</style></head>
 <body class="lola-page-mode">
 
 
@@ -1496,8 +1496,8 @@ body.v9-motion-off #v9Sky,body.v9-motion-off #v9Portal{display:none!important}bo
 
 <div id="v9Sky" aria-hidden="true"><div id="v9Moon" class="v9-home"></div></div>
 <div id="v9Portal" aria-hidden="true"><div class="v9-portal-ring"></div></div>
-<div id="v9Tools"><button type="button" id="v9Bell" onclick="v9ToggleNotifications()" aria-label="مركز الإشعارات">🔔<span id="v9BellCount" hidden>0</span></button><button type="button" onclick="v9OpenDialog('gift')" title="هدية لولا">🎁</button><button type="button" onclick="v9OpenDialog('hug')" title="حضن افتراضي">🫂</button></div>
-<aside id="v9Notifications" aria-label="الإشعارات" aria-live="polite"><h3>🔔 إشعارات عالمنا</h3><p id="v9SyncMessage">بيانات V9 المحلية محفوظة على الجهاز.</p><div id="v9NoteList"></div><div class="v9-actions"><button type="button" onclick="v9MarkRead()">✓ تعيين الكل كمقروء</button><button type="button" onclick="v9ToggleNotifications()">إغلاق ✕</button></div></aside>
+<div id="v9Tools"><button type="button" id="v9Bell" onclick="v9ToggleNotifications()" aria-label="مركز الإشعارات">🔔<span id="v9BellCount" hidden>0</span></button></div>
+<aside id="v9Notifications" aria-label="الإشعارات" aria-live="polite"><h3>🔔 إشعارات عالمنا</h3><button id="v11Sound" type="button" onclick="v11ToggleSound()">🔈 تفعيل صوت الإشعارات</button><p id="v9SyncMessage">بيانات V9 المحلية محفوظة على الجهاز.</p><div id="v9NoteList"></div><div class="v9-actions"><button type="button" onclick="v9MarkRead()">✓ تعيين الكل كمقروء</button><button type="button" onclick="v9ToggleNotifications()">إغلاق ✕</button></div></aside>
 <div id="v9Dialog" class="v9-dialog" role="dialog" aria-modal="true" aria-labelledby="v9DialogTitle" aria-hidden="true"><div class="v9-dialog-inner"><h2 id="v9DialogTitle">🎁 هدية من القلب</h2><div id="v9DialogContent"></div><button type="button" class="lola-v5-btn" onclick="v9CloseDialog()">إغلاق ✕</button></div></div>
 
 <div class="hearts-container" id="heartsContainer"></div>
@@ -1920,11 +1920,11 @@ body.v9-motion-off #v9Sky,body.v9-motion-off #v9Portal{display:none!important}bo
 
 
 
-        <div id="v10Actions" dir="rtl"><button onclick="v10Send('touch')">💞 Touch Together</button><button onclick="v10Send('morning')">☀️ صباح الخير</button><button onclick="v10Send('night')">🌙 تصبح على خير</button><button onclick="v10Send('kiss')">💋 Kiss</button></div><label for="v10Identity">أنا:</label><select id="v10Identity"><option value="">اختار اسمك</option><option value="y">يوسف 💙</option><option value="l">لولا 🩷</option></select><div id="v10Visual" aria-hidden="true">🤍</div><div id="v10Feedback" role="status" aria-live="polite"></div>
+        <div id="v10Actions" dir="rtl"><button onclick="v10Send('touch')">💞 Touch Together</button><button onclick="v10Send('morning')">☀️ صباح الخير</button><button onclick="v10Send('night')">🌙 تصبح على خير</button><button onclick="v10Send('kiss')">💋 Kiss</button><button type="button" onclick="v10Send('hug')">🫂 حضن</button><button type="button" onclick="v10Send('heartbeat')">💓 نبضة قلب</button><button type="button" onclick="v10Send('miss')">🥺 وحشتني</button><button type="button" onclick="v10Send('here')">🫶 أنا جنبك</button><button type="button" onclick="v10Send('rose')">🌹 وردة</button><button type="button" onclick="v10Send('butterfly')">🦋 فراشة</button><button type="button" onclick="v10Send('hand')">🤝 امسك إيدي</button><button type="button" onclick="v10Send('love')">❤️ بحبك</button><button type="button" onclick="v10Send('need')">💗 محتاجك</button><button type="button" onclick="v10Send('surprise')">🎁 مفاجأة</button></div><p id="v11Presence" role="status"></p><label for="v10Identity">أنا:</label><select id="v10Identity"><option value="">اختار اسمك</option><option value="y">يوسف 💙</option><option value="l">لولا 🩷</option></select><div id="v10Visual" aria-hidden="true">🤍</div><div id="v10Feedback" role="status" aria-live="polite"></div>
     </div>
 
-    <div class="leith-chat-head" id="leithChatHead" onclick="toggleLeithBubble()" title="Leith Assistant">
-        <span id="leithHeadEmoji">🤍</span>
+    <div class="leith-chat-head" id="leithChatHead" onclick="toggleLeithBubble()" title="LEITH 🤍" aria-label="LEITH">
+        <span id="leithHeadEmoji">🤍</span><small class="v11Name">LEITH</small>
         <span class="leith-unread-dot active" id="leithUnreadDot"></span>
     </div>
 </div>
@@ -3076,12 +3076,20 @@ window.addEventListener('DOMContentLoaded',()=>{v9Init();v9BridgeExisting()});
 
 </script>
 <script>
-const v10Labels={touch:'💞 Touch Together',morning:'☀️ صباح الخير',night:'🌙 تصبح على خير',kiss:'💋 بوسة'};
+const v10Labels={touch:'💞 Touch Together',morning:'☀️ صباح الخير',night:'🌙 تصبح على خير',kiss:'💋 بوسة',...{"hug": "🫂 حضن", "heartbeat": "💓 نبضة قلب", "miss": "🥺 وحشتني", "here": "🫶 أنا جنبك", "rose": "🌹 وردة", "butterfly": "🦋 فراشة", "hand": "🤝 امسك إيدي", "love": "❤️ بحبك", "need": "💗 محتاجك", "surprise": "🎁 مفاجأة"}};
 let v10TouchTimer;
 function v10Show(text,emoji){document.getElementById('v10Feedback').textContent=text;const e=document.getElementById('v10Visual');e.textContent=emoji;e.classList.remove('play');void e.offsetWidth;if(v9Model.motion)e.classList.add('play');}
 function v10Match(e){const t=Date.parse(e.at);return v9Model.events.some(x=>x.id!==e.id&&x.kind==='general'&&x.payload?.interaction==='touch'&&['y','l'].includes(x.from)&&x.from!==e.from&&Math.abs(Date.parse(x.at)-t)<=20000);}
 function v10Send(type){const who=document.getElementById('v10Identity').value;if(!['y','l'].includes(who)){v10Show('اختار اسمك الأول','🤍');return;}v9Model.identity=who;v9Save();v9Emit('general',{interaction:type,text:v10Labels[type]});if(type==='touch'){clearTimeout(v10TouchTimer);const last=v9Model.events[v9Model.events.length-1];if(last&&v10Match(last)){v10Show('القلبين اتقابلوا 💞','💙🩷');return;}v10Show('مستني الطرف التاني يلمس القلب خلال 20 ثانية','🤍');v10TouchTimer=setTimeout(()=>v10Show('انتهت المهلة، جربوا تاني','🤍'),20000);}else v10Show(v9Connected?'اتسجل التفاعل، جاري الإرسال':'اتحفظ محليًا — المزامنة غير متصلة',v10Labels[type].split(' ')[0]);}
 const v10OldProcess=v9ProcessEvent;v9ProcessEvent=function(e,local=false){const seen=v9Model.events.some(x=>x.id===e?.id);v10OldProcess(e,local);const type=e?.payload?.interaction;if(seen||!v10Labels[type]||local||!v9Model.identity||e.from===v9Model.identity||!['y','l'].includes(e.from))return;if(Date.now()-Date.parse(e.at)>60000)return;document.getElementById('leithUnreadDot')?.classList.add('active');if(type==='touch'&&v10Match(e)){clearTimeout(v10TouchTimer);v10Show('القلبين اتقابلوا 💞','💙🩷');}else v10Show('وصلك '+v10Labels[type],v10Labels[type].split(' ')[0]);lolaV5Toast('🤍 وصلك '+v10Labels[type]);};
 window.addEventListener('DOMContentLoaded',()=>{document.getElementById('v10Identity').value=v9Model.identity||'';document.getElementById('v10Identity').addEventListener('change',e=>{v9Model.identity=e.target.value;v9Save();v9Sync()});});
+</script><script>
+let v11Audio=null;let v11SoundOn=localStorage.getItem('lola_v11_sound')==='1';
+function v11SoundLabel(){document.getElementById('v11Sound').textContent=v11SoundOn?'🔊 إيقاف صوت الإشعارات':'🔈 تفعيل صوت الإشعارات'}
+function v11Unlock(){try{if(!v11Audio){const C=window.AudioContext||window.webkitAudioContext;if(C)v11Audio=new C()}if(v11Audio?.state==='suspended')v11Audio.resume().catch(()=>{})}catch(_){}}
+function v11Chime(){if(!v11SoundOn||!v11Audio||v11Audio.state!=='running')return;try{[660,880,1046].forEach((f,i)=>{const o=v11Audio.createOscillator(),g=v11Audio.createGain(),t=v11Audio.currentTime+i*.12;o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.055,t+.025);g.gain.exponentialRampToValueAtTime(.0001,t+.28);o.connect(g);g.connect(v11Audio.destination);o.start(t);o.stop(t+.3)})}catch(_){}}
+function v11ToggleSound(){v11SoundOn=!v11SoundOn;localStorage.setItem('lola_v11_sound',v11SoundOn?'1':'0');v11Unlock();v11SoundLabel();if(v11SoundOn)setTimeout(v11Chime,100)}
+const v11Prev=v9ProcessEvent;v9ProcessEvent=function(e,local=false){const seen=v9Model.events.some(x=>x.id===e?.id);v11Prev(e,local);if(!e||seen||local||!v9DidInitial||!v9Model.identity||e.from===v9Model.identity||!['y','l'].includes(e.from)||Math.abs(Date.now()-Date.parse(e.at))>120000)return;v11Chime();const h=document.getElementById('leithChatHead');h.classList.remove('v11-y','v11-l');h.classList.add('v11-'+e.from);document.getElementById('leithUnreadDot')?.classList.add('active');setTimeout(()=>h.classList.remove('v11-'+e.from),8000)};
+window.addEventListener('DOMContentLoaded',()=>{v11SoundLabel();document.addEventListener('pointerdown',()=>{if(v11SoundOn)v11Unlock()},{passive:true});const update=()=>{document.getElementById('v11Presence').textContent=document.getElementById('v9LiveStatus')?.textContent||'حالة الاتصال غير متاحة'};update();setInterval(update,1500)});
 </script></body>
 </html>
