@@ -1,0 +1,17 @@
+/* LEITH streamlined layout — non-destructive */
+main>section[data-view="leith-ai"],main>section[data-view="briefing"],main>section[data-view="vision"],main>section[data-view="memory"],main>section[data-view="library"]{display:none!important}
+#leithWidget,.chief-card,.prompt-panel,.v4-launch-actions #v4BriefButton{display:none!important}
+.dashboard-grid{grid-template-columns:minmax(0,1fr)!important}
+.ceo-command{margin-top:34px!important}
+.leith-dashboard-banner{display:flex;gap:22px;align-items:center;justify-content:space-between;margin:42px 0 14px;padding:26px 30px;border-radius:23px;background:linear-gradient(125deg,rgba(28,85,140,.25),rgba(10,17,29,.94));border:1px solid #315477;box-shadow:0 22px 60px #0003}
+.leith-dashboard-banner h2{font-size:clamp(25px,3vw,41px);margin:6px 0;color:#eef8ff}
+.leith-dashboard-banner p{margin:0;color:#acbfd0;line-height:1.85}
+.leith-task-jump{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0 28px}
+.leith-task-jump a{display:inline-flex;border:1px solid #38618b;border-radius:12px;background:#112239;color:#d9eaff;padding:12px 17px;font-weight:800;text-decoration:none}
+.leith-task-jump a:hover{background:#193853}
+#task-faith,#task-habits{scroll-margin-top:175px;border:1px solid #28465f;background:linear-gradient(150deg,#121d2b,#0d1420);border-radius:23px;margin-top:28px;padding:26px 22px}
+#task-faith .heading,#task-habits .heading{margin-bottom:18px}
+#task-faith .two-col{margin-top:15px}
+#task-faith h2,#task-habits h2{font-size:clamp(22px,3vw,30px)}
+#tasks #task-core{scroll-margin-top:175px}
+@media(max-width:640px){.leith-dashboard-banner{padding:19px;display:block}.leith-dashboard-banner .primary{margin-top:15px;display:inline-block}#task-faith,#task-habits{padding:16px 12px}}
